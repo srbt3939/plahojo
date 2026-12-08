@@ -1,0 +1,307 @@
+[
+  {
+    "id": "ss-01-fushigidane",
+    "name": "フシギダネ",
+    "hp": 120,
+    "categories": [
+      "スタートセット",
+      "進化セット"
+    ],
+    "evolvesTo": "evo-01-fushigisou",
+    "image": "images/pokemon/ss-01-fushigidane.webp",
+    "note": "スタートセット01 / フシギバナセット"
+  },
+  {
+    "id": "ss-02-hitokage",
+    "name": "ヒトカゲ",
+    "hp": 120,
+    "categories": [
+      "スタートセット",
+      "進化セット"
+    ],
+    "evolvesTo": "evo-02-lizardo",
+    "image": "images/pokemon/ss-02-hitokage.webp",
+    "note": "スタートセット02 / リザードンセット"
+  },
+  {
+    "id": "ss-03-zenigame",
+    "name": "ゼニガメ",
+    "hp": 120,
+    "categories": [
+      "スタートセット",
+      "進化セット"
+    ],
+    "evolvesTo": "evo-03-kameil",
+    "image": "images/pokemon/ss-03-zenigame.webp",
+    "note": "スタートセット03 / カメックスセット"
+  },
+  {
+    "id": "ss-04-pikachu",
+    "name": "ピカチュウ",
+    "hp": 120,
+    "categories": [
+      "スタートセット"
+    ],
+    "image": "images/pokemon/ss-04-pikachu.webp",
+    "note": "スタートセット04（DXクリア版あり）"
+  },
+  {
+    "id": "ss-05-eevee",
+    "name": "イーブイ",
+    "hp": 120,
+    "categories": [
+      "スタートセット"
+    ],
+    "image": "images/pokemon/ss-05-eevee.webp",
+    "note": "スタートセット05（DXクリア版あり）"
+  },
+  {
+    "id": "ss-06-mew",
+    "name": "ミュウ",
+    "hp": 120,
+    "categories": [
+      "スタートセット"
+    ],
+    "image": "images/pokemon/ss-06-mew.webp",
+    "note": "スタートセット06（DXクリア版あり）"
+  },
+  {
+    "id": "ss-07-gengar",
+    "name": "ゲンガー",
+    "hp": 120,
+    "categories": [
+      "スタートセット"
+    ],
+    "image": "images/pokemon/ss-07-gengar.webp",
+    "note": "スタートセット07"
+  },
+  {
+    "id": "ss-08-metagross",
+    "name": "メタグロス",
+    "hp": 120,
+    "categories": [
+      "スタートセット"
+    ],
+    "image": "images/pokemon/ss-08-metagross.webp",
+    "note": "スタートセット08"
+  },
+  {
+    "id": "ss-09-lucario",
+    "name": "ルカリオ",
+    "hp": 120,
+    "categories": [
+      "スタートセット"
+    ],
+    "image": "images/pokemon/ss-09-lucario.webp",
+    "note": "スタートセット09"
+  },
+  {
+    "id": "ss-10-altaria",
+    "name": "チルタリス",
+    "hp": 120,
+    "categories": [
+      "スタートセット"
+    ],
+    "image": "images/pokemon/ss-10-altaria.webp",
+    "note": "スタートセット10"
+  },
+  {
+    "id": "ss-11-dragonite",
+    "name": "カイリュー",
+    "hp": 120,
+    "categories": [
+      "スタートセット"
+    ],
+    "image": "images/pokemon/ss-11-dragonite.webp",
+    "note": "スタートセット11"
+  },
+  {
+    "id": "evo-01-fushigisou",
+    "name": "フシギソウ",
+    "hp": 150,
+    "categories": [
+      "進化セット"
+    ],
+    "selectableAtStart": false,
+    "evolvesTo": "evo-01-fushigibana",
+    "image": "images/pokemon/evo-01-fushigisou.webp",
+    "note": "進化セット01 フシギバナセット（進化専用）"
+  },
+  {
+    "id": "evo-01-fushigibana",
+    "name": "フシギバナ",
+    "hp": 180,
+    "categories": [
+      "進化セット"
+    ],
+    "selectableAtStart": false,
+    "image": "images/pokemon/evo-01-fushigibana.webp",
+    "note": "進化セット01 フシギバナセット（進化専用）"
+  },
+  {
+    "id": "evo-02-lizardo",
+    "name": "リザード",
+    "hp": 150,
+    "categories": [
+      "進化セット"
+    ],
+    "selectableAtStart": false,
+    "evolvesTo": "evo-02-lizardon",
+    "image": "images/pokemon/evo-02-lizardo.webp",
+    "note": "進化セット02 リザードンセット（進化専用）"
+  },
+  {
+    "id": "evo-02-lizardon",
+    "name": "リザードン",
+    "hp": 180,
+    "categories": [
+      "進化セット"
+    ],
+    "selectableAtStart": false,
+    "image": "images/pokemon/evo-02-lizardon.webp",
+    "note": "進化セット02 リザードンセット（進化専用）"
+  },
+  {
+    "id": "evo-03-kameil",
+    "name": "カメール",
+    "hp": 150,
+    "categories": [
+      "進化セット"
+    ],
+    "selectableAtStart": false,
+    "evolvesTo": "evo-03-kamex",
+    "image": "images/pokemon/evo-03-kameil.webp",
+    "note": "進化セット03 カメックスセット（進化専用）"
+  },
+  {
+    "id": "evo-03-kamex",
+    "name": "カメックス",
+    "hp": 180,
+    "categories": [
+      "進化セット"
+    ],
+    "selectableAtStart": false,
+    "image": "images/pokemon/evo-03-kamex.webp",
+    "note": "進化セット03 カメックスセット（進化専用）"
+  },
+  {
+    "id": "tb01-freezer",
+    "name": "フリーザー",
+    "hp": 120,
+    "categories": [
+      "たんけんボックス01"
+    ],
+    "image": "images/pokemon/tb01-freezer.webp",
+    "note": "たんけんボックス 01"
+  },
+  {
+    "id": "tb01-thunder",
+    "name": "サンダー",
+    "hp": 120,
+    "categories": [
+      "たんけんボックス01"
+    ],
+    "image": "images/pokemon/tb01-thunder.webp",
+    "note": "たんけんボックス 01"
+  },
+  {
+    "id": "tb01-fire",
+    "name": "ファイヤー",
+    "hp": 120,
+    "categories": [
+      "たんけんボックス01"
+    ],
+    "image": "images/pokemon/tb01-fire.webp",
+    "note": "たんけんボックス 01"
+  },
+  {
+    "id": "tb01-betbeter",
+    "name": "ベトベター",
+    "hp": 120,
+    "categories": [
+      "たんけんボックス01"
+    ],
+    "image": "images/pokemon/tb01-betbeter.webp",
+    "note": "たんけんボックス 01"
+  },
+  {
+    "id": "tb01-iwark",
+    "name": "イワーク",
+    "hp": 120,
+    "categories": [
+      "たんけんボックス01"
+    ],
+    "image": "images/pokemon/tb01-iwark.webp",
+    "note": "たんけんボックス 01"
+  },
+  {
+    "id": "tb01-kailios",
+    "name": "カイロス",
+    "hp": 120,
+    "categories": [
+      "たんけんボックス01"
+    ],
+    "image": "images/pokemon/tb01-kailios.webp",
+    "note": "たんけんボックス 01"
+  },
+  {
+    "id": "tb02-rayquaza",
+    "name": "レックウザ",
+    "hp": 120,
+    "categories": [
+      "たんけんボックス02"
+    ],
+    "image": "images/pokemon/tb02-rayquaza.webp",
+    "note": "たんけんボックス 02"
+  },
+  {
+    "id": "tb02-gekkouga",
+    "name": "ゲッコウガ",
+    "hp": 120,
+    "categories": [
+      "たんけんボックス02"
+    ],
+    "image": "images/pokemon/tb02-gekkouga.webp",
+    "note": "たんけんボックス 02"
+  },
+  {
+    "id": "tb02-kanuchan",
+    "name": "カヌチャン",
+    "hp": 120,
+    "categories": [
+      "たんけんボックス02"
+    ],
+    "image": "images/pokemon/tb02-kanuchan.webp",
+    "note": "たんけんボックス 02"
+  },
+  {
+    "id": "tb02-lucky",
+    "name": "ラッキー",
+    "hp": 120,
+    "categories": [
+      "たんけんボックス02"
+    ],
+    "image": "images/pokemon/tb02-lucky.webp",
+    "note": "たんけんボックス 02"
+  },
+  {
+    "id": "tb02-yamirami",
+    "name": "ヤミラミ",
+    "hp": 120,
+    "categories": [
+      "たんけんボックス02"
+    ],
+    "image": "images/pokemon/tb02-yamirami.webp",
+    "note": "たんけんボックス 02"
+  },
+  {
+    "id": "tb02-bossgodora",
+    "name": "ボスゴドラ",
+    "hp": 120,
+    "categories": [
+      "たんけんボックス02"
+    ],
+    "image": "images/pokemon/tb02-bossgodora.webp",
+    "note": "たんけんボックス 02"
+  }
+]

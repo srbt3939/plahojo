@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1120">
+  <title>プラコロ 補助ツール 「プラほじょくん」</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top-row">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <h1>プラほじょくん</h1>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btn-reset-match" class="btn-util">↺ リセット</button>
+      </div>
+    </div>
+    <nav class="view-tabs" role="tablist" aria-label="画面切り替え">
+      <button type="button" class="view-tab is-active" id="tab-setup" role="tab" aria-selected="true" data-view="setup">
+        ポケモン・技選択
+      </button>
+      <button type="button" class="view-tab" id="tab-battle" role="tab" aria-selected="false" data-view="battle">
+        対戦スコアボード
+      </button>
+    </nav>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: Pokemon & Move Card Selection Screen (Player only)            -->
+  <!-- ===================================================================== -->
+  <main class="setup-view" id="view-setup">
+    <!-- Selected Summary Bar -->
+    <section class="setup-top-bar" aria-label="選択状況">
+      <div class="setup-player-card">
+        <div class="setup-player-avatar" id="setup-avatar"></div>
+        <div class="setup-player-meta">
+          <div class="setup-player-title">
+            <span class="player-pill p1">自分</span>
+            <span class="setup-poke-name" id="setup-poke-name">未選択</span>
+          </div>
+          <div class="setup-player-sub">
+            <span id="setup-hp">HP 120</span>
+            <span>・</span>
+            <span id="setup-moves-count">技 0枚</span>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="btn-start-battle" class="btn-tactile btn-start-battle">
+        この内容で対戦開始 ▶
+      </button>
+    </section>
+
+    <!-- STEP 1: Pokemon Selection (Collapsible) -->
+    <section class="catalog-section" id="setup-pokemon-section" aria-label="ポケモン選択">
+      <div class="catalog-header step1-header" id="step1-header">
+        <button type="button" class="step1-toggle-btn" id="btn-toggle-step1" aria-expanded="true" aria-controls="step1-body">
+          <span class="step-pill">STEP 1</span>
+          <h2>ポケモンを選択</h2>
+          <span class="step1-selected-badge" id="step1-selected-badge" hidden></span>
+          <span class="step1-chevron" id="step1-chevron" aria-hidden="true">▾</span>
+        </button>
+      </div>
+      <div class="step1-body" id="step1-body">
+        <div class="filter-bar" id="pokemon-filter-bar">
+          <div class="filter-pills" id="pokemon-category-pills" role="group" aria-label="シリーズ絞り込み">
+            <button type="button" class="filter-pill is-active" data-poke-category="all">すべて</button>
+            <button type="button" class="filter-pill" data-poke-category="スタートセット">スタート</button>
+            <button type="button" class="filter-pill" data-poke-category="進化セット">進化セット</button>
+            <button type="button" class="filter-pill" data-poke-category="たんけんボックス01">たんけん01</button>
+            <button type="button" class="filter-pill" data-poke-category="たんけんボックス02">たんけん02</button>
+          </div>
+          <input
+            type="search"
+            class="filter-search"
+            id="pokemon-search-input"
+            placeholder="ポケモン名で検索..."
+            aria-label="ポケモン名で検索"
+          >
+        </div>
+        <div class="pokemon-grid" id="setup-pokemon-grid"></div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Move Cards Selection -->
+    <section class="catalog-section" id="setup-moves-section" aria-label="技カード選択">
+      <div class="catalog-header">
+        <div class="catalog-title-wrap">
+          <span class="step-pill">STEP 2</span>
+          <h2>技カードを選択</h2>
+          <span class="selected-count-pill" id="setup-moves-selected-pill">選択中: 0枚</span>
+        </div>
+        <div class="catalog-toolbar">
+          <button type="button" class="btn-mini" id="btn-clear-selected-moves">クリア</button>
+        </div>
+      </div>
+      <div class="filter-pills" id="moves-filter-pills" role="group" aria-label="技カードの絞り込み">
+        <button type="button" class="filter-pill is-active" data-move-filter="matched" id="btn-move-filter-matched">選択ポケモン用</button>
+        <button type="button" class="filter-pill" data-move-filter="all">すべて表示</button>
+      </div>
+      <div class="cards-grid" id="setup-moves-grid"></div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: Bold Tabletop Battle Scoreboard (Portrait Mobile-first)       -->
+  <!-- ===================================================================== -->
+  <main class="arena" id="view-battle" hidden>
+    <!-- Opponent Panel (Top: Bold Orange Accent, HP Only) -->
+    <section class="board-panel panel-opponent" data-player="p2" aria-label="相手のHPパネル">
+      <header class="board-header">
+        <div class="board-player-label">
+          <i class="label-dot">相</i>
+          <span>OPPONENT</span>
+        </div>
+        <div class="hp-presets" aria-label="相手の基準HP">
+          <button type="button" class="btn-preset" data-opponent-preset="120">120</button>
+          <button type="button" class="btn-preset" data-opponent-preset="150">150</button>
+          <button type="button" class="btn-preset" data-opponent-preset="180">180</button>
+        </div>
+      </header>
+
+      <div class="hp-hero">
+        <div class="hp-hero-meta">
+          <span class="hp-eyebrow">HP</span>
+          <span class="hp-status-badge" data-role="hp-status" hidden></span>
+        </div>
+        <strong class="hp-giant" data-role="hp-current">120</strong>
+        <div class="hp-bar-track" aria-hidden="true">
+          <div class="hp-bar-fill" data-role="hp-bar"></div>
+        </div>
+      </div>
+
+      <!-- Primary Giant -10 / +10 Controls -->
+      <div class="hp-primary-controls">
+        <button type="button" class="btn-tactile btn-hp-giant hp-minus" data-hp-delta="-10">
+          <span>−</span><b>10</b>
+        </button>
+        <button type="button" class="btn-tactile btn-hp-giant hp-plus" data-hp-delta="10">
+          <span>＋</span><b>10</b>
+        </button>
+      </div>
+
+      <!-- Secondary Quick Steps & Utility -->
+      <div class="hp-sub-row">
+        <div class="hp-quick-chips">
+          <button type="button" class="btn-chip damage" data-hp-delta="-50">-50</button>
+          <button type="button" class="btn-chip damage" data-hp-delta="-30">-30</button>
+          <button type="button" class="btn-chip damage" data-hp-delta="-20">-20</button>
+          <button type="button" class="btn-chip heal" data-hp-delta="20">+20</button>
+          <button type="button" class="btn-chip heal" data-hp-delta="30">+30</button>
+          <button type="button" class="btn-chip heal" data-hp-delta="50">+50</button>
+        </div>
+        <div class="hp-inline-utils">
+          <label class="hp-init-inline">
+            基準
+            <input type="number" class="hp-initial-input" data-role="hp-initial" min="10" step="10" value="120">
+          </label>
+          <button type="button" class="btn-mini" data-action="hp-undo" disabled>↩ 戻す</button>
+          <button type="button" class="btn-mini" data-action="hp-reset">↺ 初期化</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- My Panel (Bottom: Bold Blue Accent, Pokemon + Giant HP + Move Cards) -->
+    <section class="board-panel panel-player" data-player="p1" aria-label="自分のパネル">
+      <header class="board-header">
+        <div class="player-identity">
+          <button type="button" class="battle-poke-avatar" data-role="poke-avatar" title="ポケモン画像を拡大表示"></button>
+          <div class="player-name-block">
+            <div class="player-name-row">
+              <span class="player-pill p1">自分</span>
+              <input
+                type="text"
+                class="player-name-input"
+                data-role="player-name"
+                value="自分"
+                aria-label="自分のポケモン名"
+                maxlength="24"
+              >
+            </div>
+            <div class="moves-counter" data-role="moves-counter">残り技: 0 / 0</div>
+          </div>
+        </div>
+        <button type="button" class="btn-tactile btn-evolve" data-action="open-evolve" hidden>✨ 進化</button>
+      </header>
+
+      <div class="hp-hero">
+        <div class="hp-hero-meta">
+          <span class="hp-eyebrow">HP</span>
+          <span class="hp-status-badge" data-role="hp-status" hidden></span>
+        </div>
+        <strong class="hp-giant" data-role="hp-current">120</strong>
+        <div class="hp-bar-track" aria-hidden="true">
+          <div class="hp-bar-fill" data-role="hp-bar"></div>
+        </div>
+      </div>
+
+      <!-- Primary Giant -10 / +10 Controls -->
+      <div class="hp-primary-controls">
+        <button type="button" class="btn-tactile btn-hp-giant hp-minus" data-hp-delta="-10">
+          <span>−</span><b>10</b>
+        </button>
+        <button type="button" class="btn-tactile btn-hp-giant hp-plus" data-hp-delta="10">
+          <span>＋</span><b>10</b>
+        </button>
+      </div>
+
+      <!-- Secondary Quick Steps & Utility -->
+      <div class="hp-sub-row">
+        <div class="hp-quick-chips">
+          <button type="button" class="btn-chip damage" data-hp-delta="-50">-50</button>
+          <button type="button" class="btn-chip damage" data-hp-delta="-30">-30</button>
+          <button type="button" class="btn-chip damage" data-hp-delta="-20">-20</button>
+          <button type="button" class="btn-chip heal" data-hp-delta="20">+20</button>
+          <button type="button" class="btn-chip heal" data-hp-delta="30">+30</button>
+          <button type="button" class="btn-chip heal" data-hp-delta="50">+50</button>
+        </div>
+        <div class="hp-inline-utils">
+          <label class="hp-init-inline">
+            基準
+            <input type="number" class="hp-initial-input" data-role="hp-initial" min="10" step="10" value="120">
+          </label>
+          <button type="button" class="btn-mini" data-action="hp-undo" disabled>↩ 戻す</button>
+          <button type="button" class="btn-mini" data-action="hp-reset">↺ 初期化</button>
+        </div>
+      </div>
+
+      <!-- Move Cards Tray -->
+      <div class="cards-section">
+        <div class="cards-header">
+          <h2>技カード</h2>
+          <div class="cards-toolbar">
+            <button type="button" class="btn-mini btn-unseal-all" data-action="unseal-all-cards" hidden>🔓 封印解除</button>
+            <button type="button" class="btn-mini" data-action="restore-all-cards">↺ すべて復活</button>
+          </div>
+        </div>
+
+        <div class="selection-bar" data-role="selection-bar">
+          <div class="selection-info" data-role="selection-info">
+            使う技カードをタップしてください
+          </div>
+          <div class="selection-actions" data-role="selection-actions" hidden>
+            <button type="button" class="btn-mini" data-action="cancel-selection">解除</button>
+            <button type="button" class="btn-tactile btn-seal" data-action="seal-selected-card">🔒 封印</button>
+            <button type="button" class="btn-tactile btn-use" data-action="use-selected-card">この技を使用</button>
+          </div>
+        </div>
+
+        <div class="cards-grid" data-role="cards-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Evolve & Change Moves Modal -->
+  <div class="modal-backdrop" id="evolve-modal" hidden>
+    <div class="modal-dialog modal-dialog-wide" role="dialog" aria-modal="true" aria-labelledby="evolve-modal-title">
+      <div class="modal-header">
+        <h3 id="evolve-modal-title">ポケモンを進化させる</h3>
+        <button type="button" class="btn-icon" id="evolve-modal-close" aria-label="閉じる">✕</button>
+      </div>
+      <div class="modal-body evolve-modal-body">
+        <div class="evolve-banner">
+          <div class="evolve-poke-box">
+            <div class="evolve-avatar" id="evolve-from-avatar"></div>
+            <div class="evolve-poke-info">
+              <div class="evolve-poke-name" id="evolve-from-name">フシギダネ</div>
+              <div class="evolve-poke-hp" id="evolve-from-hp">初期HP 120</div>
+            </div>
+          </div>
+          <div class="evolve-arrow" aria-hidden="true">➡</div>
+          <div class="evolve-poke-box is-target">
+            <div class="evolve-avatar" id="evolve-to-avatar"></div>
+            <div class="evolve-poke-info">
+              <div class="evolve-poke-name" id="evolve-to-name">フシギソウ</div>
+              <div class="evolve-poke-hp" id="evolve-to-hp">初期HP 150</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="evolve-option-box">
+          <div class="evolve-section-label">進化時のHPの扱い</div>
+          <div class="evolve-hp-options" role="radiogroup" aria-label="進化時のHPの扱い">
+            <label class="evolve-radio">
+              <input type="radio" name="evolve-hp-mode" value="add-diff" checked>
+              <span id="evolve-hp-diff-label">上昇分（+30）を現在HPに加算</span>
+            </label>
+            <label class="evolve-radio">
+              <input type="radio" name="evolve-hp-mode" value="reset-new">
+              <span id="evolve-hp-reset-label">進化後の初期HPにする</span>
+            </label>
+            <label class="evolve-radio">
+              <input type="radio" name="evolve-hp-mode" value="keep">
+              <span>現在HPをそのまま維持</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="evolve-moves-section">
+          <div class="evolve-moves-header">
+            <div class="evolve-moves-title-wrap">
+              <span class="evolve-section-label">進化後の技カードを選択</span>
+              <span class="selected-count-pill" id="evolve-moves-count">選択中: 0枚</span>
+            </div>
+            <div class="evolve-moves-actions">
+              <label class="evolve-checkbox">
+                <input type="checkbox" id="evolve-reset-used" checked>
+                <span>選択した技をすべて未使用にする</span>
+              </label>
+              <button type="button" class="btn-mini" id="btn-evolve-clear-moves">クリア</button>
+            </div>
+          </div>
+          <div class="filter-pills" id="evolve-moves-filter-pills" role="group" aria-label="進化後の技カード絞り込み">
+            <button type="button" class="filter-pill is-active" data-evolve-move-filter="matched" id="btn-evolve-filter-matched">進化先ポケモン用</button>
+            <button type="button" class="filter-pill" data-evolve-move-filter="all">すべて表示</button>
+          </div>
+          <div class="cards-grid evolve-moves-grid" id="evolve-moves-grid"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-mini" id="evolve-modal-cancel">キャンセル</button>
+          <button type="button" class="btn-tactile btn-evolve" id="evolve-modal-confirm">✨ 進化を確定する</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zoom Preview Modal -->
+  <div class="modal-backdrop" id="zoom-modal" hidden>
+    <div class="zoom-dialog" role="dialog" aria-modal="true" aria-labelledby="zoom-title">
+      <div class="zoom-header">
+        <h3 id="zoom-title"></h3>
+        <button type="button" class="btn-icon" id="zoom-close" aria-label="閉じる">✕</button>
+      </div>
+      <div class="zoom-body">
+        <img id="zoom-image" alt="">
+        <p id="zoom-note" class="zoom-note"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

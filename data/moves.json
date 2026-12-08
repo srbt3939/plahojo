@@ -1,0 +1,2117 @@
+[
+  {
+    "id": "waza-st01-01-wazacard01",
+    "name": "つるのムチ",
+    "pokemon": [
+      "フシギダネ"
+    ],
+    "image": "images/moves/waza-st01-01-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st01-01-wazacard02",
+    "name": "はっぱカッター",
+    "pokemon": [
+      "フシギダネ"
+    ],
+    "image": "images/moves/waza-st01-01-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st01-01-wazacard03",
+    "name": "やどりぎのタネ",
+    "pokemon": [
+      "フシギダネ"
+    ],
+    "image": "images/moves/waza-st01-01-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st01-01-wazacard04",
+    "name": "くさむすび",
+    "pokemon": [
+      "フシギダネ"
+    ],
+    "image": "images/moves/waza-st01-01-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st01-01-wazacard05",
+    "name": "とつげき",
+    "pokemon": [
+      "フシギダネ"
+    ],
+    "image": "images/moves/waza-st01-01-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st01-01-wazacard06",
+    "name": "ギガドレイン",
+    "pokemon": [
+      "フシギダネ"
+    ],
+    "image": "images/moves/waza-st01-01-wazacard06.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st01-01-wazacard07",
+    "name": "アシッドボム",
+    "pokemon": [
+      "フシギダネ"
+    ],
+    "image": "images/moves/waza-st01-01-wazacard07.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es01-01-wazacard01",
+    "name": "ひっかける",
+    "pokemon": [
+      "フシギダネ"
+    ],
+    "image": "images/moves/waza-es01-01-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es01-01-wazacard02",
+    "name": "プチドレイン",
+    "pokemon": [
+      "フシギダネ"
+    ],
+    "image": "images/moves/waza-es01-01-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es01-01-wazacard03",
+    "name": "タネばくだん",
+    "pokemon": [
+      "フシギダネ"
+    ],
+    "image": "images/moves/waza-es01-01-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es01-01-wazacard04",
+    "name": "進化チャンス！",
+    "pokemon": [
+      "フシギダネ"
+    ],
+    "image": "images/moves/waza-es01-01-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st02-01-wazacard01",
+    "name": "ひのこ",
+    "pokemon": [
+      "ヒトカゲ"
+    ],
+    "image": "images/moves/waza-st02-01-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st02-01-wazacard02",
+    "name": "ヒートアップ",
+    "pokemon": [
+      "ヒトカゲ"
+    ],
+    "image": "images/moves/waza-st02-01-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st02-01-wazacard03",
+    "name": "かえんほうしゃ",
+    "pokemon": [
+      "ヒトカゲ"
+    ],
+    "image": "images/moves/waza-st02-01-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st02-01-wazacard04",
+    "name": "ほのおのキバ",
+    "pokemon": [
+      "ヒトカゲ"
+    ],
+    "image": "images/moves/waza-st02-01-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st02-01-wazacard05",
+    "name": "フレアストーム",
+    "pokemon": [
+      "ヒトカゲ"
+    ],
+    "image": "images/moves/waza-st02-01-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st02-01-wazacard06",
+    "name": "かみなりパンチ",
+    "pokemon": [
+      "ヒトカゲ"
+    ],
+    "image": "images/moves/waza-st02-01-wazacard06.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st02-01-wazacard07",
+    "name": "メタルクロー",
+    "pokemon": [
+      "ヒトカゲ"
+    ],
+    "image": "images/moves/waza-st02-01-wazacard07.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es02-01-wazacard01",
+    "name": "もやす",
+    "pokemon": [
+      "ヒトカゲ"
+    ],
+    "image": "images/moves/waza-es02-01-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es02-01-wazacard02",
+    "name": "ほのおのツメ",
+    "pokemon": [
+      "ヒトカゲ"
+    ],
+    "image": "images/moves/waza-es02-01-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es02-01-wazacard03",
+    "name": "ヒートタックル",
+    "pokemon": [
+      "ヒトカゲ"
+    ],
+    "image": "images/moves/waza-es02-01-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es02-01-wazacard04",
+    "name": "進化チャンス！",
+    "pokemon": [
+      "ヒトカゲ"
+    ],
+    "image": "images/moves/waza-es02-01-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st03-01-wazacard01",
+    "name": "みずでっぽう",
+    "pokemon": [
+      "ゼニガメ"
+    ],
+    "image": "images/moves/waza-st03-01-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st03-01-wazacard02",
+    "name": "からにこもる",
+    "pokemon": [
+      "ゼニガメ"
+    ],
+    "image": "images/moves/waza-st03-01-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st03-01-wazacard03",
+    "name": "みずのはどう",
+    "pokemon": [
+      "ゼニガメ"
+    ],
+    "image": "images/moves/waza-st03-01-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st03-01-wazacard04",
+    "name": "シェルアタック",
+    "pokemon": [
+      "ゼニガメ"
+    ],
+    "image": "images/moves/waza-st03-01-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st03-01-wazacard05",
+    "name": "バブルこうせん",
+    "pokemon": [
+      "ゼニガメ"
+    ],
+    "image": "images/moves/waza-st03-01-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st03-01-wazacard06",
+    "name": "ハイドロアンガー",
+    "pokemon": [
+      "ゼニガメ"
+    ],
+    "image": "images/moves/waza-st03-01-wazacard06.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st03-01-wazacard07",
+    "name": "マッドショット",
+    "pokemon": [
+      "ゼニガメ"
+    ],
+    "image": "images/moves/waza-st03-01-wazacard07.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es03-01-wazacard01",
+    "name": "みずかけ",
+    "pokemon": [
+      "ゼニガメ"
+    ],
+    "image": "images/moves/waza-es03-01-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es03-01-wazacard02",
+    "name": "こうらタックル",
+    "pokemon": [
+      "ゼニガメ"
+    ],
+    "image": "images/moves/waza-es03-01-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es03-01-wazacard03",
+    "name": "かいてんアタック",
+    "pokemon": [
+      "ゼニガメ"
+    ],
+    "image": "images/moves/waza-es03-01-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es03-01-wazacard04",
+    "name": "進化チャンス！",
+    "pokemon": [
+      "ゼニガメ"
+    ],
+    "image": "images/moves/waza-es03-01-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st04-01-wazacard01",
+    "name": "かじる",
+    "pokemon": [
+      "ピカチュウ"
+    ],
+    "image": "images/moves/waza-st04-01-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st04-01-wazacard02",
+    "name": "でんきショック",
+    "pokemon": [
+      "ピカチュウ"
+    ],
+    "image": "images/moves/waza-st04-01-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st04-01-wazacard03",
+    "name": "エレキラッシュ",
+    "pokemon": [
+      "ピカチュウ"
+    ],
+    "image": "images/moves/waza-st04-01-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st04-01-wazacard04",
+    "name": "10まんボルト",
+    "pokemon": [
+      "ピカチュウ"
+    ],
+    "image": "images/moves/waza-st04-01-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st04-01-wazacard05",
+    "name": "かみなり",
+    "pokemon": [
+      "ピカチュウ"
+    ],
+    "image": "images/moves/waza-st04-01-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st04-01-wazacard06",
+    "name": "ボルテッカー",
+    "pokemon": [
+      "ピカチュウ"
+    ],
+    "image": "images/moves/waza-st04-01-wazacard06.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st04-01-wazacard07",
+    "name": "アイアンテール",
+    "pokemon": [
+      "ピカチュウ"
+    ],
+    "image": "images/moves/waza-st04-01-wazacard07.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st05-01-wazacard01",
+    "name": "しっぽではたく",
+    "pokemon": [
+      "イーブイ"
+    ],
+    "image": "images/moves/waza-st05-01-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st05-01-wazacard02",
+    "name": "たいあたり",
+    "pokemon": [
+      "イーブイ"
+    ],
+    "image": "images/moves/waza-st05-01-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st05-01-wazacard03",
+    "name": "とっしん",
+    "pokemon": [
+      "イーブイ"
+    ],
+    "image": "images/moves/waza-st05-01-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st05-01-wazacard04",
+    "name": "はねまわる",
+    "pokemon": [
+      "イーブイ"
+    ],
+    "image": "images/moves/waza-st05-01-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st05-01-wazacard05",
+    "name": "ぜんりょくダッシュ",
+    "pokemon": [
+      "イーブイ"
+    ],
+    "image": "images/moves/waza-st05-01-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st05-01-wazacard06",
+    "name": "あまえる",
+    "pokemon": [
+      "イーブイ"
+    ],
+    "image": "images/moves/waza-st05-01-wazacard06.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st05-01-wazacard07",
+    "name": "かみつく",
+    "pokemon": [
+      "イーブイ"
+    ],
+    "image": "images/moves/waza-st05-01-wazacard07.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st06-01-wazacard01",
+    "name": "ねんりき",
+    "pokemon": [
+      "ミュウ"
+    ],
+    "image": "images/moves/waza-st06-01-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st06-01-wazacard02",
+    "name": "サイケこうせん",
+    "pokemon": [
+      "ミュウ"
+    ],
+    "image": "images/moves/waza-st06-01-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st06-01-wazacard03",
+    "name": "バリアー",
+    "pokemon": [
+      "ミュウ"
+    ],
+    "image": "images/moves/waza-st06-01-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st06-01-wazacard04",
+    "name": "メモリースキップ",
+    "pokemon": [
+      "ミュウ"
+    ],
+    "image": "images/moves/waza-st06-01-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st06-01-wazacard05",
+    "name": "サイコショット",
+    "pokemon": [
+      "ミュウ"
+    ],
+    "image": "images/moves/waza-st06-01-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st06-01-wazacard06",
+    "name": "サイコキネシス",
+    "pokemon": [
+      "ミュウ"
+    ],
+    "image": "images/moves/waza-st06-01-wazacard06.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st06-01-wazacard07",
+    "name": "リフレクション",
+    "pokemon": [
+      "ミュウ"
+    ],
+    "image": "images/moves/waza-st06-01-wazacard07.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st07-01-wazacard01",
+    "name": "ガスでつつむ",
+    "pokemon": [
+      "ゲンガー"
+    ],
+    "image": "images/moves/waza-st07-01-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st07-01-wazacard02",
+    "name": "ホロウショット",
+    "pokemon": [
+      "ゲンガー"
+    ],
+    "image": "images/moves/waza-st07-01-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st07-01-wazacard03",
+    "name": "まっさかさま",
+    "pokemon": [
+      "ゲンガー"
+    ],
+    "image": "images/moves/waza-st07-01-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st07-01-wazacard04",
+    "name": "かげしばり",
+    "pokemon": [
+      "ゲンガー"
+    ],
+    "image": "images/moves/waza-st07-01-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st07-01-wazacard05",
+    "name": "ヘドロばくだん",
+    "pokemon": [
+      "ゲンガー"
+    ],
+    "image": "images/moves/waza-st07-01-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st07-01-wazacard06",
+    "name": "ファントムトリック",
+    "pokemon": [
+      "ゲンガー"
+    ],
+    "image": "images/moves/waza-st07-01-wazacard06.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st07-01-wazacard07",
+    "name": "サイコウェーブ",
+    "pokemon": [
+      "ゲンガー"
+    ],
+    "image": "images/moves/waza-st07-01-wazacard07.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st08-01-wazacard01",
+    "name": "ビーム",
+    "pokemon": [
+      "メタグロス"
+    ],
+    "image": "images/moves/waza-st08-01-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st08-01-wazacard02",
+    "name": "しそくえんざん",
+    "pokemon": [
+      "メタグロス"
+    ],
+    "image": "images/moves/waza-st08-01-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st08-01-wazacard03",
+    "name": "ワイドプレス",
+    "pokemon": [
+      "メタグロス"
+    ],
+    "image": "images/moves/waza-st08-01-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st08-01-wazacard04",
+    "name": "ストレートスタンプ",
+    "pokemon": [
+      "メタグロス"
+    ],
+    "image": "images/moves/waza-st08-01-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st08-01-wazacard05",
+    "name": "コメットパンチ",
+    "pokemon": [
+      "メタグロス"
+    ],
+    "image": "images/moves/waza-st08-01-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st08-01-wazacard06",
+    "name": "ヘビーボンバー",
+    "pokemon": [
+      "メタグロス"
+    ],
+    "image": "images/moves/waza-st08-01-wazacard06.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st08-01-wazacard07",
+    "name": "だいばくはつ",
+    "pokemon": [
+      "メタグロス"
+    ],
+    "image": "images/moves/waza-st08-01-wazacard07.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st09-01-wazacard01",
+    "name": "キック",
+    "pokemon": [
+      "ルカリオ"
+    ],
+    "image": "images/moves/waza-st09-01-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st09-01-wazacard02",
+    "name": "はっけい",
+    "pokemon": [
+      "ルカリオ"
+    ],
+    "image": "images/moves/waza-st09-01-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st09-01-wazacard03",
+    "name": "はどうナックル",
+    "pokemon": [
+      "ルカリオ"
+    ],
+    "image": "images/moves/waza-st09-01-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st09-01-wazacard04",
+    "name": "まわしげり",
+    "pokemon": [
+      "ルカリオ"
+    ],
+    "image": "images/moves/waza-st09-01-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st09-01-wazacard05",
+    "name": "オーラづき",
+    "pokemon": [
+      "ルカリオ"
+    ],
+    "image": "images/moves/waza-st09-01-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st09-01-wazacard06",
+    "name": "はどうだん",
+    "pokemon": [
+      "ルカリオ"
+    ],
+    "image": "images/moves/waza-st09-01-wazacard06.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st09-01-wazacard07",
+    "name": "メタルクロー",
+    "pokemon": [
+      "ルカリオ"
+    ],
+    "image": "images/moves/waza-st09-01-wazacard07.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st10-01-wazacard01",
+    "name": "つつく",
+    "pokemon": [
+      "チルタリス"
+    ],
+    "image": "images/moves/waza-st10-01-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st10-01-wazacard02",
+    "name": "ふわふわひこう",
+    "pokemon": [
+      "チルタリス"
+    ],
+    "image": "images/moves/waza-st10-01-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st10-01-wazacard03",
+    "name": "はねやすめ",
+    "pokemon": [
+      "チルタリス"
+    ],
+    "image": "images/moves/waza-st10-01-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st10-01-wazacard04",
+    "name": "つばめがえし",
+    "pokemon": [
+      "チルタリス"
+    ],
+    "image": "images/moves/waza-st10-01-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st10-01-wazacard05",
+    "name": "そらをとぶ",
+    "pokemon": [
+      "チルタリス"
+    ],
+    "image": "images/moves/waza-st10-01-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st10-01-wazacard06",
+    "name": "ゴッドバード",
+    "pokemon": [
+      "チルタリス"
+    ],
+    "image": "images/moves/waza-st10-01-wazacard06.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st10-01-wazacard07",
+    "name": "ムーンフォース",
+    "pokemon": [
+      "チルタリス"
+    ],
+    "image": "images/moves/waza-st10-01-wazacard07.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st11-01-wazacard01",
+    "name": "りゅうのはどう",
+    "pokemon": [
+      "カイリュー"
+    ],
+    "image": "images/moves/waza-st11-01-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st11-01-wazacard02",
+    "name": "ツメできりさく",
+    "pokemon": [
+      "カイリュー"
+    ],
+    "image": "images/moves/waza-st11-01-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st11-01-wazacard03",
+    "name": "たたきつぶす",
+    "pokemon": [
+      "カイリュー"
+    ],
+    "image": "images/moves/waza-st11-01-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st11-01-wazacard04",
+    "name": "ドラゴンブラスト",
+    "pokemon": [
+      "カイリュー"
+    ],
+    "image": "images/moves/waza-st11-01-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st11-01-wazacard05",
+    "name": "スケイルプレス",
+    "pokemon": [
+      "カイリュー"
+    ],
+    "image": "images/moves/waza-st11-01-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st11-01-wazacard06",
+    "name": "ハリケーンテール",
+    "pokemon": [
+      "カイリュー"
+    ],
+    "image": "images/moves/waza-st11-01-wazacard06.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-st11-01-wazacard07",
+    "name": "しんそく",
+    "pokemon": [
+      "カイリュー"
+    ],
+    "image": "images/moves/waza-st11-01-wazacard07.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es01-02-wazacard01",
+    "name": "リーフタックル",
+    "pokemon": [
+      "フシギソウ"
+    ],
+    "image": "images/moves/waza-es01-02-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es01-02-wazacard02",
+    "name": "ねむりごな",
+    "pokemon": [
+      "フシギソウ"
+    ],
+    "image": "images/moves/waza-es01-02-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es01-02-wazacard03",
+    "name": "メガドレイン",
+    "pokemon": [
+      "フシギソウ"
+    ],
+    "image": "images/moves/waza-es01-02-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es01-02-wazacard04",
+    "name": "進化チャンス！",
+    "pokemon": [
+      "フシギソウ"
+    ],
+    "image": "images/moves/waza-es01-02-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es01-03-wazacard01",
+    "name": "パワードレイン",
+    "pokemon": [
+      "フシギバナ"
+    ],
+    "image": "images/moves/waza-es01-03-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es01-03-wazacard02",
+    "name": "こうごうせい",
+    "pokemon": [
+      "フシギバナ"
+    ],
+    "image": "images/moves/waza-es01-03-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es01-03-wazacard03",
+    "name": "リーフストーム",
+    "pokemon": [
+      "フシギバナ"
+    ],
+    "image": "images/moves/waza-es01-03-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es01-03-wazacard04",
+    "name": "ブロッサムトルネード",
+    "pokemon": [
+      "フシギバナ"
+    ],
+    "image": "images/moves/waza-es01-03-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es01-03-wazacard05",
+    "name": "ポイズンウィップ",
+    "pokemon": [
+      "フシギバナ"
+    ],
+    "image": "images/moves/waza-es01-03-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es02-02-wazacard01",
+    "name": "ひをはく",
+    "pokemon": [
+      "リザード"
+    ],
+    "image": "images/moves/waza-es02-02-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es02-02-wazacard02",
+    "name": "あついえんまく",
+    "pokemon": [
+      "リザード"
+    ],
+    "image": "images/moves/waza-es02-02-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es02-02-wazacard03",
+    "name": "フレアテール",
+    "pokemon": [
+      "リザード"
+    ],
+    "image": "images/moves/waza-es02-02-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es02-02-wazacard04",
+    "name": "進化チャンス！",
+    "pokemon": [
+      "リザード"
+    ],
+    "image": "images/moves/waza-es02-02-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es02-03-wazacard01",
+    "name": "フレイムアクセル",
+    "pokemon": [
+      "リザードン"
+    ],
+    "image": "images/moves/waza-es02-03-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es02-03-wazacard02",
+    "name": "ほのおのつばさ",
+    "pokemon": [
+      "リザードン"
+    ],
+    "image": "images/moves/waza-es02-03-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es02-03-wazacard03",
+    "name": "フレアストーム",
+    "pokemon": [
+      "リザードン"
+    ],
+    "image": "images/moves/waza-es02-03-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es02-03-wazacard04",
+    "name": "ブラストバーン",
+    "pokemon": [
+      "リザードン"
+    ],
+    "image": "images/moves/waza-es02-03-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es02-03-wazacard05",
+    "name": "かみなりパンチ",
+    "pokemon": [
+      "リザードン"
+    ],
+    "image": "images/moves/waza-es02-03-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es03-02-wazacard01",
+    "name": "スプラッシュ",
+    "pokemon": [
+      "カメール"
+    ],
+    "image": "images/moves/waza-es03-02-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es03-02-wazacard02",
+    "name": "こうらプレス",
+    "pokemon": [
+      "カメール"
+    ],
+    "image": "images/moves/waza-es03-02-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es03-02-wazacard03",
+    "name": "アクアテール",
+    "pokemon": [
+      "カメール"
+    ],
+    "image": "images/moves/waza-es03-02-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es03-02-wazacard04",
+    "name": "進化チャンス！",
+    "pokemon": [
+      "カメール"
+    ],
+    "image": "images/moves/waza-es03-02-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es03-03-wazacard01",
+    "name": "こうらストライク",
+    "pokemon": [
+      "カメックス"
+    ],
+    "image": "images/moves/waza-es03-03-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es03-03-wazacard02",
+    "name": "ダブルランチャー",
+    "pokemon": [
+      "カメックス"
+    ],
+    "image": "images/moves/waza-es03-03-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es03-03-wazacard03",
+    "name": "ハイドロアンガー",
+    "pokemon": [
+      "カメックス"
+    ],
+    "image": "images/moves/waza-es03-03-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es03-03-wazacard04",
+    "name": "げきりゅうシェルター",
+    "pokemon": [
+      "カメックス"
+    ],
+    "image": "images/moves/waza-es03-03-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-es03-03-wazacard05",
+    "name": "きあいだま",
+    "pokemon": [
+      "カメックス"
+    ],
+    "image": "images/moves/waza-es03-03-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-04-wazacard01",
+    "name": "アイスウイング",
+    "pokemon": [
+      "フリーザー"
+    ],
+    "image": "images/moves/waza-eb01-04-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-04-wazacard02",
+    "name": "いてつくやいば",
+    "pokemon": [
+      "フリーザー"
+    ],
+    "image": "images/moves/waza-eb01-04-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-04-wazacard03",
+    "name": "ブリザードストーム",
+    "pokemon": [
+      "フリーザー"
+    ],
+    "image": "images/moves/waza-eb01-04-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-04-wazacard04",
+    "name": "エアカッター",
+    "pokemon": [
+      "フリーザー"
+    ],
+    "image": "images/moves/waza-eb01-04-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-04-wazacard05",
+    "name": "はねやすめ",
+    "pokemon": [
+      "フリーザー"
+    ],
+    "image": "images/moves/waza-eb01-04-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-04-wazacard06",
+    "name": "フリーズダイブ",
+    "pokemon": [
+      "フリーザー"
+    ],
+    "image": "images/moves/waza-eb01-04-wazacard06.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-04-wazacard07",
+    "name": "アイスショット",
+    "pokemon": [
+      "フリーザー"
+    ],
+    "image": "images/moves/waza-eb01-04-wazacard07.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-04-wazacard08",
+    "name": "コールドブレス",
+    "pokemon": [
+      "フリーザー"
+    ],
+    "image": "images/moves/waza-eb01-04-wazacard08.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-04-wazacard09",
+    "name": "ぜったいれいど",
+    "pokemon": [
+      "フリーザー"
+    ],
+    "image": "images/moves/waza-eb01-04-wazacard09.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-04-wazacard10",
+    "name": "そらをとぶ",
+    "pokemon": [
+      "フリーザー"
+    ],
+    "image": "images/moves/waza-eb01-04-wazacard10.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-05-wazacard01",
+    "name": "でんじフラッシュ",
+    "pokemon": [
+      "サンダー"
+    ],
+    "image": "images/moves/waza-eb01-05-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-05-wazacard02",
+    "name": "でんきショック",
+    "pokemon": [
+      "サンダー"
+    ],
+    "image": "images/moves/waza-eb01-05-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-05-wazacard03",
+    "name": "ボルトラッシュ",
+    "pokemon": [
+      "サンダー"
+    ],
+    "image": "images/moves/waza-eb01-05-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-05-wazacard04",
+    "name": "つばめがえし",
+    "pokemon": [
+      "サンダー"
+    ],
+    "image": "images/moves/waza-eb01-05-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-05-wazacard05",
+    "name": "バリバリウイング",
+    "pokemon": [
+      "サンダー"
+    ],
+    "image": "images/moves/waza-eb01-05-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-05-wazacard06",
+    "name": "ダブルサンダー",
+    "pokemon": [
+      "サンダー"
+    ],
+    "image": "images/moves/waza-eb01-05-wazacard06.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-05-wazacard07",
+    "name": "エレキアロー",
+    "pokemon": [
+      "サンダー"
+    ],
+    "image": "images/moves/waza-eb01-05-wazacard07.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-05-wazacard08",
+    "name": "ほうでん",
+    "pokemon": [
+      "サンダー"
+    ],
+    "image": "images/moves/waza-eb01-05-wazacard08.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-05-wazacard09",
+    "name": "サンダーチェイン",
+    "pokemon": [
+      "サンダー"
+    ],
+    "image": "images/moves/waza-eb01-05-wazacard09.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-05-wazacard10",
+    "name": "そらをとぶ",
+    "pokemon": [
+      "サンダー"
+    ],
+    "image": "images/moves/waza-eb01-05-wazacard10.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-06-wazacard01",
+    "name": "ほのおのつばさ",
+    "pokemon": [
+      "ファイヤー"
+    ],
+    "image": "images/moves/waza-eb01-06-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-06-wazacard02",
+    "name": "ねっぷう",
+    "pokemon": [
+      "ファイヤー"
+    ],
+    "image": "images/moves/waza-eb01-06-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-06-wazacard03",
+    "name": "かえんほうしゃ",
+    "pokemon": [
+      "ファイヤー"
+    ],
+    "image": "images/moves/waza-eb01-06-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-06-wazacard04",
+    "name": "フレアドライブ",
+    "pokemon": [
+      "ファイヤー"
+    ],
+    "image": "images/moves/waza-eb01-06-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-06-wazacard05",
+    "name": "ぼうふう",
+    "pokemon": [
+      "ファイヤー"
+    ],
+    "image": "images/moves/waza-eb01-06-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-06-wazacard06",
+    "name": "ほのおのうず",
+    "pokemon": [
+      "ファイヤー"
+    ],
+    "image": "images/moves/waza-eb01-06-wazacard06.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-06-wazacard07",
+    "name": "ヒートブレス",
+    "pokemon": [
+      "ファイヤー"
+    ],
+    "image": "images/moves/waza-eb01-06-wazacard07.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-06-wazacard08",
+    "name": "もえつきる",
+    "pokemon": [
+      "ファイヤー"
+    ],
+    "image": "images/moves/waza-eb01-06-wazacard08.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-06-wazacard09",
+    "name": "ウイングラッシュ",
+    "pokemon": [
+      "ファイヤー"
+    ],
+    "image": "images/moves/waza-eb01-06-wazacard09.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-06-wazacard10",
+    "name": "そらをとぶ",
+    "pokemon": [
+      "ファイヤー"
+    ],
+    "image": "images/moves/waza-eb01-06-wazacard10.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-01-wazacard01",
+    "name": "どくガス",
+    "pokemon": [
+      "ベトベター"
+    ],
+    "image": "images/moves/waza-eb01-01-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-01-wazacard02",
+    "name": "ベトベトなげ",
+    "pokemon": [
+      "ベトベター"
+    ],
+    "image": "images/moves/waza-eb01-01-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-01-wazacard03",
+    "name": "どくどくヒール",
+    "pokemon": [
+      "ベトベター"
+    ],
+    "image": "images/moves/waza-eb01-01-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-01-wazacard04",
+    "name": "ヘドロでかこむ",
+    "pokemon": [
+      "ベトベター"
+    ],
+    "image": "images/moves/waza-eb01-01-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-01-wazacard05",
+    "name": "ベノムパンチ",
+    "pokemon": [
+      "ベトベター"
+    ],
+    "image": "images/moves/waza-eb01-01-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-01-wazacard07",
+    "name": "ベノムスリップ",
+    "pokemon": [
+      "ベトベター"
+    ],
+    "image": "images/moves/waza-eb01-01-wazacard07.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-01-wazacard08",
+    "name": "どくどくボンバー",
+    "pokemon": [
+      "ベトベター"
+    ],
+    "image": "images/moves/waza-eb01-01-wazacard08.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-01-wazacard09",
+    "name": "ヘドロタックル",
+    "pokemon": [
+      "ベトベター"
+    ],
+    "image": "images/moves/waza-eb01-01-wazacard09.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-01-wazacard10",
+    "name": "いやがらせベノム",
+    "pokemon": [
+      "ベトベター"
+    ],
+    "image": "images/moves/waza-eb01-01-wazacard10.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-02-wazacard01",
+    "name": "がんせきタックル",
+    "pokemon": [
+      "イワーク"
+    ],
+    "image": "images/moves/waza-eb01-02-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-02-wazacard02",
+    "name": "いわおとし",
+    "pokemon": [
+      "イワーク"
+    ],
+    "image": "images/moves/waza-eb01-02-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-02-wazacard03",
+    "name": "ロックウォール",
+    "pokemon": [
+      "イワーク"
+    ],
+    "image": "images/moves/waza-eb01-02-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-02-wazacard04",
+    "name": "ハードインパクト",
+    "pokemon": [
+      "イワーク"
+    ],
+    "image": "images/moves/waza-eb01-02-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-02-wazacard05",
+    "name": "ジャイロボール",
+    "pokemon": [
+      "イワーク"
+    ],
+    "image": "images/moves/waza-eb01-02-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-02-wazacard06",
+    "name": "ぶつかる",
+    "pokemon": [
+      "イワーク"
+    ],
+    "image": "images/moves/waza-eb01-02-wazacard06.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-02-wazacard07",
+    "name": "いわなだれ",
+    "pokemon": [
+      "イワーク"
+    ],
+    "image": "images/moves/waza-eb01-02-wazacard07.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-02-wazacard08",
+    "name": "ワイルドタックル",
+    "pokemon": [
+      "イワーク"
+    ],
+    "image": "images/moves/waza-eb01-02-wazacard08.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-02-wazacard09",
+    "name": "がんせきバリア",
+    "pokemon": [
+      "イワーク"
+    ],
+    "image": "images/moves/waza-eb01-02-wazacard09.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-02-wazacard10",
+    "name": "アイアンテール",
+    "pokemon": [
+      "イワーク"
+    ],
+    "image": "images/moves/waza-eb01-02-wazacard10.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-03-wazacard01",
+    "name": "しゅうちゅう",
+    "pokemon": [
+      "カイロス"
+    ],
+    "image": "images/moves/waza-eb01-03-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-03-wazacard02",
+    "name": "たえる",
+    "pokemon": [
+      "カイロス"
+    ],
+    "image": "images/moves/waza-eb01-03-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-03-wazacard03",
+    "name": "つのでたたく",
+    "pokemon": [
+      "カイロス"
+    ],
+    "image": "images/moves/waza-eb01-03-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-03-wazacard04",
+    "name": "ハサミギロチン",
+    "pokemon": [
+      "カイロス"
+    ],
+    "image": "images/moves/waza-eb01-03-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-03-wazacard05",
+    "name": "かわらわり",
+    "pokemon": [
+      "カイロス"
+    ],
+    "image": "images/moves/waza-eb01-03-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-03-wazacard06",
+    "name": "チャージばさみ",
+    "pokemon": [
+      "カイロス"
+    ],
+    "image": "images/moves/waza-eb01-03-wazacard06.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-03-wazacard07",
+    "name": "ぎゃくじょうスイング",
+    "pokemon": [
+      "カイロス"
+    ],
+    "image": "images/moves/waza-eb01-03-wazacard07.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-03-wazacard08",
+    "name": "とつげき",
+    "pokemon": [
+      "カイロス"
+    ],
+    "image": "images/moves/waza-eb01-03-wazacard08.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-03-wazacard09",
+    "name": "ひっさつばさみ",
+    "pokemon": [
+      "カイロス"
+    ],
+    "image": "images/moves/waza-eb01-03-wazacard09.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb01-03-wazacard10",
+    "name": "じごくぐるま",
+    "pokemon": [
+      "カイロス"
+    ],
+    "image": "images/moves/waza-eb01-03-wazacard10.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-05-wazacard01",
+    "name": "ひきさく",
+    "pokemon": [
+      "レックウザ"
+    ],
+    "image": "images/moves/waza-eb02-05-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-05-wazacard02",
+    "name": "りゅうのはどう",
+    "pokemon": [
+      "レックウザ"
+    ],
+    "image": "images/moves/waza-eb02-05-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-05-wazacard03",
+    "name": "ワイドブレイカー",
+    "pokemon": [
+      "レックウザ"
+    ],
+    "image": "images/moves/waza-eb02-05-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-05-wazacard04",
+    "name": "げきりんランページ",
+    "pokemon": [
+      "レックウザ"
+    ],
+    "image": "images/moves/waza-eb02-05-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-05-wazacard05",
+    "name": "ドラゴンフレイム",
+    "pokemon": [
+      "レックウザ"
+    ],
+    "image": "images/moves/waza-eb02-05-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-05-wazacard06",
+    "name": "たつまき",
+    "pokemon": [
+      "レックウザ"
+    ],
+    "image": "images/moves/waza-eb02-05-wazacard06.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-05-wazacard07",
+    "name": "ドラゴンクロー",
+    "pokemon": [
+      "レックウザ"
+    ],
+    "image": "images/moves/waza-eb02-05-wazacard07.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-05-wazacard08",
+    "name": "ドラゴンテール",
+    "pokemon": [
+      "レックウザ"
+    ],
+    "image": "images/moves/waza-eb02-05-wazacard08.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-05-wazacard09",
+    "name": "ドラゴンバースト",
+    "pokemon": [
+      "レックウザ"
+    ],
+    "image": "images/moves/waza-eb02-05-wazacard09.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-05-wazacard10",
+    "name": "かみなり",
+    "pokemon": [
+      "レックウザ"
+    ],
+    "image": "images/moves/waza-eb02-05-wazacard10.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-01-wazacard01",
+    "name": "たきのぼり",
+    "pokemon": [
+      "ゲッコウガ"
+    ],
+    "image": "images/moves/waza-eb02-01-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-01-wazacard02",
+    "name": "へんげぎり",
+    "pokemon": [
+      "ゲッコウガ"
+    ],
+    "image": "images/moves/waza-eb02-01-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-01-wazacard03",
+    "name": "みずしゅりけん",
+    "pokemon": [
+      "ゲッコウガ"
+    ],
+    "image": "images/moves/waza-eb02-01-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-01-wazacard04",
+    "name": "かげうち",
+    "pokemon": [
+      "ゲッコウガ"
+    ],
+    "image": "images/moves/waza-eb02-01-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-01-wazacard05",
+    "name": "つじぎり",
+    "pokemon": [
+      "ゲッコウガ"
+    ],
+    "image": "images/moves/waza-eb02-01-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-01-wazacard06",
+    "name": "みずでっぽう",
+    "pokemon": [
+      "ゲッコウガ"
+    ],
+    "image": "images/moves/waza-eb02-01-wazacard06.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-01-wazacard07",
+    "name": "かすみぎり",
+    "pokemon": [
+      "ゲッコウガ"
+    ],
+    "image": "images/moves/waza-eb02-01-wazacard07.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-01-wazacard08",
+    "name": "ぶんしんのじゅつ",
+    "pokemon": [
+      "ゲッコウガ"
+    ],
+    "image": "images/moves/waza-eb02-01-wazacard08.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-01-wazacard09",
+    "name": "くさわけ",
+    "pokemon": [
+      "ゲッコウガ"
+    ],
+    "image": "images/moves/waza-eb02-01-wazacard09.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-01-wazacard10",
+    "name": "けたぐり",
+    "pokemon": [
+      "ゲッコウガ"
+    ],
+    "image": "images/moves/waza-eb02-01-wazacard10.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-02-wazacard01",
+    "name": "たたく",
+    "pokemon": [
+      "カヌチャン"
+    ],
+    "image": "images/moves/waza-eb02-02-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-02-wazacard02",
+    "name": "ようせいのかぜ",
+    "pokemon": [
+      "カヌチャン"
+    ],
+    "image": "images/moves/waza-eb02-02-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-02-wazacard03",
+    "name": "ハンマーストライク",
+    "pokemon": [
+      "カヌチャン"
+    ],
+    "image": "images/moves/waza-eb02-02-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-02-wazacard04",
+    "name": "じゃれつく",
+    "pokemon": [
+      "カヌチャン"
+    ],
+    "image": "images/moves/waza-eb02-02-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-02-wazacard05",
+    "name": "メタルクロー",
+    "pokemon": [
+      "カヌチャン"
+    ],
+    "image": "images/moves/waza-eb02-02-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-02-wazacard06",
+    "name": "どつく",
+    "pokemon": [
+      "カヌチャン"
+    ],
+    "image": "images/moves/waza-eb02-02-wazacard06.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-02-wazacard07",
+    "name": "ドレインキッス",
+    "pokemon": [
+      "カヌチャン"
+    ],
+    "image": "images/moves/waza-eb02-02-wazacard07.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-02-wazacard08",
+    "name": "なきわめく",
+    "pokemon": [
+      "カヌチャン"
+    ],
+    "image": "images/moves/waza-eb02-02-wazacard08.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-02-wazacard09",
+    "name": "ワイルドスタンプ",
+    "pokemon": [
+      "カヌチャン"
+    ],
+    "image": "images/moves/waza-eb02-02-wazacard09.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-02-wazacard10",
+    "name": "ワンダーインパクト",
+    "pokemon": [
+      "カヌチャン"
+    ],
+    "image": "images/moves/waza-eb02-02-wazacard10.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-06-wazacard01",
+    "name": "はたく",
+    "pokemon": [
+      "ラッキー"
+    ],
+    "image": "images/moves/waza-eb02-06-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-06-wazacard02",
+    "name": "チャンスタックル",
+    "pokemon": [
+      "ラッキー"
+    ],
+    "image": "images/moves/waza-eb02-06-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-06-wazacard03",
+    "name": "まるまるアタック",
+    "pokemon": [
+      "ラッキー"
+    ],
+    "image": "images/moves/waza-eb02-06-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-06-wazacard04",
+    "name": "ドレインビンタ",
+    "pokemon": [
+      "ラッキー"
+    ],
+    "image": "images/moves/waza-eb02-06-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-06-wazacard05",
+    "name": "シャドーボール",
+    "pokemon": [
+      "ラッキー"
+    ],
+    "image": "images/moves/waza-eb02-06-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-06-wazacard06",
+    "name": "ひらてうち",
+    "pokemon": [
+      "ラッキー"
+    ],
+    "image": "images/moves/waza-eb02-06-wazacard06.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-06-wazacard07",
+    "name": "タマゴうみ",
+    "pokemon": [
+      "ラッキー"
+    ],
+    "image": "images/moves/waza-eb02-06-wazacard07.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-06-wazacard08",
+    "name": "ラッキーパンチ",
+    "pokemon": [
+      "ラッキー"
+    ],
+    "image": "images/moves/waza-eb02-06-wazacard08.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-06-wazacard09",
+    "name": "ぶちかます",
+    "pokemon": [
+      "ラッキー"
+    ],
+    "image": "images/moves/waza-eb02-06-wazacard09.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-06-wazacard10",
+    "name": "かえんほうしゃ",
+    "pokemon": [
+      "ラッキー"
+    ],
+    "image": "images/moves/waza-eb02-06-wazacard10.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-03-wazacard01",
+    "name": "ツメでひっかく",
+    "pokemon": [
+      "ヤミラミ"
+    ],
+    "image": "images/moves/waza-eb02-03-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-03-wazacard02",
+    "name": "だましうち",
+    "pokemon": [
+      "ヤミラミ"
+    ],
+    "image": "images/moves/waza-eb02-03-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-03-wazacard03",
+    "name": "ほりかえす",
+    "pokemon": [
+      "ヤミラミ"
+    ],
+    "image": "images/moves/waza-eb02-03-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-03-wazacard04",
+    "name": "そそのかす",
+    "pokemon": [
+      "ヤミラミ"
+    ],
+    "image": "images/moves/waza-eb02-03-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-03-wazacard05",
+    "name": "こごえるかぜ",
+    "pokemon": [
+      "ヤミラミ"
+    ],
+    "image": "images/moves/waza-eb02-03-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-03-wazacard06",
+    "name": "ダーククロー",
+    "pokemon": [
+      "ヤミラミ"
+    ],
+    "image": "images/moves/waza-eb02-03-wazacard06.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-03-wazacard07",
+    "name": "ころばす",
+    "pokemon": [
+      "ヤミラミ"
+    ],
+    "image": "images/moves/waza-eb02-03-wazacard07.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-03-wazacard08",
+    "name": "あくのはどう",
+    "pokemon": [
+      "ヤミラミ"
+    ],
+    "image": "images/moves/waza-eb02-03-wazacard08.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-03-wazacard09",
+    "name": "ジュエルフラッシュ",
+    "pokemon": [
+      "ヤミラミ"
+    ],
+    "image": "images/moves/waza-eb02-03-wazacard09.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-03-wazacard10",
+    "name": "サイケこうせん",
+    "pokemon": [
+      "ヤミラミ"
+    ],
+    "image": "images/moves/waza-eb02-03-wazacard10.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-04-wazacard01",
+    "name": "メタルクロー",
+    "pokemon": [
+      "ボスゴドラ"
+    ],
+    "image": "images/moves/waza-eb02-04-wazacard01.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-04-wazacard02",
+    "name": "はがねのずつき",
+    "pokemon": [
+      "ボスゴドラ"
+    ],
+    "image": "images/moves/waza-eb02-04-wazacard02.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-04-wazacard03",
+    "name": "タイラントシールド",
+    "pokemon": [
+      "ボスゴドラ"
+    ],
+    "image": "images/moves/waza-eb02-04-wazacard03.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-04-wazacard04",
+    "name": "とつげき",
+    "pokemon": [
+      "ボスゴドラ"
+    ],
+    "image": "images/moves/waza-eb02-04-wazacard04.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-04-wazacard05",
+    "name": "がんせきふうじ",
+    "pokemon": [
+      "ボスゴドラ"
+    ],
+    "image": "images/moves/waza-eb02-04-wazacard05.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-04-wazacard06",
+    "name": "ぶつかる",
+    "pokemon": [
+      "ボスゴドラ"
+    ],
+    "image": "images/moves/waza-eb02-04-wazacard06.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-04-wazacard07",
+    "name": "こうてつボディ",
+    "pokemon": [
+      "ボスゴドラ"
+    ],
+    "image": "images/moves/waza-eb02-04-wazacard07.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-04-wazacard08",
+    "name": "パワフルスチール",
+    "pokemon": [
+      "ボスゴドラ"
+    ],
+    "image": "images/moves/waza-eb02-04-wazacard08.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-04-wazacard09",
+    "name": "アイアンヘッド",
+    "pokemon": [
+      "ボスゴドラ"
+    ],
+    "image": "images/moves/waza-eb02-04-wazacard09.webp",
+    "note": ""
+  },
+  {
+    "id": "waza-eb02-04-wazacard10",
+    "name": "れいとうパンチ",
+    "pokemon": [
+      "ボスゴドラ"
+    ],
+    "image": "images/moves/waza-eb02-04-wazacard10.webp",
+    "note": ""
+  }
+]
