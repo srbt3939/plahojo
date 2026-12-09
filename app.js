@@ -584,8 +584,73 @@
   }
 
   // =========================================================================
-  // Battle Screen: HP Logic (No Upper Limit on Healing!)
+  // Battle Screen: HP Logic & Visual Effects (No Upper Limit on Healing!)
   // =========================================================================
+  const hpAnimFrames = { p1: null, p2: null };
+
+  function playHpEffect(playerKey, fromHp, toHp, { isEvolution = false } = {}) {
+    const panel = getBattlePanel(playerKey);
+    if (!panel) return;
+
+    const hpEl = panel.querySelector('[data-role="hp-current"]');
+    const floatEl = panel.querySelector('[data-role="hp-delta-float"]');
+    const diff = toHp - fromHp;
+
+    if (hpAnimFrames[playerKey]) {
+      cancelAnimationFrame(hpAnimFrames[playerKey]);
+      hpAnimFrames[playerKey] = null;
+    }
+
+    // Panel glow on evolution
+    if (isEvolution) {
+      panel.classList.remove("is-evolving");
+      void panel.offsetWidth;
+      panel.classList.add("is-evolving");
+    }
+
+    // Floating delta text (+10 / -10 / +30 ✨)
+    if (floatEl && diff !== 0) {
+      floatEl.className = "hp-delta-float";
+      void floatEl.offsetWidth;
+      const sign = diff > 0 ? `+${diff}` : String(diff);
+      floatEl.textContent = isEvolution && diff > 0 ? `${sign} ✨` : sign;
+      if (isEvolution && diff > 0) {
+        floatEl.classList.add("is-evolve-burst");
+      } else {
+        floatEl.classList.add(diff > 0 ? "is-up" : "is-down");
+      }
+    }
+
+    // HP number pop animation
+    if (hpEl && diff !== 0) {
+      hpEl.classList.remove("is-hp-up", "is-hp-down");
+      void hpEl.offsetWidth;
+      hpEl.classList.add(diff > 0 ? "is-hp-up" : "is-hp-down");
+    }
+
+    // Smooth count-up / count-down when evolving (after modal closes)
+    if (isEvolution && hpEl && diff !== 0) {
+      const duration = 620;
+      const startTime = performance.now();
+      hpEl.textContent = String(fromHp);
+
+      const step = (now) => {
+        const t = Math.min(1, (now - startTime) / duration);
+        // Ease-out cubic for satisfying deceleration
+        const eased = 1 - Math.pow(1 - t, 3);
+        const currentVal = Math.round(fromHp + diff * eased);
+        hpEl.textContent = String(currentVal);
+        if (t < 1) {
+          hpAnimFrames[playerKey] = requestAnimationFrame(step);
+        } else {
+          hpEl.textContent = String(toHp);
+          hpAnimFrames[playerKey] = null;
+        }
+      };
+      hpAnimFrames[playerKey] = requestAnimationFrame(step);
+    }
+  }
+
   function changeHp(playerKey, delta) {
     const player = state.battle[playerKey];
     const amount = Math.trunc(Number(delta));
@@ -602,6 +667,7 @@
     player.hp = nextHp;
     saveState();
     renderBattleHp(playerKey);
+    playHpEffect(playerKey, prevHp, nextHp, { isEvolution: false });
   }
 
   function undoHp(playerKey) {
@@ -989,8 +1055,9 @@
   const evolveToAvatar = document.getElementById("evolve-to-avatar");
   const evolveToName = document.getElementById("evolve-to-name");
   const evolveToHp = document.getElementById("evolve-to-hp");
-  const evolveHpDiffLabel = document.getElementById("evolve-hp-diff-label");
-  const evolveHpResetLabel = document.getElementById("evolve-hp-reset-label");
+  const evolveHpBefore = document.getElementById("evolve-hp-before");
+  const evolveHpAfter = document.getElementById("evolve-hp-after");
+  const evolveHpDiffPill = document.getElementById("evolve-hp-diff-pill");
   const evolveMovesCount = document.getElementById("evolve-moves-count");
   const evolveResetUsedCheckbox = document.getElementById("evolve-reset-used");
   const evolveMovesGrid = document.getElementById("evolve-moves-grid");
@@ -1024,12 +1091,12 @@
     evolveToHp.textContent = `進化後の初期HP ${nextEvo.hp}`;
 
     const diff = nextEvo.hp - player.initialHp;
+    const nextHpPreview = Math.max(0, player.hp + diff);
     const diffSign = diff >= 0 ? `+${diff}` : String(diff);
-    evolveHpDiffLabel.textContent = `上昇分（${diffSign}）を現在HPに加算（${player.hp} → ${Math.max(0, player.hp + diff)}）`;
-    evolveHpResetLabel.textContent = `進化後の初期HP（${nextEvo.hp}）にする`;
+    if (evolveHpBefore) evolveHpBefore.textContent = `HP ${player.hp}`;
+    if (evolveHpAfter) evolveHpAfter.textContent = `HP ${nextHpPreview}`;
+    if (evolveHpDiffPill) evolveHpDiffPill.textContent = `${diffSign} UP!`;
 
-    const defaultRadio = evolveModal.querySelector('input[name="evolve-hp-mode"][value="add-diff"]');
-    if (defaultRadio) defaultRadio.checked = true;
     evolveResetUsedCheckbox.checked = true;
 
     renderAvatarInto(evolveFromAvatar, player.pokemonImage, player.name);
@@ -1164,15 +1231,8 @@
     const prevName = player.name;
     const prevInitialHp = player.initialHp;
     const prevHp = player.hp;
-
-    const selectedModeEl = evolveModal.querySelector('input[name="evolve-hp-mode"]:checked');
-    const hpMode = selectedModeEl ? selectedModeEl.value : "add-diff";
-    let nextHp = prevHp;
-    if (hpMode === "add-diff") {
-      nextHp = Math.max(0, prevHp + (nextEvo.hp - prevInitialHp));
-    } else if (hpMode === "reset-new") {
-      nextHp = nextEvo.hp;
-    }
+    const diff = nextEvo.hp - prevInitialHp;
+    const nextHp = Math.max(0, prevHp + diff);
 
     if (nextHp !== prevHp) {
       player.hpHistory.push(prevHp);
@@ -1211,7 +1271,12 @@
     renderMyBattleHeader();
     renderBattleHp("p1");
     renderMyBattleCards();
-    showToast(`${prevName} が ${nextEvo.name} に進化しました！`);
+
+    // ウィンドウが閉じて対戦画面に戻った直後にHPカウントアップ＆進化エフェクトを再生
+    setTimeout(() => {
+      playHpEffect("p1", prevHp, nextHp, { isEvolution: true });
+    }, 90);
+    showToast(`✨ ${prevName} → ${nextEvo.name} に進化！（HP ${prevHp} → ${nextHp}）`);
   }
 
   document.getElementById("evolve-modal-close").addEventListener("click", closeEvolveModal);
@@ -1331,8 +1396,9 @@
     opp.hp = nextHp;
     saveState();
     renderBattleHp("p2");
+    playHpEffect("p2", prevHp, nextHp, { isEvolution: diff > 0 });
     const sign = diff > 0 ? `+${diff}` : String(diff);
-    showToast(`相手の基準HPを ${normalized} に変更（現在HP: ${prevHp} → ${nextHp} / ${sign}）`);
+    showToast(`✨ 相手が進化！（HP ${prevHp} → ${nextHp} / ${sign}）`);
   }
 
   function bindHpControls(playerKey) {

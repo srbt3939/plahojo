@@ -114,6 +114,7 @@
           <button type="button" class="btn-hp-round minus" data-hp-delta="-10" aria-label="自分のHPを10減らす">−</button>
           <div class="score-hp-center">
             <strong class="score-hp-num" data-role="hp-current">120</strong>
+            <span class="hp-delta-float" data-role="hp-delta-float" aria-hidden="true"></span>
             <span class="score-hp-badge" data-role="hp-status" hidden></span>
           </div>
           <button type="button" class="btn-hp-round plus" data-hp-delta="10" aria-label="自分のHPを10増やす">＋</button>
@@ -146,6 +147,7 @@
           <button type="button" class="btn-hp-round minus" data-hp-delta="-10" aria-label="相手のHPを10減らす">−</button>
           <div class="score-hp-center is-flipped">
             <strong class="score-hp-num" data-role="hp-current">120</strong>
+            <span class="hp-delta-float" data-role="hp-delta-float" aria-hidden="true"></span>
             <span class="score-hp-badge" data-role="hp-status" hidden></span>
           </div>
           <button type="button" class="btn-hp-round plus" data-hp-delta="10" aria-label="相手のHPを10増やす">＋</button>
@@ -200,21 +202,13 @@
           </div>
         </div>
 
-        <div class="evolve-option-box">
-          <div class="evolve-section-label">進化時のHPの扱い</div>
-          <div class="evolve-hp-options" role="radiogroup" aria-label="進化時のHPの扱い">
-            <label class="evolve-radio">
-              <input type="radio" name="evolve-hp-mode" value="add-diff" checked>
-              <span id="evolve-hp-diff-label">上昇分（+30）を現在HPに加算</span>
-            </label>
-            <label class="evolve-radio">
-              <input type="radio" name="evolve-hp-mode" value="reset-new">
-              <span id="evolve-hp-reset-label">進化後の初期HPにする</span>
-            </label>
-            <label class="evolve-radio">
-              <input type="radio" name="evolve-hp-mode" value="keep">
-              <span>現在HPをそのまま維持</span>
-            </label>
+        <div class="evolve-hp-bonus" aria-label="進化によるHP上昇">
+          <span class="evolve-hp-bonus-title">✨ 進化ボーナス</span>
+          <div class="evolve-hp-transition">
+            <span class="evolve-hp-before" id="evolve-hp-before">HP 120</span>
+            <span class="evolve-hp-arrow" aria-hidden="true">→</span>
+            <strong class="evolve-hp-after" id="evolve-hp-after">HP 150</strong>
+            <span class="evolve-hp-pill" id="evolve-hp-diff-pill">+30 UP!</span>
           </div>
         </div>
 
