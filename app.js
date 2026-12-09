@@ -429,8 +429,10 @@
       const isSelected = poke.id === selectedId;
 
       const cardEl = document.createElement("article");
-      cardEl.className = "pokemon-card";
+      cardEl.className = "pokemon-card is-image-only";
       if (isSelected) cardEl.classList.add("is-selected");
+      cardEl.title = `${poke.name}（HP ${poke.hp}）`;
+      cardEl.setAttribute("aria-label", poke.name);
 
       cardEl.addEventListener("click", () => {
         state.setup.pokemonId = poke.id;
@@ -442,27 +444,6 @@
         goToSetupStep("moves");
       });
 
-      if (isSelected) {
-        const badge = document.createElement("span");
-        badge.className = "card-selected-badge";
-        badge.textContent = "選択中";
-        cardEl.appendChild(badge);
-      }
-
-      let zoomBtn = null;
-      if (imageUrl) {
-        zoomBtn = document.createElement("button");
-        zoomBtn.type = "button";
-        zoomBtn.className = "card-zoom-btn";
-        zoomBtn.title = "拡大表示";
-        zoomBtn.textContent = "🔍";
-        zoomBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          openZoomModal(poke.name, imageUrl, `初期HP: ${poke.hp}${poke.note ? ` / ${poke.note}` : ""}`);
-        });
-        cardEl.appendChild(zoomBtn);
-      }
-
       const mediaEl = document.createElement("div");
       mediaEl.className = "pokemon-card-media";
       if (imageUrl) {
@@ -471,43 +452,14 @@
         img.alt = poke.name;
         img.loading = "lazy";
         img.onerror = () => {
-          if (zoomBtn) zoomBtn.hidden = true;
           mediaEl.innerHTML = "";
-          mediaEl.appendChild(createPlaceholderElement("ポケモン", poke.name, poke.note));
+          mediaEl.appendChild(createPlaceholderElement("ポケモン", poke.name, ""));
         };
         mediaEl.appendChild(img);
       } else {
-        mediaEl.appendChild(createPlaceholderElement("ポケモン", poke.name, poke.note));
+        mediaEl.appendChild(createPlaceholderElement("ポケモン", poke.name, ""));
       }
       cardEl.appendChild(mediaEl);
-
-      if (poke.evolvesTo) {
-        const evoTag = document.createElement("span");
-        evoTag.className = "pokemon-evo-tag";
-        evoTag.textContent = "✨ 進化可";
-        cardEl.appendChild(evoTag);
-      }
-
-      const hpBadge = document.createElement("span");
-      hpBadge.className = "pokemon-hp-badge";
-      hpBadge.textContent = `HP ${poke.hp}`;
-      cardEl.appendChild(hpBadge);
-
-      const captionEl = document.createElement("div");
-      captionEl.className = "move-card-caption";
-      const nameEl = document.createElement("div");
-      nameEl.className = "move-card-name";
-      nameEl.textContent = poke.name;
-      nameEl.title = poke.name;
-      captionEl.appendChild(nameEl);
-
-      if (poke.note) {
-        const noteEl = document.createElement("div");
-        noteEl.className = "move-card-note";
-        noteEl.textContent = poke.note;
-        captionEl.appendChild(noteEl);
-      }
-      cardEl.appendChild(captionEl);
 
       gridEl.appendChild(cardEl);
     });
@@ -574,19 +526,6 @@
       }
 
       let zoomBtn = null;
-      if (imageUrl) {
-        zoomBtn = document.createElement("button");
-        zoomBtn.type = "button";
-        zoomBtn.className = "card-zoom-btn";
-        zoomBtn.title = "拡大表示";
-        zoomBtn.textContent = "🔍";
-        zoomBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          openZoomModal(move.name, imageUrl, move.note);
-        });
-        cardEl.appendChild(zoomBtn);
-      }
-
       const mediaEl = document.createElement("div");
       mediaEl.className = "move-card-media";
       if (imageUrl) {
@@ -607,11 +546,30 @@
 
       const captionEl = document.createElement("div");
       captionEl.className = "move-card-caption";
+      const captionRow = document.createElement("div");
+      captionRow.className = "move-card-caption-row";
+
       const nameEl = document.createElement("div");
       nameEl.className = "move-card-name";
       nameEl.textContent = move.name;
       nameEl.title = move.name;
-      captionEl.appendChild(nameEl);
+      captionRow.appendChild(nameEl);
+
+      if (imageUrl) {
+        zoomBtn = document.createElement("button");
+        zoomBtn.type = "button";
+        zoomBtn.className = "card-zoom-inline-btn";
+        zoomBtn.title = "拡大表示";
+        zoomBtn.setAttribute("aria-label", `${move.name}を拡大表示`);
+        zoomBtn.textContent = "🔍";
+        zoomBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openZoomModal(move.name, imageUrl, move.note);
+        });
+        captionRow.appendChild(zoomBtn);
+      }
+
+      captionEl.appendChild(captionRow);
 
       if (move.note) {
         const noteEl = document.createElement("div");
@@ -668,26 +626,12 @@
   }
 
   // =========================================================================
-  // Battle Screen: My Move Card Selection, Used & Sealed States
+  // Battle Screen: My Move Card 1-Tap Use, Used & Sealed States
   // =========================================================================
-  function selectBattleCard(cardId) {
+  function useBattleCard(cardId) {
     const player = state.battle.p1;
     const card = player.cards.find((c) => c.id === cardId);
     if (!card || card.used || card.sealed) return;
-
-    player.selectedCardId = player.selectedCardId === cardId ? null : cardId;
-    renderMyBattleCards();
-  }
-
-  function useSelectedBattleCard() {
-    const player = state.battle.p1;
-    if (!player.selectedCardId) return;
-    const card = player.cards.find((c) => c.id === player.selectedCardId);
-    if (!card || card.used || card.sealed) {
-      player.selectedCardId = null;
-      renderMyBattleCards();
-      return;
-    }
 
     card.used = true;
     player.selectedCardId = null;
@@ -889,23 +833,21 @@
     player.cards.forEach((card) => {
       const imageUrl = card.image;
       const isLocked = card.used || card.sealed;
-      const isSelected = player.selectedCardId === card.id && !isLocked;
 
       const rowEl = document.createElement("div");
       rowEl.className = "waza-row";
 
-      // Left: Full-width 2:1 Move Card
+      // Left: Compact 2:1 Move Card (1 tap to mark used)
       const cardEl = document.createElement("article");
       cardEl.className = "waza-card";
       if (card.used) cardEl.classList.add("is-used");
       else if (card.sealed) cardEl.classList.add("is-sealed");
-      if (isSelected) cardEl.classList.add("is-selected");
       cardEl.dataset.cardId = card.id;
       cardEl.setAttribute("aria-disabled", String(isLocked));
 
       cardEl.addEventListener("click", () => {
         if (isLocked) return;
-        selectBattleCard(card.id);
+        useBattleCard(card.id);
       });
 
       if (imageUrl) {
@@ -921,35 +863,6 @@
         cardEl.appendChild(img);
       } else {
         cardEl.appendChild(createPlaceholderElement("わざカード", card.name, card.note));
-      }
-
-      // Inline confirm overlay when selected
-      if (isSelected) {
-        const confirmOverlay = document.createElement("div");
-        confirmOverlay.className = "waza-confirm-overlay";
-
-        const useBtn = document.createElement("button");
-        useBtn.type = "button";
-        useBtn.className = "waza-confirm-btn";
-        useBtn.textContent = "この技を使用";
-        useBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          useSelectedBattleCard();
-        });
-
-        const cancelBtn = document.createElement("button");
-        cancelBtn.type = "button";
-        cancelBtn.className = "waza-cancel-btn";
-        cancelBtn.textContent = "やめる";
-        cancelBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          player.selectedCardId = null;
-          renderMyBattleCards();
-        });
-
-        confirmOverlay.appendChild(useBtn);
-        confirmOverlay.appendChild(cancelBtn);
-        cardEl.appendChild(confirmOverlay);
       }
 
       if (card.used) {
@@ -1188,19 +1101,6 @@
       }
 
       let zoomBtn = null;
-      if (imageUrl) {
-        zoomBtn = document.createElement("button");
-        zoomBtn.type = "button";
-        zoomBtn.className = "card-zoom-btn";
-        zoomBtn.title = "拡大表示";
-        zoomBtn.textContent = "🔍";
-        zoomBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          openZoomModal(move.name, imageUrl, move.note);
-        });
-        cardEl.appendChild(zoomBtn);
-      }
-
       const mediaEl = document.createElement("div");
       mediaEl.className = "move-card-media";
       if (imageUrl) {
@@ -1221,11 +1121,30 @@
 
       const captionEl = document.createElement("div");
       captionEl.className = "move-card-caption";
+      const captionRow = document.createElement("div");
+      captionRow.className = "move-card-caption-row";
+
       const nameEl = document.createElement("div");
       nameEl.className = "move-card-name";
       nameEl.textContent = move.name;
       nameEl.title = move.name;
-      captionEl.appendChild(nameEl);
+      captionRow.appendChild(nameEl);
+
+      if (imageUrl) {
+        zoomBtn = document.createElement("button");
+        zoomBtn.type = "button";
+        zoomBtn.className = "card-zoom-inline-btn";
+        zoomBtn.title = "拡大表示";
+        zoomBtn.setAttribute("aria-label", `${move.name}を拡大表示`);
+        zoomBtn.textContent = "🔍";
+        zoomBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openZoomModal(move.name, imageUrl, move.note);
+        });
+        captionRow.appendChild(zoomBtn);
+      }
+
+      captionEl.appendChild(captionRow);
       cardEl.appendChild(captionEl);
 
       evolveMovesGrid.appendChild(cardEl);

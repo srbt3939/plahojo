@@ -578,21 +578,13 @@ button:disabled {
   100% { transform: rotate(360deg) scale(1); }
 }
 
-.dice-face {
-  width: 22px;
-  height: 24px;
-  display: grid;
-  grid-template-columns: repeat(2, 6px);
-  grid-template-rows: repeat(3, 6px);
-  place-content: space-between;
-  place-items: center;
-}
-
-.dice-face i {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--text);
+.dice-turn-label {
+  font-size: 0.64rem;
+  font-weight: 900;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--text);
+  letter-spacing: 0.04em;
 }
 
 /* Dotted Divider */
@@ -611,12 +603,13 @@ button:disabled {
 .waza-stack {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .waza-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 56px;
+  grid-template-columns: minmax(0, 232px) 52px;
+  justify-content: center;
   gap: 8px;
   align-items: stretch;
 }
@@ -968,18 +961,47 @@ button:disabled {
 }
 
 .move-card-caption {
-  padding: 6px 8px;
-  background: rgba(11, 17, 32, 0.72);
+  padding: 5px 7px;
+  background: rgba(11, 17, 32, 0.78);
   border-top: 1px solid rgba(148, 163, 184, 0.14);
 }
 
+.move-card-caption-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
 .move-card-name {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 800;
   line-height: 1.25;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
+}
+
+.card-zoom-inline-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.74rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.card-zoom-inline-btn:active {
+  transform: scale(0.92);
 }
 
 .move-card-note {
@@ -1395,14 +1417,20 @@ button:disabled {
 
 .pokemon-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 9px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
 }
 
-@media (max-width: 390px) {
-  .pokemon-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.pokemon-card.is-image-only {
+  border-radius: 10px;
+}
+
+.pokemon-card.is-image-only .pokemon-card-media {
+  aspect-ratio: 1 / 1;
+}
+
+.pokemon-card.is-image-only .pokemon-card-media img {
+  object-fit: cover;
 }
 
 .pokemon-hp-badge {
