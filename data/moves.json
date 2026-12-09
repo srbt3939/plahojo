@@ -2113,5 +2113,77 @@
     ],
     "image": "images/moves/waza-eb02-04-wazacard10.webp",
     "note": ""
+  },
+  {
+    "id": "waza-promo-aroma-storm",
+    "name": "アロマストーム",
+    "pokemon": [
+      "フシギダネ"
+    ],
+    "image": "images/moves/waza-promo-aroma-storm.svg",
+    "note": "モックカード（30 / 立ち：HPを50回復）"
+  },
+  {
+    "id": "waza-promo-flame-up",
+    "name": "フレイムアップ",
+    "pokemon": [
+      "ヒトカゲ"
+    ],
+    "image": "images/moves/waza-promo-flame-up.svg",
+    "note": "モックカード（20 / 立ち：エネコロ+2・さかさ：エネコロ-2）"
+  },
+  {
+    "id": "waza-promo-kachikachi-koura",
+    "name": "カチカチこうら",
+    "pokemon": [
+      "ゼニガメ"
+    ],
+    "image": "images/moves/waza-promo-kachikachi-koura.svg",
+    "note": "モックカード（20 / 立ち：次の相手の番ダメージ-50）"
+  },
+  {
+    "id": "waza-promo-critical-volt",
+    "name": "クリティカルボルト",
+    "pokemon": [
+      "ピカチュウ"
+    ],
+    "image": "images/moves/waza-promo-critical-volt.svg",
+    "note": "モックカード（30 / 立ち：60ダメージ追加）"
+  },
+  {
+    "id": "waza-promo-nekorobu",
+    "name": "ねころぶ",
+    "pokemon": [
+      "イーブイ"
+    ],
+    "image": "images/moves/waza-promo-nekorobu.svg",
+    "note": "モックカード（HPを10回復 / よこむき：さらに20回復）"
+  },
+  {
+    "id": "waza-promo-shinkuha",
+    "name": "しんくうは",
+    "pokemon": [
+      "ルカリオ"
+    ],
+    "image": "images/moves/waza-promo-shinkuha.svg",
+    "note": "モックカード（20 / 立ち：50ダメージ追加）"
+  },
+  {
+    "id": "waza-promo-night-lock",
+    "name": "ナイトロック",
+    "pokemon": [
+      "ゲンガー"
+    ],
+    "image": "images/moves/waza-promo-night-lock.svg",
+    "note": "モックカード（30 / 立ち：次の相手の番、相手の振るエネコロ-2）"
+  },
+  {
+    "id": "waza-promo-koutetsu-tsume",
+    "name": "こうてつのツメ",
+    "pokemon": [
+      "メタグロス"
+    ],
+    "image": "images/moves/waza-promo-koutetsu-tsume.svg",
+    "note": "モックカード（10 / 立ち：30ダメージ追加）"
   }
 ]

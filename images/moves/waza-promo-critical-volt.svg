@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <clipPath id="card-clip">
+      <rect width="800" height="400" rx="28"/>
+    </clipPath>
+    <radialGradient id="vortex-yellow" cx="48%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="32%" stop-color="#facc15"/>
+      <stop offset="68%" stop-color="#ca8a04"/>
+      <stop offset="100%" stop-color="#422006"/>
+    </radialGradient>
+    <linearGradient id="bottom-panel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d14"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <g id="electric-icon">
+      <rect width="40" height="40" rx="8" fill="#eab308" stroke="#fef08a" stroke-width="2.5"/>
+      <polygon points="23,6 11,22 20,22 17,34 29,18 20,18" fill="#ffffff"/>
+    </g>
+    <g id="pose-standing">
+      <rect width="38" height="38" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+      <circle cx="19" cy="13" r="6" fill="#111827"/>
+      <path d="M10 30 C10 22 28 22 28 30 Z" fill="#111827"/>
+    </g>
+  </defs>
+
+  <g clip-path="url(#card-clip)">
+    <!-- Background -->
+    <rect width="800" height="400" fill="url(#vortex-yellow)"/>
+    <!-- Radial energy burst lines -->
+    <g stroke="rgba(255,255,255,0.26)" stroke-width="3" fill="none">
+      <circle cx="385" cy="145" r="90"/>
+      <circle cx="385" cy="145" r="155" stroke-dasharray="18 14"/>
+      <circle cx="385" cy="145" r="225" stroke-dasharray="26 18"/>
+    </g>
+
+    <!-- Bottom Dark Effect Panel -->
+    <rect x="0" y="246" width="800" height="154" fill="url(#bottom-panel)"/>
+    <line x1="0" y1="246" x2="800" y2="246" stroke="rgba(254,240,138,0.5)" stroke-width="3"/>
+    <g fill="rgba(250,204,21,0.09)">
+      <polygon points="560,246 640,400 480,400"/>
+      <polygon points="680,246 760,400 600,400"/>
+      <polygon points="780,246 800,320 710,400"/>
+    </g>
+
+    <!-- Top-Left Diagonal Type Ribbon -->
+    <polygon points="0,0 135,0 0,135" fill="#f59e0b"/>
+    <polygon points="44,16 24,44 39,44 33,66 56,36 40,36" fill="#ffffff"/>
+
+    <!-- Pokemon Name Pill -->
+    <rect x="112" y="24" width="166" height="40" rx="20" fill="rgba(9,13,20,0.82)" stroke="rgba(254,240,138,0.5)" stroke-width="2"/>
+    <text x="195" y="51" text-anchor="middle" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif" font-size="22" font-weight="800" fill="#ffffff">ピカチュウ</text>
+
+    <!-- Energy Cost Icons (Electric x4) -->
+    <g transform="translate(580, 24)">
+      <use href="#electric-icon" x="0" y="0"/>
+      <use href="#electric-icon" x="48" y="0"/>
+      <use href="#electric-icon" x="96" y="0"/>
+      <use href="#electric-icon" x="144" y="0"/>
+    </g>
+
+    <!-- Move Name -->
+    <text x="380" y="176" text-anchor="middle" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif" font-size="54" font-weight="900" fill="#ffffff" stroke="#422006" stroke-width="11" paint-order="stroke" letter-spacing="1">クリティカルボルト</text>
+
+    <!-- Power Badge (30) -->
+    <g transform="translate(652, 114)">
+      <rect width="112" height="72" rx="14" fill="#dc2626" stroke="#ffffff" stroke-width="5"/>
+      <text x="56" y="54" text-anchor="middle" font-family="Inter,sans-serif" font-size="48" font-weight="900" fill="#ffffff">30</text>
+    </g>
+
+    <!-- Effect Text Row -->
+    <g transform="translate(36, 294)">
+      <use href="#pose-standing" x="0" y="0"/>
+      <text x="54" y="28" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif" font-size="28" font-weight="800" fill="#f8fafc">60ダメージ追加。</text>
+    </g>
+
+    <!-- Mock Label -->
+    <text x="774" y="382" text-anchor="end" font-family="sans-serif" font-size="14" font-weight="700" fill="rgba(255,255,255,0.4)">MOCK CARD</text>
+  </g>
+  <rect x="2" y="2" width="796" height="396" rx="26" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="4"/>
+</svg>
