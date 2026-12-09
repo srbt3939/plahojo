@@ -11,11 +11,11 @@
 
   // UI transient state
   let activeView = "setup"; // "setup" | "battle"
+  let setupStep = "pokemon"; // "pokemon" | "moves"
   let activePokemonCategory = "all";
   let pokemonSearchQuery = "";
   let setupMoveFilterMode = "matched"; // "matched" | "all"
   let evolveMoveFilterMode = "matched"; // "matched" | "all"
-  let step1Collapsed = false;
 
   // Evolution modal transient state
   let evolveTargetPokemonId = null;
@@ -157,6 +157,7 @@
       catalog,
       setup,
       battle: {
+        firstPlayer: "p1",
         p1: buildMyBattleStateFromSetup(catalog, setup),
         p2: buildDefaultOpponentState(120)
       }
@@ -230,7 +231,8 @@
           })()
         : buildDefaultOpponentState(120);
 
-      return { catalog, setup, battle: { p1, p2 } };
+      const firstPlayer = parsed?.battle?.firstPlayer === "p2" ? "p2" : "p1";
+      return { catalog, setup, battle: { firstPlayer, p1, p2 } };
     } catch {
       return buildDefaultState(jsonCatalog);
     }
@@ -241,6 +243,7 @@
       const serializable = {
         setup: state.setup,
         battle: {
+          firstPlayer: state.battle.firstPlayer || "p1",
           p1: {
             name: state.battle.p1.name,
             pokemonId: state.battle.p1.pokemonId,
@@ -291,38 +294,80 @@
 
   function startBattleFromSetup() {
     state.battle.p1 = buildMyBattleStateFromSetup(state.catalog, state.setup);
-    state.battle.p2 = buildDefaultOpponentState(state.battle.p2.initialHp);
+    state.battle.p2 = buildDefaultOpponentState(120);
     saveState();
     switchView("battle");
     showToast("選択したポケモンと技カードで対戦を開始しました！");
   }
 
+  function rollTurnOrder() {
+    const diceBtn = document.getElementById("btn-roll-turn");
+    if (diceBtn) {
+      diceBtn.classList.remove("is-rolling");
+      void diceBtn.offsetWidth;
+      diceBtn.classList.add("is-rolling");
+    }
+    state.battle.firstPlayer = Math.random() < 0.5 ? "p1" : "p2";
+    saveState();
+    renderTurnBadges();
+    showToast(
+      state.battle.firstPlayer === "p1"
+        ? "🎲 あなたが「先行」です！"
+        : "🎲 相手が「先行」です！"
+    );
+  }
+
+  function swapTurnOrder() {
+    state.battle.firstPlayer = state.battle.firstPlayer === "p1" ? "p2" : "p1";
+    saveState();
+    renderTurnBadges();
+    showToast(
+      state.battle.firstPlayer === "p1"
+        ? "⇄ 先攻・後攻を入れ替えました（あなた：先行）"
+        : "⇄ 先攻・後攻を入れ替えました（相手：先行）"
+    );
+  }
+
+  function renderTurnBadges() {
+    const first = state.battle.firstPlayer || "p1";
+    const p1Badge = document.querySelector('.score-side[data-player="p1"] [data-role="turn-badge"]');
+    const p2Badge = document.querySelector('.score-side[data-player="p2"] [data-role="turn-badge"]');
+    if (p1Badge) {
+      const isFirst = first === "p1";
+      p1Badge.textContent = isFirst ? "先行" : "後攻";
+      p1Badge.classList.toggle("is-first", isFirst);
+    }
+    if (p2Badge) {
+      const isFirst = first === "p2";
+      p2Badge.textContent = isFirst ? "先行" : "後攻";
+      p2Badge.classList.toggle("is-first", isFirst);
+    }
+  }
+
   // =========================================================================
-  // Setup Screen Rendering & Logic
+  // Setup Screen Rendering & Logic (2-Step Wizard: Pokemon -> Moves)
   // =========================================================================
   function renderSetupView() {
     renderSetupSummary();
-    renderStep1Collapse();
+    renderSetupStep();
     renderSetupPokemonGrid();
     renderSetupMovesGrid();
   }
 
-  function renderStep1Collapse() {
-    const bodyEl = document.getElementById("step1-body");
-    const toggleBtn = document.getElementById("btn-toggle-step1");
-    const badgeEl = document.getElementById("step1-selected-badge");
-    if (!bodyEl || !toggleBtn || !badgeEl) return;
+  function renderSetupStep() {
+    const pokeStepEl = document.getElementById("setup-step-pokemon");
+    const movesStepEl = document.getElementById("setup-step-moves");
+    if (pokeStepEl) pokeStepEl.hidden = setupStep !== "pokemon";
+    if (movesStepEl) movesStepEl.hidden = setupStep !== "moves";
+  }
 
-    bodyEl.hidden = step1Collapsed;
-    toggleBtn.setAttribute("aria-expanded", String(!step1Collapsed));
-
-    const poke = state.catalog.pokemon.find((pk) => pk.id === state.setup.pokemonId) || null;
-    if (step1Collapsed && poke) {
-      badgeEl.textContent = poke.name;
-      badgeEl.hidden = false;
-    } else {
-      badgeEl.hidden = true;
-    }
+  function goToSetupStep(step) {
+    setupStep = step === "moves" ? "moves" : "pokemon";
+    renderSetupStep();
+    renderSetupSummary();
+    if (setupStep === "moves") renderSetupMovesGrid();
+    else renderSetupPokemonGrid();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function renderSetupSummary() {
@@ -331,12 +376,22 @@
     const hpEl = document.getElementById("setup-hp");
     const movesCountEl = document.getElementById("setup-moves-count");
 
+    const movesAvatarEl = document.getElementById("setup-moves-avatar");
+    const movesPokeNameEl = document.getElementById("setup-moves-poke-name");
+
     const poke = state.catalog.pokemon.find((pk) => pk.id === state.setup.pokemonId) || null;
-    nameEl.textContent = poke ? poke.name : "ポケモン未選択";
+    const pokeName = poke ? poke.name : "ポケモン未選択";
+    nameEl.textContent = pokeName;
     hpEl.textContent = `HP ${poke ? poke.hp : 120}`;
     movesCountEl.textContent = `技 ${state.setup.moveIds.length} / 4枚`;
 
     renderAvatarInto(avatarEl, poke ? poke.image : "", poke ? poke.name : "自分");
+    if (movesAvatarEl) {
+      renderAvatarInto(movesAvatarEl, poke ? poke.image : "", poke ? poke.name : "自分");
+    }
+    if (movesPokeNameEl) {
+      movesPokeNameEl.textContent = pokeName;
+    }
 
     document.getElementById("setup-moves-selected-pill").textContent =
       `選択中: ${state.setup.moveIds.length} / 4枚`;
@@ -384,11 +439,7 @@
           return move ? isMoveUsableByPokemon(move, poke) : false;
         });
         saveState();
-        step1Collapsed = true;
-        renderSetupSummary();
-        renderStep1Collapse();
-        renderSetupPokemonGrid();
-        renderSetupMovesGrid();
+        goToSetupStep("moves");
       });
 
       if (isSelected) {
@@ -645,21 +696,17 @@
     showToast(`「${card.name}」を使用済みにしました`);
   }
 
-  function sealSelectedBattleCard() {
+  function toggleSealBattleCard(cardId) {
     const player = state.battle.p1;
-    if (!player.selectedCardId) return;
-    const card = player.cards.find((c) => c.id === player.selectedCardId);
-    if (!card || card.used || card.sealed) {
+    const card = player.cards.find((c) => c.id === cardId);
+    if (!card || card.used) return;
+    card.sealed = !card.sealed;
+    if (card.sealed && player.selectedCardId === cardId) {
       player.selectedCardId = null;
-      renderMyBattleCards();
-      return;
     }
-
-    card.sealed = true;
-    player.selectedCardId = null;
     saveState();
     renderMyBattleCards();
-    showToast(`🔒 「${card.name}」を封印しました`);
+    showToast(card.sealed ? `🔒 「${card.name}」を伏せました` : `🔓 「${card.name}」の伏せを解除しました`);
   }
 
   function unsealSingleBattleCard(cardId) {
@@ -669,7 +716,7 @@
     card.sealed = false;
     saveState();
     renderMyBattleCards();
-    showToast(`🔓 「${card.name}」の封印を解除しました`);
+    showToast(`🔓 「${card.name}」の伏せを解除しました`);
   }
 
   function unsealAllBattleCards() {
@@ -681,7 +728,7 @@
     });
     saveState();
     renderMyBattleCards();
-    showToast("🔓 すべての技の封印を解除しました");
+    showToast("🔓 すべての伏せを解除しました");
   }
 
   function restoreSingleBattleCard(cardId) {
@@ -710,13 +757,14 @@
   }
 
   // =========================================================================
-  // Battle Screen Rendering
+  // Battle Screen Rendering (Sketch-based Compact Scoreboard + 4 Stacked Cards)
   // =========================================================================
   function getBattlePanel(playerKey) {
-    return document.querySelector(`.board-panel[data-player="${playerKey}"]`);
+    return document.querySelector(`.score-side[data-player="${playerKey}"]`);
   }
 
   function renderBattleView() {
+    renderTurnBadges();
     renderMyBattleHeader();
     renderBattleHp("p1");
     renderBattleHp("p2");
@@ -734,9 +782,9 @@
     const panel = getBattlePanel("p1");
     const player = state.battle.p1;
 
-    const nameInput = panel.querySelector('[data-role="player-name"]');
-    if (nameInput && nameInput.value !== player.name) {
-      nameInput.value = player.name;
+    const nameLabel = panel.querySelector('[data-role="player-name-label"]');
+    if (nameLabel) {
+      nameLabel.textContent = player.name;
     }
 
     const evolveBtn = panel.querySelector('[data-action="open-evolve"]');
@@ -744,7 +792,8 @@
     if (evolveBtn) {
       if (nextEvo) {
         evolveBtn.hidden = false;
-        evolveBtn.textContent = `✨ 進化（→ ${nextEvo.name}）`;
+        evolveBtn.textContent = "進化";
+        evolveBtn.title = `${nextEvo.name} に進化する`;
       } else {
         evolveBtn.hidden = true;
       }
@@ -761,12 +810,12 @@
       img.alt = player.name;
       img.onerror = () => {
         avatarBtn.dataset.zoomUrl = "";
-        avatarBtn.textContent = player.name.slice(0, 3);
+        avatarBtn.textContent = player.name.slice(0, 2);
       };
       avatarBtn.appendChild(img);
       return;
     }
-    avatarBtn.textContent = player.name.slice(0, 3);
+    avatarBtn.textContent = player.name.slice(0, 2);
   }
 
   function renderBattleHp(playerKey) {
@@ -775,96 +824,56 @@
 
     const hpEl = panel.querySelector('[data-role="hp-current"]');
     const statusEl = panel.querySelector('[data-role="hp-status"]');
-    const initialInput = panel.querySelector('[data-role="hp-initial"]');
-    const barEl = panel.querySelector('[data-role="hp-bar"]');
-    const undoBtn = panel.querySelector('[data-action="hp-undo"]');
 
     hpEl.textContent = String(player.hp);
     hpEl.classList.toggle("is-zero", player.hp === 0);
     hpEl.classList.toggle("is-overhealed", player.hp > player.initialHp);
     panel.classList.toggle("is-zero", player.hp === 0);
 
-    if (document.activeElement !== initialInput) {
-      initialInput.value = String(player.initialHp);
-    }
-
-    statusEl.className = "hp-status-badge";
+    statusEl.className = "score-hp-badge";
     if (player.hp === 0) {
       statusEl.textContent = "ひんし";
       statusEl.classList.add("ko");
       statusEl.hidden = false;
     } else if (player.hp > player.initialHp) {
       const diff = player.hp - player.initialHp;
-      statusEl.textContent = `+${diff} 超過回復`;
+      statusEl.textContent = `+${diff}`;
       statusEl.classList.add("overheal");
       statusEl.hidden = false;
     } else {
       statusEl.hidden = true;
     }
 
-    const ratio = player.initialHp > 0 ? player.hp / player.initialHp : 0;
-    const widthPercent = Math.min(100, Math.max(0, ratio * 100));
-    barEl.style.width = `${widthPercent}%`;
-    barEl.className = "hp-bar-fill";
-    if (player.hp > player.initialHp) {
-      barEl.classList.add("is-overhealed");
-    } else if (ratio <= 0.25) {
-      barEl.classList.add("is-danger");
-    } else if (ratio <= 0.5) {
-      barEl.classList.add("is-warning");
-    }
-
-    undoBtn.disabled = player.hpHistory.length === 0;
-
     if (playerKey === "p2") {
-      panel.querySelectorAll("[data-opponent-preset]").forEach((btn) => {
-        btn.classList.toggle("is-active", Number(btn.dataset.opponentPreset) === player.initialHp);
-      });
+      const stageTag = panel.querySelector('[data-role="opp-stage-tag"]');
+      if (stageTag) stageTag.textContent = `基準${player.initialHp}`;
+      const oppEvoBtn = panel.querySelector('[data-action="opponent-evolve"]');
+      if (oppEvoBtn) {
+        const canEvolve = player.initialHp < 180;
+        oppEvoBtn.disabled = !canEvolve;
+        oppEvoBtn.textContent = canEvolve ? "進化" : "進化済";
+      }
     }
   }
 
   function renderMyBattleCards() {
-    const panel = getBattlePanel("p1");
+    const section = document.querySelector(".waza-stack-section");
     const player = state.battle.p1;
 
-    const counterEl = panel.querySelector('[data-role="moves-counter"]');
-    const gridEl = panel.querySelector('[data-role="cards-grid"]');
-    const selectionBar = panel.querySelector('[data-role="selection-bar"]');
-    const selectionInfo = panel.querySelector('[data-role="selection-info"]');
-    const selectionActions = panel.querySelector('[data-role="selection-actions"]');
-    const unsealAllBtn = panel.querySelector('[data-action="unseal-all-cards"]');
+    const counterEl = section.querySelector('[data-role="moves-counter"]');
+    const gridEl = section.querySelector('[data-role="cards-grid"]');
+    const unsealAllBtn = section.querySelector('[data-action="unseal-all-cards"]');
 
     const total = player.cards.length;
     const sealedCount = player.cards.filter((c) => c.sealed && !c.used).length;
     const remaining = player.cards.filter((c) => !c.used && !c.sealed).length;
     counterEl.textContent =
       sealedCount > 0
-        ? `使用可能: ${remaining} / ${total}（🔒封印: ${sealedCount}）`
+        ? `使用可能: ${remaining} / ${total}（🔒伏せ: ${sealedCount}）`
         : `残り技: ${remaining} / ${total}`;
 
     if (unsealAllBtn) {
       unsealAllBtn.hidden = sealedCount === 0;
-    }
-
-    const selectedCard = player.cards.find(
-      (c) => c.id === player.selectedCardId && !c.used && !c.sealed
-    );
-    if (selectedCard) {
-      selectionBar.classList.add("has-selection");
-      selectionInfo.textContent = `選択中：「${selectedCard.name}」`;
-      selectionActions.hidden = false;
-    } else {
-      player.selectedCardId = null;
-      selectionBar.classList.remove("has-selection");
-      selectionInfo.textContent =
-        total === 0
-          ? "「ポケモン・技選択」タブから技カードを選択してください"
-          : remaining === 0
-            ? sealedCount > 0
-              ? "使える技がありません（封印解除またはすべて復活で再開）"
-              : "すべての技が使用済みです（「すべて復活」で再開）"
-            : "使う技カードをタップしてください";
-      selectionActions.hidden = true;
     }
 
     gridEl.innerHTML = "";
@@ -882,8 +891,12 @@
       const isLocked = card.used || card.sealed;
       const isSelected = player.selectedCardId === card.id && !isLocked;
 
+      const rowEl = document.createElement("div");
+      rowEl.className = "waza-row";
+
+      // Left: Full-width 2:1 Move Card
       const cardEl = document.createElement("article");
-      cardEl.className = "move-card";
+      cardEl.className = "waza-card";
       if (card.used) cardEl.classList.add("is-used");
       else if (card.sealed) cardEl.classList.add("is-sealed");
       if (isSelected) cardEl.classList.add("is-selected");
@@ -895,62 +908,49 @@
         selectBattleCard(card.id);
       });
 
-      if (isSelected) {
-        const badge = document.createElement("span");
-        badge.className = "card-selected-badge";
-        badge.textContent = "選択中";
-        cardEl.appendChild(badge);
-      }
-
-      let zoomBtn = null;
-      if (imageUrl) {
-        zoomBtn = document.createElement("button");
-        zoomBtn.type = "button";
-        zoomBtn.className = "card-zoom-btn";
-        zoomBtn.title = "カードを拡大表示";
-        zoomBtn.setAttribute("aria-label", `${card.name}を拡大表示`);
-        zoomBtn.textContent = "🔍";
-        zoomBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          openZoomModal(card.name, imageUrl, card.note);
-        });
-        cardEl.appendChild(zoomBtn);
-      }
-
-      const mediaEl = document.createElement("div");
-      mediaEl.className = "move-card-media";
       if (imageUrl) {
         const img = document.createElement("img");
+        img.className = "waza-card-img";
         img.src = imageUrl;
         img.alt = card.name;
         img.loading = "lazy";
         img.onerror = () => {
-          if (zoomBtn) zoomBtn.hidden = true;
-          mediaEl.innerHTML = "";
-          mediaEl.appendChild(createPlaceholderElement("わざカード", card.name, card.note));
+          cardEl.innerHTML = "";
+          cardEl.appendChild(createPlaceholderElement("わざカード", card.name, card.note));
         };
-        mediaEl.appendChild(img);
+        cardEl.appendChild(img);
       } else {
-        mediaEl.appendChild(createPlaceholderElement("わざカード", card.name, card.note));
+        cardEl.appendChild(createPlaceholderElement("わざカード", card.name, card.note));
       }
-      cardEl.appendChild(mediaEl);
 
-      const captionEl = document.createElement("div");
-      captionEl.className = "move-card-caption";
-      const nameEl = document.createElement("div");
-      nameEl.className = "move-card-name";
-      nameEl.textContent = card.name;
-      nameEl.title = card.name;
-      captionEl.appendChild(nameEl);
+      // Inline confirm overlay when selected
+      if (isSelected) {
+        const confirmOverlay = document.createElement("div");
+        confirmOverlay.className = "waza-confirm-overlay";
 
-      if (card.note) {
-        const noteEl = document.createElement("div");
-        noteEl.className = "move-card-note";
-        noteEl.textContent = card.note;
-        noteEl.title = card.note;
-        captionEl.appendChild(noteEl);
+        const useBtn = document.createElement("button");
+        useBtn.type = "button";
+        useBtn.className = "waza-confirm-btn";
+        useBtn.textContent = "この技を使用";
+        useBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          useSelectedBattleCard();
+        });
+
+        const cancelBtn = document.createElement("button");
+        cancelBtn.type = "button";
+        cancelBtn.className = "waza-cancel-btn";
+        cancelBtn.textContent = "やめる";
+        cancelBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          player.selectedCardId = null;
+          renderMyBattleCards();
+        });
+
+        confirmOverlay.appendChild(useBtn);
+        confirmOverlay.appendChild(cancelBtn);
+        cardEl.appendChild(confirmOverlay);
       }
-      cardEl.appendChild(captionEl);
 
       if (card.used) {
         const overlay = document.createElement("div");
@@ -978,7 +978,7 @@
 
         const stamp = document.createElement("span");
         stamp.className = "sealed-stamp";
-        stamp.textContent = "🔒 封印中";
+        stamp.textContent = "🔒 伏せ中";
         overlay.appendChild(stamp);
 
         const unsealBtn = document.createElement("button");
@@ -994,7 +994,36 @@
         cardEl.appendChild(overlay);
       }
 
-      gridEl.appendChild(cardEl);
+      rowEl.appendChild(cardEl);
+
+      // Right: Stacked [拡大] and [伏せ] buttons
+      const sideActions = document.createElement("div");
+      sideActions.className = "waza-side-actions";
+
+      const zoomBtn = document.createElement("button");
+      zoomBtn.type = "button";
+      zoomBtn.className = "btn-waza-side zoom";
+      zoomBtn.textContent = "拡大";
+      zoomBtn.disabled = !imageUrl;
+      zoomBtn.addEventListener("click", () => {
+        if (imageUrl) openZoomModal(card.name, imageUrl, card.note);
+      });
+
+      const sealBtn = document.createElement("button");
+      sealBtn.type = "button";
+      sealBtn.className = "btn-waza-side seal";
+      if (card.sealed) sealBtn.classList.add("is-active");
+      sealBtn.textContent = card.sealed ? "解除" : "伏せ";
+      sealBtn.disabled = card.used;
+      sealBtn.addEventListener("click", () => {
+        toggleSealBattleCard(card.id);
+      });
+
+      sideActions.appendChild(zoomBtn);
+      sideActions.appendChild(sealBtn);
+      rowEl.appendChild(sideActions);
+
+      gridEl.appendChild(rowEl);
     });
   }
 
@@ -1326,9 +1355,12 @@
   function bindSetupEvents() {
     document.getElementById("btn-start-battle").addEventListener("click", startBattleFromSetup);
 
-    document.getElementById("btn-toggle-step1").addEventListener("click", () => {
-      step1Collapsed = !step1Collapsed;
-      renderStep1Collapse();
+    document.getElementById("btn-goto-moves").addEventListener("click", () => {
+      goToSetupStep("moves");
+    });
+
+    document.getElementById("btn-back-to-pokemon").addEventListener("click", () => {
+      goToSetupStep("pokemon");
     });
 
     document.querySelectorAll("#pokemon-category-pills .filter-pill").forEach((pill) => {
@@ -1386,30 +1418,14 @@
 
   function bindHpControls(playerKey) {
     const panel = getBattlePanel(playerKey);
-
-    const initialInput = panel.querySelector('[data-role="hp-initial"]');
-    initialInput.addEventListener("change", () => {
-      const nextInitial = normalizePositiveInt(initialInput.value, state.battle[playerKey].initialHp);
-      initialInput.value = String(nextInitial);
-      if (playerKey === "p2") {
-        updateOpponentInitialHp(nextInitial);
-      } else {
-        state.battle[playerKey].initialHp = nextInitial;
-        saveState();
-        renderBattleHp(playerKey);
-      }
-    });
-
     panel.querySelectorAll("[data-hp-delta]").forEach((btn) => {
       btn.addEventListener("click", () => changeHp(playerKey, Number(btn.dataset.hpDelta)));
     });
-
-    panel.querySelector('[data-action="hp-undo"]').addEventListener("click", () => undoHp(playerKey));
-    panel.querySelector('[data-action="hp-reset"]').addEventListener("click", () => resetHp(playerKey));
   }
 
   function bindMyBattlePanel() {
     const panel = getBattlePanel("p1");
+    const wazaSection = document.querySelector(".waza-stack-section");
 
     const avatarBtn = panel.querySelector('[data-role="poke-avatar"]');
     avatarBtn.addEventListener("click", () => {
@@ -1424,40 +1440,37 @@
       evolveBtn.addEventListener("click", () => openEvolveModal());
     }
 
-    const nameInput = panel.querySelector('[data-role="player-name"]');
-    nameInput.addEventListener("input", () => {
-      state.battle.p1.name = nameInput.value.trim() || "自分";
-      saveState();
-    });
-
     bindHpControls("p1");
 
-    panel.querySelector('[data-action="unseal-all-cards"]').addEventListener("click", () => {
+    wazaSection.querySelector('[data-action="unseal-all-cards"]').addEventListener("click", () => {
       unsealAllBattleCards();
     });
-    panel.querySelector('[data-action="restore-all-cards"]').addEventListener("click", () => {
+    wazaSection.querySelector('[data-action="restore-all-cards"]').addEventListener("click", () => {
       restoreAllBattleCards();
     });
-    panel.querySelector('[data-action="cancel-selection"]').addEventListener("click", () => {
-      state.battle.p1.selectedCardId = null;
-      renderMyBattleCards();
-    });
-    panel.querySelector('[data-action="seal-selected-card"]').addEventListener("click", () => {
-      sealSelectedBattleCard();
-    });
-    panel.querySelector('[data-action="use-selected-card"]').addEventListener("click", () => {
-      useSelectedBattleCard();
-    });
+
+    const swapBtn = document.getElementById("btn-swap-turn");
+    if (swapBtn) {
+      swapBtn.addEventListener("click", swapTurnOrder);
+    }
+
+    const diceBtn = document.getElementById("btn-roll-turn");
+    if (diceBtn) {
+      diceBtn.addEventListener("click", rollTurnOrder);
+    }
   }
 
   function bindOpponentPanel() {
     bindHpControls("p2");
     const panel = getBattlePanel("p2");
-    panel.querySelectorAll("[data-opponent-preset]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        updateOpponentInitialHp(btn.dataset.opponentPreset);
+    const oppEvoBtn = panel.querySelector('[data-action="opponent-evolve"]');
+    if (oppEvoBtn) {
+      oppEvoBtn.addEventListener("click", () => {
+        const current = state.battle.p2.initialHp;
+        if (current < 150) updateOpponentInitialHp(150);
+        else if (current < 180) updateOpponentInitialHp(180);
       });
-    });
+    }
   }
 
   // Header navigation & global reset

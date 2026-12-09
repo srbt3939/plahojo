@@ -9,94 +9,86 @@
 </head>
 <body>
   <header class="app-header">
-    <div class="header-top-row">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <h1>プラほじょくん</h1>
-      </div>
-      <div class="header-actions">
-        <button type="button" id="btn-reset-match" class="btn-util">↺ リセット</button>
-      </div>
-    </div>
     <nav class="view-tabs" role="tablist" aria-label="画面切り替え">
       <button type="button" class="view-tab is-active" id="tab-setup" role="tab" aria-selected="true" data-view="setup">
         ポケモン・技選択
       </button>
       <button type="button" class="view-tab" id="tab-battle" role="tab" aria-selected="false" data-view="battle">
-        対戦スコアボード
+        対戦画面
       </button>
     </nav>
+    <button type="button" id="btn-reset-match" class="btn-util">↺ リセット</button>
   </header>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 1: Pokemon & Move Card Selection Screen (Player only)            -->
+  <!-- VIEW 1: 2-Step Selection Wizard (Pokemon -> Move Cards)               -->
   <!-- ===================================================================== -->
   <main class="setup-view" id="view-setup">
-    <!-- Selected Summary Bar -->
-    <section class="setup-top-bar" aria-label="選択状況">
-      <div class="setup-player-card">
-        <div class="setup-player-avatar" id="setup-avatar"></div>
-        <div class="setup-player-meta">
-          <div class="setup-player-title">
-            <span class="player-pill p1">自分</span>
-            <span class="setup-poke-name" id="setup-poke-name">未選択</span>
-          </div>
-          <div class="setup-player-sub">
-            <span id="setup-hp">HP 120</span>
-            <span>・</span>
-            <span id="setup-moves-count">技 0枚</span>
+    <!-- STEP 1 Screen: Pokemon Selection -->
+    <section class="catalog-section" id="setup-step-pokemon" aria-label="ポケモン選択">
+      <div class="setup-step1-bar">
+        <div class="setup-player-card">
+          <div class="setup-player-avatar" id="setup-avatar"></div>
+          <div class="setup-player-meta">
+            <div class="setup-player-title">
+              <span class="setup-poke-name" id="setup-poke-name">ポケモンを選択</span>
+            </div>
+            <div class="setup-player-sub">
+              <span id="setup-hp">HP 120</span>
+              <span>・</span>
+              <span id="setup-moves-count">技 0 / 4枚</span>
+            </div>
           </div>
         </div>
+        <button type="button" class="btn-mini btn-accent" id="btn-goto-moves">技選択へ ▶</button>
       </div>
 
-      <button type="button" id="btn-start-battle" class="btn-tactile btn-start-battle">
-        この内容で対戦開始 ▶
-      </button>
+      <div class="filter-bar" id="pokemon-filter-bar">
+        <div class="filter-pills" id="pokemon-category-pills" role="group" aria-label="シリーズ絞り込み">
+          <button type="button" class="filter-pill is-active" data-poke-category="all">すべて</button>
+          <button type="button" class="filter-pill" data-poke-category="スタートセット">スタート</button>
+          <button type="button" class="filter-pill" data-poke-category="進化セット">進化セット</button>
+          <button type="button" class="filter-pill" data-poke-category="たんけんボックス01">たんけん01</button>
+          <button type="button" class="filter-pill" data-poke-category="たんけんボックス02">たんけん02</button>
+        </div>
+        <input
+          type="search"
+          class="filter-search"
+          id="pokemon-search-input"
+          placeholder="ポケモン名で検索..."
+          aria-label="ポケモン名で検索"
+        >
+      </div>
+      <div class="pokemon-grid" id="setup-pokemon-grid"></div>
     </section>
 
-    <!-- STEP 1: Pokemon Selection (Collapsible) -->
-    <section class="catalog-section" id="setup-pokemon-section" aria-label="ポケモン選択">
-      <div class="catalog-header step1-header" id="step1-header">
-        <button type="button" class="step1-toggle-btn" id="btn-toggle-step1" aria-expanded="true" aria-controls="step1-body">
-          <span class="step-pill">STEP 1</span>
-          <h2>ポケモンを選択</h2>
-          <span class="step1-selected-badge" id="step1-selected-badge" hidden></span>
-          <span class="step1-chevron" id="step1-chevron" aria-hidden="true">▾</span>
+    <!-- STEP 2 Screen: Move Cards Selection (with ← Back & 準備完了) -->
+    <section class="catalog-section" id="setup-step-moves" aria-label="技カード選択" hidden>
+      <div class="moves-screen-topbar">
+        <button type="button" class="btn-back-circle" id="btn-back-to-pokemon" aria-label="ポケモン選択へ戻る" title="ポケモン選択へ戻る">
+          ←
+        </button>
+        <div class="moves-screen-poke">
+          <div class="setup-player-avatar is-sm" id="setup-moves-avatar"></div>
+          <div class="moves-screen-poke-info">
+            <div class="moves-screen-poke-name" id="setup-moves-poke-name">ポケモン</div>
+            <span class="selected-count-pill" id="setup-moves-selected-pill">選択中: 0 / 4枚</span>
+          </div>
+        </div>
+        <button type="button" id="btn-start-battle" class="btn-tactile btn-ready">
+          準備完了
         </button>
       </div>
-      <div class="step1-body" id="step1-body">
-        <div class="filter-bar" id="pokemon-filter-bar">
-          <div class="filter-pills" id="pokemon-category-pills" role="group" aria-label="シリーズ絞り込み">
-            <button type="button" class="filter-pill is-active" data-poke-category="all">すべて</button>
-            <button type="button" class="filter-pill" data-poke-category="スタートセット">スタート</button>
-            <button type="button" class="filter-pill" data-poke-category="進化セット">進化セット</button>
-            <button type="button" class="filter-pill" data-poke-category="たんけんボックス01">たんけん01</button>
-            <button type="button" class="filter-pill" data-poke-category="たんけんボックス02">たんけん02</button>
-          </div>
-          <input
-            type="search"
-            class="filter-search"
-            id="pokemon-search-input"
-            placeholder="ポケモン名で検索..."
-            aria-label="ポケモン名で検索"
-          >
-        </div>
-        <div class="pokemon-grid" id="setup-pokemon-grid"></div>
-      </div>
-    </section>
 
-    <!-- STEP 2: Move Cards Selection -->
-    <section class="catalog-section" id="setup-moves-section" aria-label="技カード選択">
       <div class="catalog-header">
         <div class="catalog-title-wrap">
-          <span class="step-pill">STEP 2</span>
-          <h2>技カードを選択</h2>
-          <span class="selected-count-pill" id="setup-moves-selected-pill">選択中: 0枚</span>
+          <h2>技カード</h2>
         </div>
         <div class="catalog-toolbar">
           <button type="button" class="btn-mini" id="btn-clear-selected-moves">クリア</button>
         </div>
       </div>
+
       <div class="filter-pills" id="moves-filter-pills" role="group" aria-label="技カードの絞り込み">
         <button type="button" class="filter-pill is-active" data-move-filter="matched" id="btn-move-filter-matched">選択ポケモン用</button>
         <button type="button" class="filter-pill" data-move-filter="all">すべて表示</button>
@@ -106,151 +98,82 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 2: Bold Tabletop Battle Scoreboard (Portrait Mobile-first)       -->
+  <!-- VIEW 2: Sketch-based Compact Battle Screen (Portrait Mobile-first)    -->
   <!-- ===================================================================== -->
   <main class="arena" id="view-battle" hidden>
-    <!-- Opponent Panel (Top: Bold Orange Accent, HP Only) -->
-    <section class="board-panel panel-opponent" data-player="p2" aria-label="相手のHPパネル">
-      <header class="board-header">
-        <div class="board-player-label">
-          <i class="label-dot">相</i>
-          <span>OPPONENT</span>
+    <!-- Top Compact Scoreboard Strip: [My HP & Evo] [Dice] [Opponent HP & Evo] -->
+    <section class="top-scoreboard" aria-label="HP・先攻後攻スコアボード">
+      <!-- Left: Player (My Pokemon) -->
+      <div class="score-side side-player" data-player="p1">
+        <div class="score-top-row">
+          <span class="turn-badge" data-role="turn-badge">先行</span>
+          <button type="button" class="score-poke-thumb" data-role="poke-avatar" title="ポケモン画像を拡大表示"></button>
         </div>
-        <div class="hp-presets" aria-label="相手の基準HP">
-          <button type="button" class="btn-preset" data-opponent-preset="120">120</button>
-          <button type="button" class="btn-preset" data-opponent-preset="150">150</button>
-          <button type="button" class="btn-preset" data-opponent-preset="180">180</button>
-        </div>
-      </header>
 
-      <div class="hp-hero">
-        <div class="hp-hero-meta">
-          <span class="hp-eyebrow">HP</span>
-          <span class="hp-status-badge" data-role="hp-status" hidden></span>
+        <div class="score-hp-row">
+          <button type="button" class="btn-hp-round minus" data-hp-delta="-10" aria-label="自分のHPを10減らす">−</button>
+          <div class="score-hp-center">
+            <strong class="score-hp-num" data-role="hp-current">120</strong>
+            <span class="score-hp-badge" data-role="hp-status" hidden></span>
+          </div>
+          <button type="button" class="btn-hp-round plus" data-hp-delta="10" aria-label="自分のHPを10増やす">＋</button>
         </div>
-        <strong class="hp-giant" data-role="hp-current">120</strong>
-        <div class="hp-bar-track" aria-hidden="true">
-          <div class="hp-bar-fill" data-role="hp-bar"></div>
+
+        <div class="score-bottom-row">
+          <button type="button" class="btn-evo-pill" data-action="open-evolve" hidden>進化</button>
+          <span class="score-poke-label" data-role="player-name-label">自分</span>
         </div>
       </div>
 
-      <!-- Primary Giant -10 / +10 Controls -->
-      <div class="hp-primary-controls">
-        <button type="button" class="btn-tactile btn-hp-giant hp-minus" data-hp-delta="-10">
-          <span>−</span><b>10</b>
+      <!-- Center: Swap Turn Button (top) + Turn Order Dice Button (bottom) -->
+      <div class="score-center">
+        <button type="button" class="btn-swap-turn" id="btn-swap-turn" title="先攻・後攻を入れ替える" aria-label="先攻・後攻を入れ替える">
+          ⇄
         </button>
-        <button type="button" class="btn-tactile btn-hp-giant hp-plus" data-hp-delta="10">
-          <span>＋</span><b>10</b>
+        <button type="button" class="btn-dice" id="btn-roll-turn" title="先攻・後攻をランダム決定" aria-label="先攻・後攻をランダム決定">
+          <span class="dice-face" aria-hidden="true">
+            <i></i><i></i>
+            <i></i><i></i>
+            <i></i><i></i>
+          </span>
         </button>
       </div>
 
-      <!-- Secondary Quick Steps & Utility -->
-      <div class="hp-sub-row">
-        <div class="hp-quick-chips">
-          <button type="button" class="btn-chip damage" data-hp-delta="-50">-50</button>
-          <button type="button" class="btn-chip damage" data-hp-delta="-30">-30</button>
-          <button type="button" class="btn-chip damage" data-hp-delta="-20">-20</button>
-          <button type="button" class="btn-chip heal" data-hp-delta="20">+20</button>
-          <button type="button" class="btn-chip heal" data-hp-delta="30">+30</button>
-          <button type="button" class="btn-chip heal" data-hp-delta="50">+50</button>
+      <!-- Right: Opponent (Upside-down HP display for tabletop face-to-face) -->
+      <div class="score-side side-opponent" data-player="p2">
+        <div class="score-top-row is-flipped-row">
+          <span class="opponent-stage-tag" data-role="opp-stage-tag">120</span>
+          <span class="turn-badge is-flipped" data-role="turn-badge">後攻</span>
         </div>
-        <div class="hp-inline-utils">
-          <label class="hp-init-inline">
-            基準
-            <input type="number" class="hp-initial-input" data-role="hp-initial" min="10" step="10" value="120">
-          </label>
-          <button type="button" class="btn-mini" data-action="hp-undo" disabled>↩ 戻す</button>
-          <button type="button" class="btn-mini" data-action="hp-reset">↺ 初期化</button>
+
+        <div class="score-hp-row">
+          <button type="button" class="btn-hp-round minus" data-hp-delta="-10" aria-label="相手のHPを10減らす">−</button>
+          <div class="score-hp-center is-flipped">
+            <strong class="score-hp-num" data-role="hp-current">120</strong>
+            <span class="score-hp-badge" data-role="hp-status" hidden></span>
+          </div>
+          <button type="button" class="btn-hp-round plus" data-hp-delta="10" aria-label="相手のHPを10増やす">＋</button>
+        </div>
+
+        <div class="score-bottom-row">
+          <button type="button" class="btn-evo-pill opp-evo" data-action="opponent-evolve">進化</button>
         </div>
       </div>
     </section>
 
-    <!-- My Panel (Bottom: Bold Blue Accent, Pokemon + Giant HP + Move Cards) -->
-    <section class="board-panel panel-player" data-player="p1" aria-label="自分のパネル">
-      <header class="board-header">
-        <div class="player-identity">
-          <button type="button" class="battle-poke-avatar" data-role="poke-avatar" title="ポケモン画像を拡大表示"></button>
-          <div class="player-name-block">
-            <div class="player-name-row">
-              <span class="player-pill p1">自分</span>
-              <input
-                type="text"
-                class="player-name-input"
-                data-role="player-name"
-                value="自分"
-                aria-label="自分のポケモン名"
-                maxlength="24"
-              >
-            </div>
-            <div class="moves-counter" data-role="moves-counter">残り技: 0 / 0</div>
-          </div>
-        </div>
-        <button type="button" class="btn-tactile btn-evolve" data-action="open-evolve" hidden>✨ 進化</button>
-      </header>
+    <!-- Dotted Divider -->
+    <div class="battle-divider" aria-hidden="true"></div>
 
-      <div class="hp-hero">
-        <div class="hp-hero-meta">
-          <span class="hp-eyebrow">HP</span>
-          <span class="hp-status-badge" data-role="hp-status" hidden></span>
-        </div>
-        <strong class="hp-giant" data-role="hp-current">120</strong>
-        <div class="hp-bar-track" aria-hidden="true">
-          <div class="hp-bar-fill" data-role="hp-bar"></div>
-        </div>
-      </div>
+    <!-- Main Area: 4 Vertical Move Card Rows (Card + [拡大 / 伏せ]) -->
+    <section class="waza-stack-section" data-player="p1" aria-label="技カード一覧">
+      <div class="waza-stack" data-role="cards-grid"></div>
 
-      <!-- Primary Giant -10 / +10 Controls -->
-      <div class="hp-primary-controls">
-        <button type="button" class="btn-tactile btn-hp-giant hp-minus" data-hp-delta="-10">
-          <span>−</span><b>10</b>
-        </button>
-        <button type="button" class="btn-tactile btn-hp-giant hp-plus" data-hp-delta="10">
-          <span>＋</span><b>10</b>
-        </button>
-      </div>
-
-      <!-- Secondary Quick Steps & Utility -->
-      <div class="hp-sub-row">
-        <div class="hp-quick-chips">
-          <button type="button" class="btn-chip damage" data-hp-delta="-50">-50</button>
-          <button type="button" class="btn-chip damage" data-hp-delta="-30">-30</button>
-          <button type="button" class="btn-chip damage" data-hp-delta="-20">-20</button>
-          <button type="button" class="btn-chip heal" data-hp-delta="20">+20</button>
-          <button type="button" class="btn-chip heal" data-hp-delta="30">+30</button>
-          <button type="button" class="btn-chip heal" data-hp-delta="50">+50</button>
+      <div class="battle-footer-bar">
+        <span class="moves-counter" data-role="moves-counter">残り技: 4 / 4</span>
+        <div class="battle-footer-actions">
+          <button type="button" class="btn-mini btn-unseal-all" data-action="unseal-all-cards" hidden>🔓 伏せ解除</button>
+          <button type="button" class="btn-mini" data-action="restore-all-cards">↺ 技復活</button>
         </div>
-        <div class="hp-inline-utils">
-          <label class="hp-init-inline">
-            基準
-            <input type="number" class="hp-initial-input" data-role="hp-initial" min="10" step="10" value="120">
-          </label>
-          <button type="button" class="btn-mini" data-action="hp-undo" disabled>↩ 戻す</button>
-          <button type="button" class="btn-mini" data-action="hp-reset">↺ 初期化</button>
-        </div>
-      </div>
-
-      <!-- Move Cards Tray -->
-      <div class="cards-section">
-        <div class="cards-header">
-          <h2>技カード</h2>
-          <div class="cards-toolbar">
-            <button type="button" class="btn-mini btn-unseal-all" data-action="unseal-all-cards" hidden>🔓 封印解除</button>
-            <button type="button" class="btn-mini" data-action="restore-all-cards">↺ すべて復活</button>
-          </div>
-        </div>
-
-        <div class="selection-bar" data-role="selection-bar">
-          <div class="selection-info" data-role="selection-info">
-            使う技カードをタップしてください
-          </div>
-          <div class="selection-actions" data-role="selection-actions" hidden>
-            <button type="button" class="btn-mini" data-action="cancel-selection">解除</button>
-            <button type="button" class="btn-tactile btn-seal" data-action="seal-selected-card">🔒 封印</button>
-            <button type="button" class="btn-tactile btn-use" data-action="use-selected-card">この技を使用</button>
-          </div>
-        </div>
-
-        <div class="cards-grid" data-role="cards-grid"></div>
       </div>
     </section>
   </main>
