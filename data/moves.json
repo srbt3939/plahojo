@@ -2139,7 +2139,7 @@
       "ゼニガメ"
     ],
     "image": "images/moves/waza-promo-kachikachi-koura.svg",
-    "note": "モックカード（20 / 立ち：次の相手の番ダメージ-50）"
+    "note": "モックカード（20 / うつぶせ：次の相手の番ダメージ-50）"
   },
   {
     "id": "waza-promo-critical-volt",
@@ -2157,7 +2157,7 @@
       "イーブイ"
     ],
     "image": "images/moves/waza-promo-nekorobu.svg",
-    "note": "モックカード（HPを10回復 / よこむき：さらに20回復）"
+    "note": "モックカード（HPを10回復 / あおむき・ねころぶ：さらに20回復）"
   },
   {
     "id": "waza-promo-shinkuha",
