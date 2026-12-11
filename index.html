@@ -241,6 +241,24 @@
     </div>
   </div>
 
+  <!-- Swap Single Move Card Modal (Mid-battle correction) -->
+  <div class="modal-backdrop" id="swap-move-modal" hidden>
+    <div class="modal-dialog modal-dialog-wide" role="dialog" aria-modal="true" aria-labelledby="swap-move-modal-title">
+      <div class="modal-header">
+        <h3 id="swap-move-modal-title">技カードを変更</h3>
+        <button type="button" class="btn-icon" id="swap-move-modal-close" aria-label="閉じる">✕</button>
+      </div>
+      <div class="modal-body evolve-modal-body">
+        <div class="swap-move-current" id="swap-move-current"></div>
+        <div class="filter-pills" id="swap-moves-filter-pills" role="group" aria-label="変更先の技カード絞り込み">
+          <button type="button" class="filter-pill is-active" data-swap-move-filter="matched" id="btn-swap-filter-matched">現在のポケモン用</button>
+          <button type="button" class="filter-pill" data-swap-move-filter="all">すべて表示</button>
+        </div>
+        <div class="cards-grid evolve-moves-grid" id="swap-moves-grid"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Zoom Preview Modal -->
   <div class="modal-backdrop" id="zoom-modal" hidden>
     <div class="zoom-dialog" role="dialog" aria-modal="true" aria-labelledby="zoom-title">

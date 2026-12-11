@@ -21,6 +21,10 @@
   let evolveTargetPokemonId = null;
   let evolveSelectedMoveIds = [];
 
+  // Swap single move modal transient state
+  let swapCardIndex = -1;
+  let swapMoveFilterMode = "matched"; // "matched" | "all"
+
   // =========================================================================
   // Utilities
   // =========================================================================
@@ -896,14 +900,26 @@
       return;
     }
 
-    player.cards.forEach((card) => {
+    player.cards.forEach((card, cardIndex) => {
       const imageUrl = card.image;
       const isLocked = card.used || card.sealed;
 
       const rowEl = document.createElement("div");
       rowEl.className = "waza-row";
 
-      // Left: Compact 2:1 Move Card (1 tap to mark used)
+      // Left: Change/Swap button for mid-battle correction
+      const changeBtn = document.createElement("button");
+      changeBtn.type = "button";
+      changeBtn.className = "btn-waza-change";
+      changeBtn.textContent = "変更";
+      changeBtn.title = `「${card.name}」を別の技カードに変更`;
+      changeBtn.setAttribute("aria-label", `${card.name}を変更`);
+      changeBtn.addEventListener("click", () => {
+        openSwapMoveModal(cardIndex);
+      });
+      rowEl.appendChild(changeBtn);
+
+      // Center: Compact 2:1 Move Card (1 tap to mark used)
       const cardEl = document.createElement("article");
       cardEl.className = "waza-card";
       if (card.used) cardEl.classList.add("is-used");
@@ -912,8 +928,13 @@
       cardEl.setAttribute("aria-disabled", String(isLocked));
 
       cardEl.addEventListener("click", () => {
-        if (isLocked) return;
-        useBattleCard(card.id);
+        if (card.used) {
+          restoreSingleBattleCard(card.id);
+        } else if (card.sealed) {
+          unsealSingleBattleCard(card.id);
+        } else {
+          useBattleCard(card.id);
+        }
       });
 
       if (imageUrl) {
@@ -940,14 +961,9 @@
         stamp.textContent = "使用済み";
         overlay.appendChild(stamp);
 
-        const restoreBtn = document.createElement("button");
-        restoreBtn.type = "button";
+        const restoreBtn = document.createElement("span");
         restoreBtn.className = "btn-restore-single";
-        restoreBtn.textContent = "復活";
-        restoreBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          restoreSingleBattleCard(card.id);
-        });
+        restoreBtn.textContent = "タップで復活";
         overlay.appendChild(restoreBtn);
 
         cardEl.appendChild(overlay);
@@ -960,14 +976,9 @@
         stamp.textContent = "🔒 伏せ中";
         overlay.appendChild(stamp);
 
-        const unsealBtn = document.createElement("button");
-        unsealBtn.type = "button";
+        const unsealBtn = document.createElement("span");
         unsealBtn.className = "btn-unseal-single";
-        unsealBtn.textContent = "🔓 解除";
-        unsealBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          unsealSingleBattleCard(card.id);
-        });
+        unsealBtn.textContent = "🔓 タップで解除";
         overlay.appendChild(unsealBtn);
 
         cardEl.appendChild(overlay);
@@ -1300,6 +1311,191 @@
   });
 
   // =========================================================================
+  // Swap Single Move Card Modal (Mid-battle correction)
+  // =========================================================================
+  const swapMoveModal = document.getElementById("swap-move-modal");
+  const swapMoveCurrent = document.getElementById("swap-move-current");
+  const swapMovesGrid = document.getElementById("swap-moves-grid");
+
+  function openSwapMoveModal(cardIndex) {
+    const player = state.battle.p1;
+    const targetCard = player.cards[cardIndex];
+    if (!targetCard) return;
+
+    swapCardIndex = cardIndex;
+    swapMoveFilterMode = "matched";
+
+    const currentPoke =
+      state.catalog.pokemon.find((p) => p.id === player.pokemonId) || null;
+    const matchedBtn = document.getElementById("btn-swap-filter-matched");
+    if (matchedBtn) {
+      matchedBtn.textContent = currentPoke ? `${currentPoke.name} 用` : "現在のポケモン用";
+    }
+    document.querySelectorAll("#swap-moves-filter-pills .filter-pill").forEach((el) => {
+      el.classList.toggle("is-active", el.dataset.swapMoveFilter === "matched");
+    });
+
+    if (swapMoveCurrent) {
+      swapMoveCurrent.textContent = `変更元：「${targetCard.name}」 → 入れ替える技をタップ`;
+    }
+
+    renderSwapMovesGrid();
+    swapMoveModal.hidden = false;
+  }
+
+  function closeSwapMoveModal() {
+    swapMoveModal.hidden = true;
+    swapCardIndex = -1;
+  }
+
+  function renderSwapMovesGrid() {
+    const player = state.battle.p1;
+    const targetCard = player.cards[swapCardIndex];
+    if (!targetCard) return;
+
+    const currentPoke =
+      state.catalog.pokemon.find((p) => p.id === player.pokemonId) || null;
+    const allMoves = state.catalog.moves;
+    const list =
+      swapMoveFilterMode === "matched" && currentPoke
+        ? allMoves.filter((m) => isMoveUsableByPokemon(m, currentPoke))
+        : allMoves;
+
+    const otherEquippedIds = new Set(
+      player.cards
+        .filter((_, idx) => idx !== swapCardIndex)
+        .map((c) => c.catalogMoveId)
+        .filter(Boolean)
+    );
+
+    swapMovesGrid.innerHTML = "";
+
+    if (list.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "cards-empty";
+      empty.textContent = `${currentPoke ? currentPoke.name : "現在のポケモン"} 用の技カードがありません（「すべて表示」で確認できます）。`;
+      swapMovesGrid.appendChild(empty);
+      return;
+    }
+
+    list.forEach((move) => {
+      const imageUrl = move.image;
+      const isCurrent = move.id === targetCard.catalogMoveId;
+      const isInOtherSlot = otherEquippedIds.has(move.id);
+
+      const cardEl = document.createElement("article");
+      cardEl.className = "move-card";
+      if (isCurrent) cardEl.classList.add("is-selected");
+      if (isInOtherSlot) cardEl.classList.add("is-used");
+
+      cardEl.addEventListener("click", () => {
+        if (isInOtherSlot) {
+          showToast(`「${move.name}」はすでに別の枠にセットされています`);
+          return;
+        }
+        applySwapMove(move);
+      });
+
+      if (isCurrent) {
+        const badge = document.createElement("span");
+        badge.className = "card-selected-badge";
+        badge.textContent = "現在";
+        cardEl.appendChild(badge);
+      } else if (isInOtherSlot) {
+        const badge = document.createElement("span");
+        badge.className = "card-equipped-badge";
+        badge.textContent = "設定済";
+        cardEl.appendChild(badge);
+      }
+
+      let zoomBtn = null;
+      const mediaEl = document.createElement("div");
+      mediaEl.className = "move-card-media";
+      if (imageUrl) {
+        const img = document.createElement("img");
+        img.src = imageUrl;
+        img.alt = move.name;
+        img.loading = "lazy";
+        img.onerror = () => {
+          if (zoomBtn) zoomBtn.hidden = true;
+          mediaEl.innerHTML = "";
+          mediaEl.appendChild(createPlaceholderElement("わざカード", move.name, move.note));
+        };
+        mediaEl.appendChild(img);
+      } else {
+        mediaEl.appendChild(createPlaceholderElement("わざカード", move.name, move.note));
+      }
+      cardEl.appendChild(mediaEl);
+
+      const captionEl = document.createElement("div");
+      captionEl.className = "move-card-caption";
+      const captionRow = document.createElement("div");
+      captionRow.className = "move-card-caption-row";
+
+      const nameEl = document.createElement("div");
+      nameEl.className = "move-card-name";
+      nameEl.textContent = move.name;
+      nameEl.title = move.name;
+      captionRow.appendChild(nameEl);
+
+      if (imageUrl) {
+        zoomBtn = document.createElement("button");
+        zoomBtn.type = "button";
+        zoomBtn.className = "card-zoom-inline-btn";
+        zoomBtn.title = "拡大表示";
+        zoomBtn.setAttribute("aria-label", `${move.name}を拡大表示`);
+        zoomBtn.textContent = "🔍";
+        zoomBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openZoomModal(move.name, imageUrl, move.note);
+        });
+        captionRow.appendChild(zoomBtn);
+      }
+
+      captionEl.appendChild(captionRow);
+      cardEl.appendChild(captionEl);
+
+      swapMovesGrid.appendChild(cardEl);
+    });
+  }
+
+  function applySwapMove(move) {
+    const player = state.battle.p1;
+    const prevCard = player.cards[swapCardIndex];
+    if (!prevCard) return;
+
+    const prevName = prevCard.name;
+    player.cards[swapCardIndex] = {
+      id: `p1-swap-${move.id}-${Date.now().toString(36)}`,
+      catalogMoveId: move.id,
+      name: move.name,
+      image: move.image,
+      note: move.note,
+      used: false,
+      sealed: false
+    };
+
+    saveState();
+    closeSwapMoveModal();
+    renderMyBattleCards();
+    showToast(`「${prevName}」を「${move.name}」に変更しました`);
+  }
+
+  document.getElementById("swap-move-modal-close").addEventListener("click", closeSwapMoveModal);
+  document.querySelectorAll("#swap-moves-filter-pills .filter-pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      swapMoveFilterMode = pill.dataset.swapMoveFilter || "matched";
+      document.querySelectorAll("#swap-moves-filter-pills .filter-pill").forEach((el) => {
+        el.classList.toggle("is-active", el === pill);
+      });
+      renderSwapMovesGrid();
+    });
+  });
+  swapMoveModal.addEventListener("click", (e) => {
+    if (e.target === swapMoveModal) closeSwapMoveModal();
+  });
+
+  // =========================================================================
   // Zoom Preview Modal
   // =========================================================================
   const zoomModal = document.getElementById("zoom-modal");
@@ -1329,6 +1525,7 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (!zoomModal.hidden) closeZoomModal();
+      else if (!swapMoveModal.hidden) closeSwapMoveModal();
       else if (!evolveModal.hidden) closeEvolveModal();
     }
   });

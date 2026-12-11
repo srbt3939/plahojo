@@ -702,10 +702,39 @@ button:disabled {
 
 .waza-row {
   display: grid;
-  grid-template-columns: minmax(0, 232px) 52px;
+  grid-template-columns: 40px minmax(0, 186px) 48px;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   align-items: stretch;
+}
+
+.btn-waza-change {
+  border: 1.5px solid rgba(148, 163, 184, 0.36);
+  background: rgba(30, 41, 59, 0.82);
+  color: #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: manipulation;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 2px;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.14em;
+  transition: transform 0.08s, background 0.14s, border-color 0.14s, color 0.14s;
+}
+
+.btn-waza-change:hover {
+  background: var(--surface-3);
+  border-color: rgba(147, 197, 253, 0.65);
+  color: #fff;
+}
+
+.btn-waza-change:active {
+  transform: scale(0.94);
 }
 
 .waza-card {
@@ -717,11 +746,8 @@ button:disabled {
   aspect-ratio: 2 / 1;
   user-select: none;
   touch-action: manipulation;
-  transition: transform 0.12s ease, border-color 0.14s ease, box-shadow 0.14s ease;
-}
-
-.waza-card:not(.is-used):not(.is-sealed) {
   cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.14s ease, box-shadow 0.14s ease;
 }
 
 .waza-card.is-selected {
@@ -730,7 +756,6 @@ button:disabled {
 }
 
 .waza-card.is-used {
-  cursor: not-allowed;
   border-color: rgba(148, 163, 184, 0.16);
 }
 
@@ -740,7 +765,6 @@ button:disabled {
 }
 
 .waza-card.is-sealed {
-  cursor: not-allowed;
   border-color: rgba(167, 139, 250, 0.75);
   background: #1a1333;
 }
@@ -796,22 +820,22 @@ button:disabled {
 .waza-side-actions {
   display: grid;
   grid-template-rows: 1fr 1fr;
-  gap: 6px;
+  gap: 5px;
 }
 
 .btn-waza-side {
   border: 1.5px solid var(--line-strong);
   background: var(--surface-2);
   color: var(--text);
-  border-radius: 11px;
-  font-size: 0.76rem;
+  border-radius: 10px;
+  font-size: 0.72rem;
   font-weight: 900;
   cursor: pointer;
   touch-action: manipulation;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4px;
+  padding: 3px;
   transition: transform 0.08s, background 0.14s, border-color 0.14s;
 }
 
@@ -1938,6 +1962,29 @@ button:disabled {
   padding: 2px;
 }
 
+.swap-move-current {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--muted);
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: rgba(11, 17, 32, 0.55);
+  border: 1px solid var(--line);
+}
+
+.card-equipped-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: rgba(148, 163, 184, 0.88);
+  color: #0b1120;
+  font-size: 0.64rem;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  z-index: 3;
+}
+
 /* Toast */
 .toast-container {
   position: fixed;
@@ -1974,5 +2021,164 @@ button:disabled {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* ========================================================================= */
+/* SMARTPHONE LANDSCAPE MODE (横画面最適化)                                   */
+/* ========================================================================= */
+@media (orientation: landscape) and (max-height: 560px) {
+  .app-header {
+    max-width: 100%;
+    padding: 4px max(12px, env(safe-area-inset-right)) 4px max(12px, env(safe-area-inset-left));
+  }
+
+  .view-tab {
+    padding: 5px 10px;
+    font-size: 0.76rem;
+  }
+
+  .btn-util {
+    padding: 5px 9px;
+    font-size: 0.72rem;
+  }
+
+  /* Battle Screen: Ultra-compact single-row top scoreboard + 2x2 Move Cards */
+  .arena {
+    max-width: 100%;
+    padding: 6px max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    gap: 6px;
+  }
+
+  .top-scoreboard {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    padding: 5px 8px;
+    gap: 8px;
+    border-radius: 13px;
+  }
+
+  .score-side {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 4px 8px;
+  }
+
+  .score-top-row {
+    flex-direction: row;
+    gap: 5px;
+    min-height: 0;
+  }
+
+  .score-hp-row {
+    grid-template-columns: 30px minmax(52px, auto) 30px;
+    gap: 4px;
+  }
+
+  .btn-hp-round {
+    width: 30px;
+    height: 30px;
+    font-size: 0.96rem;
+  }
+
+  .score-hp-num {
+    font-size: clamp(24px, 6.2dvh, 36px);
+  }
+
+  .score-bottom-row {
+    min-height: 0;
+  }
+
+  .score-poke-label {
+    display: none;
+  }
+
+  .score-center {
+    flex-direction: row;
+    gap: 5px;
+  }
+
+  .btn-swap-turn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .btn-dice {
+    width: 38px;
+    height: 34px;
+  }
+
+  /* 4 Move Cards in a crisp 2x2 grid */
+  .waza-stack-section {
+    gap: 6px;
+  }
+
+  .waza-stack {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+  }
+
+  .waza-row {
+    grid-template-columns: 34px minmax(0, 196px) 44px;
+    gap: 5px;
+  }
+
+  .btn-waza-change {
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+  }
+
+  .btn-waza-side {
+    font-size: 0.68rem;
+  }
+
+  .battle-footer-bar {
+    padding-top: 2px;
+  }
+
+  /* Setup Screen in Landscape */
+  .setup-view {
+    max-width: 100%;
+    padding: 8px max(12px, env(safe-area-inset-right)) 16px max(12px, env(safe-area-inset-left));
+  }
+
+  .filter-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .filter-search {
+    width: 210px;
+    flex-shrink: 0;
+  }
+
+  .pokemon-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  /* Modals in Landscape */
+  .modal-dialog,
+  .modal-dialog-wide,
+  .zoom-dialog {
+    max-width: min(92vw, 720px);
+    max-height: 92dvh;
+  }
+
+  .evolve-moves-grid {
+    max-height: 44dvh;
+  }
+
+  .zoom-body img {
+    max-height: 68dvh;
+    width: auto;
   }
 }
