@@ -6,7 +6,23 @@
       "フシギダネ"
     ],
     "image": "images/moves/waza-st01-01-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "くさ",
+    "cost": [
+      "くさ"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st01-01-wazacard02",
@@ -15,7 +31,24 @@
       "フシギダネ"
     ],
     "image": "images/moves/waza-st01-01-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "くさ",
+    "cost": [
+      "くさ",
+      "くさ"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st01-01-wazacard03",
@@ -24,7 +57,25 @@
       "フシギダネ"
     ],
     "image": "images/moves/waza-st01-01-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "くさ",
+    "cost": [
+      "くさ",
+      "くさ"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の相手の番、相手のエネコロを1個少なくする。次の自分の番、自分のエネコロを1個多くする。"
+      }
+    ]
   },
   {
     "id": "waza-st01-01-wazacard04",
@@ -33,7 +84,25 @@
       "フシギダネ"
     ],
     "image": "images/moves/waza-st01-01-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "くさ",
+    "cost": [
+      "くさ",
+      "くさ",
+      "くさ"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "相手のワザを1つ選ぶ。次の相手の番、そのワザは使えない。"
+      }
+    ]
   },
   {
     "id": "waza-st01-01-wazacard05",
@@ -42,7 +111,31 @@
       "フシギダネ"
     ],
     "image": "images/moves/waza-st01-01-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "くさ",
+    "cost": [
+      "くさ",
+      "くさ",
+      "くさ"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "40ダメージ追加。"
+      },
+      {
+        "poses": [
+          "さかさ",
+          "うつぶせ"
+        ],
+        "text": "このポケモンにも30ダメージ。"
+      }
+    ]
   },
   {
     "id": "waza-st01-01-wazacard06",
@@ -51,7 +144,26 @@
       "フシギダネ"
     ],
     "image": "images/moves/waza-st01-01-wazacard06.webp",
-    "note": ""
+    "note": "",
+    "type": "くさ",
+    "cost": [
+      "くさ",
+      "くさ",
+      "くさ",
+      "くさ"
+    ],
+    "damage": "40",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "このポケモンのHPを40回復する。"
+      }
+    ]
   },
   {
     "id": "waza-st01-01-wazacard07",
@@ -60,7 +172,25 @@
       "フシギダネ"
     ],
     "image": "images/moves/waza-st01-01-wazacard07.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-es01-01-wazacard01",
@@ -69,7 +199,24 @@
       "フシギダネ"
     ],
     "image": "images/moves/waza-es01-01-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "くさ",
+    "cost": [
+      "くさ"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "10ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-es01-01-wazacard02",
@@ -78,7 +225,23 @@
       "フシギダネ"
     ],
     "image": "images/moves/waza-es01-01-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "くさ",
+    "cost": [
+      "くさ",
+      "くさ"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "このポケモンのHPを20回復する。"
+      }
+    ]
   },
   {
     "id": "waza-es01-01-wazacard03",
@@ -87,7 +250,25 @@
       "フシギダネ"
     ],
     "image": "images/moves/waza-es01-01-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "くさ",
+    "cost": [
+      "くさ",
+      "くさ",
+      "くさ"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-es01-01-wazacard04",
@@ -96,7 +277,19 @@
       "フシギダネ"
     ],
     "image": "images/moves/waza-es01-01-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "",
+    "cost": [],
+    "damage": "",
+    "effect": "このワザは進化サイコロとキャラコロを同時に振り、【進化マーク】が出たら進化！さらにHPを＋30！",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "もう1回自分の番を行う。（進化サイコロが失敗でも行う。）"
+      }
+    ]
   },
   {
     "id": "waza-st02-01-wazacard01",
@@ -105,7 +298,23 @@
       "ヒトカゲ"
     ],
     "image": "images/moves/waza-st02-01-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "ほのお",
+    "cost": [
+      "ほのお",
+      "ほのお"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st02-01-wazacard02",
@@ -114,7 +323,23 @@
       "ヒトカゲ"
     ],
     "image": "images/moves/waza-st02-01-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "ほのお",
+    "cost": [
+      "ほのお",
+      "ほのお"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "次の自分の番、自分のエネコロを2個多くする。"
+      }
+    ]
   },
   {
     "id": "waza-st02-01-wazacard03",
@@ -123,7 +348,33 @@
       "ヒトカゲ"
     ],
     "image": "images/moves/waza-st02-01-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "ほのお",
+    "cost": [
+      "ほのお",
+      "ほのお",
+      "ほのお"
+    ],
+    "damage": "40",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "20ダメージ追加。"
+      },
+      {
+        "poses": [
+          "さかさ",
+          "うつぶせ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の自分の番、自分のエネコロを1個少なくする。"
+      }
+    ]
   },
   {
     "id": "waza-st02-01-wazacard04",
@@ -132,7 +383,26 @@
       "ヒトカゲ"
     ],
     "image": "images/moves/waza-st02-01-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "ほのお",
+    "cost": [
+      "ほのお",
+      "ほのお",
+      "ほのお",
+      "ほのお"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st02-01-wazacard05",
@@ -141,7 +411,27 @@
       "ヒトカゲ"
     ],
     "image": "images/moves/waza-st02-01-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "ほのお",
+    "cost": [
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "エネコロで出た炎エネルギーの数×10ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st02-01-wazacard06",
@@ -150,7 +440,26 @@
       "ヒトカゲ"
     ],
     "image": "images/moves/waza-st02-01-wazacard06.webp",
-    "note": ""
+    "note": "",
+    "type": "かみなり",
+    "cost": [
+      "かみなり",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st02-01-wazacard07",
@@ -159,7 +468,23 @@
       "ヒトカゲ"
     ],
     "image": "images/moves/waza-st02-01-wazacard07.webp",
-    "note": ""
+    "note": "",
+    "type": "はがね",
+    "cost": [
+      "はがね",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "40ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-es02-01-wazacard01",
@@ -168,7 +493,22 @@
       "ヒトカゲ"
     ],
     "image": "images/moves/waza-es02-01-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "ほのお",
+    "cost": [
+      "ほのお"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-es02-01-wazacard02",
@@ -177,7 +517,24 @@
       "ヒトカゲ"
     ],
     "image": "images/moves/waza-es02-01-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "ほのお",
+    "cost": [
+      "ほのお",
+      "ほのお"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-es02-01-wazacard03",
@@ -186,7 +543,31 @@
       "ヒトカゲ"
     ],
     "image": "images/moves/waza-es02-01-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "ほのお",
+    "cost": [
+      "ほのお",
+      "ほのお",
+      "ほのお"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "40ダメージ追加。"
+      },
+      {
+        "poses": [
+          "さかさ",
+          "うつぶせ"
+        ],
+        "text": "このポケモンにも20ダメージ。"
+      }
+    ]
   },
   {
     "id": "waza-es02-01-wazacard04",
@@ -195,7 +576,19 @@
       "ヒトカゲ"
     ],
     "image": "images/moves/waza-es02-01-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "",
+    "cost": [],
+    "damage": "",
+    "effect": "このワザは進化サイコロとキャラコロを同時に振り、【進化マーク】が出たら進化！さらにHPを＋30！",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "もう1回自分の番を行う。（進化サイコロが失敗でも行う。）"
+      }
+    ]
   },
   {
     "id": "waza-st03-01-wazacard01",
@@ -204,7 +597,22 @@
       "ゼニガメ"
     ],
     "image": "images/moves/waza-st03-01-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "うつぶせ"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st03-01-wazacard02",
@@ -213,7 +621,21 @@
       "ゼニガメ"
     ],
     "image": "images/moves/waza-st03-01-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず"
+    ],
+    "damage": "なし",
+    "effect": "次の相手の番、このポケモンが受けるダメージを-20する。",
+    "poseEffects": [
+      {
+        "poses": [
+          "うつぶせ"
+        ],
+        "text": "このポケモンのHPを30回復する。"
+      }
+    ]
   },
   {
     "id": "waza-st03-01-wazacard03",
@@ -222,7 +644,24 @@
       "ゼニガメ"
     ],
     "image": "images/moves/waza-st03-01-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "みず"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st03-01-wazacard04",
@@ -231,7 +670,25 @@
       "ゼニガメ"
     ],
     "image": "images/moves/waza-st03-01-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "みず",
+      "みず"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "次の相手の番、このポケモンが受けるダメージを-20する。"
+      }
+    ]
   },
   {
     "id": "waza-st03-01-wazacard05",
@@ -240,7 +697,25 @@
       "ゼニガメ"
     ],
     "image": "images/moves/waza-st03-01-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "みず",
+      "みず"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "次の相手の番、相手のエネコロを1個少なくする。"
+      }
+    ]
   },
   {
     "id": "waza-st03-01-wazacard06",
@@ -249,7 +724,26 @@
       "ゼニガメ"
     ],
     "image": "images/moves/waza-st03-01-wazacard06.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "みず",
+      "みず",
+      "みず"
+    ],
+    "damage": "40",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "このポケモンの残りHPが40以下なら、60ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st03-01-wazacard07",
@@ -258,7 +752,26 @@
       "ゼニガメ"
     ],
     "image": "images/moves/waza-st03-01-wazacard07.webp",
-    "note": ""
+    "note": "",
+    "type": "とう",
+    "cost": [
+      "とう",
+      "むしょく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-es03-01-wazacard01",
@@ -267,7 +780,24 @@
       "ゼニガメ"
     ],
     "image": "images/moves/waza-es03-01-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "うつぶせ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "10ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-es03-01-wazacard02",
@@ -276,7 +806,24 @@
       "ゼニガメ"
     ],
     "image": "images/moves/waza-es03-01-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "みず"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "さかさ",
+          "うつぶせ"
+        ],
+        "text": "次の相手の番、このポケモンが受けるダメージを-10する。"
+      }
+    ]
   },
   {
     "id": "waza-es03-01-wazacard03",
@@ -285,7 +832,26 @@
       "ゼニガメ"
     ],
     "image": "images/moves/waza-es03-01-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "みず",
+      "みず"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "うつぶせ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-es03-01-wazacard04",
@@ -294,7 +860,19 @@
       "ゼニガメ"
     ],
     "image": "images/moves/waza-es03-01-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "",
+    "cost": [],
+    "damage": "",
+    "effect": "このワザは進化サイコロとキャラコロを同時に振り、【進化マーク】が出たら進化！さらにHPを＋30！",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "もう1回自分の番を行う。（進化サイコロが失敗でも行う。）"
+      }
+    ]
   },
   {
     "id": "waza-st04-01-wazacard01",
@@ -303,7 +881,22 @@
       "ピカチュウ"
     ],
     "image": "images/moves/waza-st04-01-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "かみなり",
+    "cost": [
+      "かみなり"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st04-01-wazacard02",
@@ -312,7 +905,25 @@
       "ピカチュウ"
     ],
     "image": "images/moves/waza-st04-01-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "かみなり",
+    "cost": [
+      "かみなり",
+      "かみなり"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st04-01-wazacard03",
@@ -321,7 +932,23 @@
       "ピカチュウ"
     ],
     "image": "images/moves/waza-st04-01-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "かみなり",
+    "cost": [
+      "かみなり",
+      "かみなり"
+    ],
+    "damage": "20",
+    "effect": "このワザは弱点を計算しない。",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "もう1回「エレキラッシュ」を使う)。（失敗するまでくり返せる。）"
+      }
+    ]
   },
   {
     "id": "waza-st04-01-wazacard04",
@@ -330,7 +957,33 @@
       "ピカチュウ"
     ],
     "image": "images/moves/waza-st04-01-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "かみなり",
+    "cost": [
+      "かみなり",
+      "かみなり",
+      "かみなり"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "30ダメージ追加。"
+      },
+      {
+        "poses": [
+          "さかさ",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "次の自分の番、自分のエネコロを2個少なくする。"
+      }
+    ]
   },
   {
     "id": "waza-st04-01-wazacard05",
@@ -339,7 +992,23 @@
       "ピカチュウ"
     ],
     "image": "images/moves/waza-st04-01-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "かみなり",
+    "cost": [
+      "かみなり",
+      "かみなり",
+      "かみなり"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "60ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st04-01-wazacard06",
@@ -348,7 +1017,26 @@
       "ピカチュウ"
     ],
     "image": "images/moves/waza-st04-01-wazacard06.webp",
-    "note": ""
+    "note": "",
+    "type": "かみなり",
+    "cost": [
+      "かみなり",
+      "かみなり",
+      "かみなり",
+      "かみなり"
+    ],
+    "damage": "40",
+    "effect": "このポケモンにも30ダメージ。",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "40ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st04-01-wazacard07",
@@ -357,7 +1045,23 @@
       "ピカチュウ"
     ],
     "image": "images/moves/waza-st04-01-wazacard07.webp",
-    "note": ""
+    "note": "",
+    "type": "はがね",
+    "cost": [
+      "はがね"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の相手の番、このポケモンが受けるダメージを-10する。"
+      }
+    ]
   },
   {
     "id": "waza-st05-01-wazacard01",
@@ -366,7 +1070,23 @@
       "イーブイ"
     ],
     "image": "images/moves/waza-st05-01-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "むしょく",
+    "cost": [
+      "そら"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "10ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st05-01-wazacard02",
@@ -375,7 +1095,25 @@
       "イーブイ"
     ],
     "image": "images/moves/waza-st05-01-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "むしょく",
+    "cost": [
+      "そら",
+      "そら"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st05-01-wazacard03",
@@ -384,7 +1122,30 @@
       "イーブイ"
     ],
     "image": "images/moves/waza-st05-01-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "むしょく",
+    "cost": [
+      "そら",
+      "そら"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "20ダメージ追加。"
+      },
+      {
+        "poses": [
+          "さかさ",
+          "うつぶせ"
+        ],
+        "text": "このポケモンにも20ダメージ。"
+      }
+    ]
   },
   {
     "id": "waza-st05-01-wazacard04",
@@ -393,7 +1154,38 @@
       "イーブイ"
     ],
     "image": "images/moves/waza-st05-01-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "むしょく",
+    "cost": [
+      "そら",
+      "そら",
+      "そら"
+    ],
+    "damage": "なし",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "70ダメージ与える。"
+      },
+      {
+        "poses": [
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "40ダメージ与える。"
+      },
+      {
+        "poses": [
+          "さかさ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "20ダメージ与える。"
+      }
+    ]
   },
   {
     "id": "waza-st05-01-wazacard05",
@@ -402,7 +1194,27 @@
       "イーブイ"
     ],
     "image": "images/moves/waza-st05-01-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "むしょく",
+    "cost": [
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "40",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "40ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st05-01-wazacard06",
@@ -411,7 +1223,24 @@
       "イーブイ"
     ],
     "image": "images/moves/waza-st05-01-wazacard06.webp",
-    "note": ""
+    "note": "",
+    "type": "ちょう",
+    "cost": [
+      "ちょう"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の相手の番、相手のエネコロを2個少なくする。"
+      }
+    ]
   },
   {
     "id": "waza-st05-01-wazacard07",
@@ -420,7 +1249,25 @@
       "イーブイ"
     ],
     "image": "images/moves/waza-st05-01-wazacard07.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st06-01-wazacard01",
@@ -429,7 +1276,23 @@
       "ミュウ"
     ],
     "image": "images/moves/waza-st06-01-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "ちょう",
+    "cost": [
+      "ちょう"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st06-01-wazacard02",
@@ -438,7 +1301,23 @@
       "ミュウ"
     ],
     "image": "images/moves/waza-st06-01-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "ちょう",
+    "cost": [
+      "ちょう",
+      "ちょう"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "さかさ"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st06-01-wazacard03",
@@ -447,7 +1326,23 @@
       "ミュウ"
     ],
     "image": "images/moves/waza-st06-01-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "ちょう",
+    "cost": [
+      "ちょう",
+      "ちょう"
+    ],
+    "damage": "なし",
+    "effect": "次の相手の番、このポケモンが受けるダメージを-20する。",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "受けるダメージをさらに-30する。"
+      }
+    ]
   },
   {
     "id": "waza-st06-01-wazacard04",
@@ -456,7 +1351,24 @@
       "ミュウ"
     ],
     "image": "images/moves/waza-st06-01-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "ちょう",
+    "cost": [
+      "ちょう",
+      "ちょう"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "相手のワザを1つ選ぶ。次の相手の番、そのワザは使えない。"
+      }
+    ]
   },
   {
     "id": "waza-st06-01-wazacard05",
@@ -465,7 +1377,26 @@
       "ミュウ"
     ],
     "image": "images/moves/waza-st06-01-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "ちょう",
+    "cost": [
+      "ちょう",
+      "ちょう",
+      "ちょう"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "さかさ",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st06-01-wazacard06",
@@ -474,7 +1405,25 @@
       "ミュウ"
     ],
     "image": "images/moves/waza-st06-01-wazacard06.webp",
-    "note": ""
+    "note": "",
+    "type": "ちょう",
+    "cost": [
+      "ちょう",
+      "ちょう",
+      "ちょう"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "相手はエネコロを3個振る。一番多く出たタイプのエネルギーの数×10ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st06-01-wazacard07",
@@ -483,7 +1432,26 @@
       "ミュウ"
     ],
     "image": "images/moves/waza-st06-01-wazacard07.webp",
-    "note": ""
+    "note": "",
+    "type": "ちょう",
+    "cost": [
+      "ちょう",
+      "ちょう",
+      "ちょう",
+      "ちょう"
+    ],
+    "damage": "なし",
+    "effect": "相手が最後に選んだワザに書かれているダメージを相手に与える。（選んだワザのキャラコロの効果は無視する。）",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "このワザで与えるダメージは2倍になる。"
+      }
+    ]
   },
   {
     "id": "waza-st07-01-wazacard01",
@@ -492,7 +1460,23 @@
       "ゲンガー"
     ],
     "image": "images/moves/waza-st07-01-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "10ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st07-01-wazacard02",
@@ -501,7 +1485,24 @@
       "ゲンガー"
     ],
     "image": "images/moves/waza-st07-01-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく",
+      "あく"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st07-01-wazacard03",
@@ -510,7 +1511,24 @@
       "ゲンガー"
     ],
     "image": "images/moves/waza-st07-01-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく",
+      "あく"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の相手の番、相手のキャラコロの向きを【さかだち】にする。"
+      }
+    ]
   },
   {
     "id": "waza-st07-01-wazacard04",
@@ -519,7 +1537,26 @@
       "ゲンガー"
     ],
     "image": "images/moves/waza-st07-01-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく",
+      "あく",
+      "あく"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の相手の番、相手はキャラコロを振れない。"
+      }
+    ]
   },
   {
     "id": "waza-st07-01-wazacard05",
@@ -528,7 +1565,26 @@
       "ゲンガー"
     ],
     "image": "images/moves/waza-st07-01-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく",
+      "あく",
+      "あく"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st07-01-wazacard06",
@@ -537,7 +1593,27 @@
       "ゲンガー"
     ],
     "image": "images/moves/waza-st07-01-wazacard06.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく",
+      "あく",
+      "あく",
+      "あく"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "相手はキャラコロを3回振って、【さかだち】【うつぶせ】が出るたび40ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st07-01-wazacard07",
@@ -546,7 +1622,24 @@
       "ゲンガー"
     ],
     "image": "images/moves/waza-st07-01-wazacard07.webp",
-    "note": ""
+    "note": "",
+    "type": "ちょう",
+    "cost": [
+      "ちょう",
+      "むしょく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "40ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st08-01-wazacard01",
@@ -555,7 +1648,22 @@
       "メタグロス"
     ],
     "image": "images/moves/waza-st08-01-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "はがね",
+    "cost": [
+      "はがね"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st08-01-wazacard02",
@@ -564,7 +1672,25 @@
       "メタグロス"
     ],
     "image": "images/moves/waza-st08-01-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "はがね",
+    "cost": [
+      "はがね",
+      "はがね"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の自分の番、自分が振るキャラコロの向きを、このワザで出たキャラコロの向きにする。"
+      }
+    ]
   },
   {
     "id": "waza-st08-01-wazacard03",
@@ -573,7 +1699,23 @@
       "メタグロス"
     ],
     "image": "images/moves/waza-st08-01-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "はがね",
+    "cost": [
+      "はがね",
+      "はがね"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st08-01-wazacard04",
@@ -582,7 +1724,25 @@
       "メタグロス"
     ],
     "image": "images/moves/waza-st08-01-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "はがね",
+    "cost": [
+      "はがね",
+      "はがね",
+      "はがね"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st08-01-wazacard05",
@@ -591,7 +1751,24 @@
       "メタグロス"
     ],
     "image": "images/moves/waza-st08-01-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "はがね",
+    "cost": [
+      "はがね",
+      "はがね",
+      "はがね"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "40ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st08-01-wazacard06",
@@ -600,7 +1777,34 @@
       "メタグロス"
     ],
     "image": "images/moves/waza-st08-01-wazacard06.webp",
-    "note": ""
+    "note": "",
+    "type": "はがね",
+    "cost": [
+      "はがね",
+      "はがね",
+      "はがね",
+      "はがね"
+    ],
+    "damage": "40",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "40ダメージ追加。"
+      },
+      {
+        "poses": [
+          "さかさ",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "次の自分の番、自分のエネコロを2個少なくする。"
+      }
+    ]
   },
   {
     "id": "waza-st08-01-wazacard07",
@@ -609,7 +1813,25 @@
       "メタグロス"
     ],
     "image": "images/moves/waza-st08-01-wazacard07.webp",
-    "note": ""
+    "note": "",
+    "type": "むしょく",
+    "cost": [
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "100",
+    "effect": "このポケモンにも120ダメージ。",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "このワザの自分へのダメージをなくす。"
+      }
+    ]
   },
   {
     "id": "waza-st09-01-wazacard01",
@@ -618,7 +1840,23 @@
       "ルカリオ"
     ],
     "image": "images/moves/waza-st09-01-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "とう",
+    "cost": [
+      "とう"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "10ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st09-01-wazacard02",
@@ -627,7 +1865,23 @@
       "ルカリオ"
     ],
     "image": "images/moves/waza-st09-01-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "とう",
+    "cost": [
+      "とう",
+      "とう"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "次の相手の番、相手のエネコロを1個少なくする。"
+      }
+    ]
   },
   {
     "id": "waza-st09-01-wazacard03",
@@ -636,7 +1890,24 @@
       "ルカリオ"
     ],
     "image": "images/moves/waza-st09-01-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "とう",
+    "cost": [
+      "とう",
+      "とう"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "このポケモンの残りHPが80以下なら、30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st09-01-wazacard04",
@@ -645,7 +1916,25 @@
       "ルカリオ"
     ],
     "image": "images/moves/waza-st09-01-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "とう",
+    "cost": [
+      "とう",
+      "とう",
+      "とう"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st09-01-wazacard05",
@@ -654,7 +1943,26 @@
       "ルカリオ"
     ],
     "image": "images/moves/waza-st09-01-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "とう",
+    "cost": [
+      "とう",
+      "とう",
+      "とう"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "このポケモンの残りHPが80以下なら、次の相手の番、このポケモンが受けるダメージを-20する。"
+      }
+    ]
   },
   {
     "id": "waza-st09-01-wazacard06",
@@ -663,7 +1971,26 @@
       "ルカリオ"
     ],
     "image": "images/moves/waza-st09-01-wazacard06.webp",
-    "note": ""
+    "note": "",
+    "type": "とう",
+    "cost": [
+      "とう",
+      "とう",
+      "とう",
+      "とう"
+    ],
+    "damage": "40",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "このポケモンの残りHPが40以下なら、50ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st09-01-wazacard07",
@@ -672,7 +1999,24 @@
       "ルカリオ"
     ],
     "image": "images/moves/waza-st09-01-wazacard07.webp",
-    "note": ""
+    "note": "",
+    "type": "はがね",
+    "cost": [
+      "はがね",
+      "むしょく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "40ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st10-01-wazacard01",
@@ -681,7 +2025,22 @@
       "チルタリス"
     ],
     "image": "images/moves/waza-st10-01-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "そら",
+    "cost": [
+      "そら"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st10-01-wazacard02",
@@ -690,7 +2049,24 @@
       "チルタリス"
     ],
     "image": "images/moves/waza-st10-01-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "そら",
+    "cost": [
+      "そら",
+      "そら"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の相手の番、相手が使うワザのキャラコロで【よこむき（左）】【よこむき（右）】が出たなら、そのワザのダメージを受けない。（ダメージ以外の効果は受ける。）"
+      }
+    ]
   },
   {
     "id": "waza-st10-01-wazacard03",
@@ -699,7 +2075,24 @@
       "チルタリス"
     ],
     "image": "images/moves/waza-st10-01-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "そら",
+    "cost": [
+      "そら",
+      "そら"
+    ],
+    "damage": "なし",
+    "effect": "このポケモンのHPを20回復する。",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "さらに20回復する。"
+      }
+    ]
   },
   {
     "id": "waza-st10-01-wazacard04",
@@ -708,7 +2101,24 @@
       "チルタリス"
     ],
     "image": "images/moves/waza-st10-01-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "そら",
+    "cost": [
+      "そら",
+      "そら",
+      "そら"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st10-01-wazacard05",
@@ -717,7 +2127,33 @@
       "チルタリス"
     ],
     "image": "images/moves/waza-st10-01-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "そら",
+    "cost": [
+      "そら",
+      "そら",
+      "そら"
+    ],
+    "damage": "40",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の相手の番、このポケモンはワザのダメージを受けない。（ダメージ以外の効果は受ける。）"
+      },
+      {
+        "poses": [
+          "あおむけ",
+          "うつぶせ",
+          "さかさ"
+        ],
+        "text": "このワザは失敗する。"
+      }
+    ]
   },
   {
     "id": "waza-st10-01-wazacard06",
@@ -726,7 +2162,32 @@
       "チルタリス"
     ],
     "image": "images/moves/waza-st10-01-wazacard06.webp",
-    "note": ""
+    "note": "",
+    "type": "そら",
+    "cost": [
+      "そら",
+      "そら",
+      "そら",
+      "そら"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "50ダメージ追加。"
+      },
+      {
+        "poses": [
+          "さかさ",
+          "うつぶせ"
+        ],
+        "text": "次の自分の番、自分の振るエネコロを2個少なくする。"
+      }
+    ]
   },
   {
     "id": "waza-st10-01-wazacard07",
@@ -735,7 +2196,26 @@
       "チルタリス"
     ],
     "image": "images/moves/waza-st10-01-wazacard07.webp",
-    "note": ""
+    "note": "",
+    "type": "ちょう",
+    "cost": [
+      "ちょう",
+      "むしょく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "相手が【ドラゴン】タイプなら、40ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st11-01-wazacard01",
@@ -744,7 +2224,30 @@
       "カイリュー"
     ],
     "image": "images/moves/waza-st11-01-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "ドラゴン",
+    "cost": [
+      "みず",
+      "かみなり"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "30ダメージ追加。"
+      },
+      {
+        "poses": [
+          "さかさ",
+          "うつぶせ"
+        ],
+        "text": "次の自分の番、自分の振るエネコロを1個少なくする。"
+      }
+    ]
   },
   {
     "id": "waza-st11-01-wazacard02",
@@ -753,7 +2256,24 @@
       "カイリュー"
     ],
     "image": "images/moves/waza-st11-01-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "ドラゴン",
+    "cost": [
+      "かみなり",
+      "かみなり"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st11-01-wazacard03",
@@ -762,7 +2282,25 @@
       "カイリュー"
     ],
     "image": "images/moves/waza-st11-01-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "ドラゴン",
+    "cost": [
+      "みず",
+      "みず",
+      "みず"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st11-01-wazacard04",
@@ -771,7 +2309,27 @@
       "カイリュー"
     ],
     "image": "images/moves/waza-st11-01-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "ドラゴン",
+    "cost": [
+      "みず",
+      "みず",
+      "みず",
+      "かみなり",
+      "かみなり"
+    ],
+    "damage": "60",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "40ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st11-01-wazacard05",
@@ -780,7 +2338,25 @@
       "カイリュー"
     ],
     "image": "images/moves/waza-st11-01-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "みず",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "次の相手の番、このポケモンが受けるダメージを-50する。"
+      }
+    ]
   },
   {
     "id": "waza-st11-01-wazacard06",
@@ -789,7 +2365,26 @@
       "カイリュー"
     ],
     "image": "images/moves/waza-st11-01-wazacard06.webp",
-    "note": ""
+    "note": "",
+    "type": "かみなり",
+    "cost": [
+      "かみなり",
+      "かみなり",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "20",
+    "effect": "このワザはキャラコロを合計3回振る。",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "このワザでキャラコロが成功するたび、20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-st11-01-wazacard07",
@@ -798,7 +2393,24 @@
       "カイリュー"
     ],
     "image": "images/moves/waza-st11-01-wazacard07.webp",
-    "note": ""
+    "note": "",
+    "type": "むしょく",
+    "cost": [
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "40ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-es01-02-wazacard01",
@@ -807,7 +2419,26 @@
       "フシギソウ"
     ],
     "image": "images/moves/waza-es01-02-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "くさ",
+    "cost": [
+      "くさ",
+      "くさ",
+      "くさ"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-es01-02-wazacard02",
@@ -816,7 +2447,26 @@
       "フシギソウ"
     ],
     "image": "images/moves/waza-es01-02-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "くさ",
+    "cost": [
+      "くさ",
+      "くさ",
+      "くさ",
+      "くさ"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の相手の番、相手が使うワザのキャラコロで【うつぶせ】【よこむき（左）】【よこむき（右）】が出たなら、そのワザは失敗する。"
+      }
+    ]
   },
   {
     "id": "waza-es01-02-wazacard03",
@@ -825,7 +2475,26 @@
       "フシギソウ"
     ],
     "image": "images/moves/waza-es01-02-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "くさ",
+    "cost": [
+      "くさ",
+      "くさ",
+      "くさ",
+      "くさ",
+      "くさ"
+    ],
+    "damage": "40",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "このポケモンのHPを50回復する。"
+      }
+    ]
   },
   {
     "id": "waza-es01-02-wazacard04",
@@ -834,7 +2503,19 @@
       "フシギソウ"
     ],
     "image": "images/moves/waza-es01-02-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "",
+    "cost": [],
+    "damage": "",
+    "effect": "このワザは進化サイコロとキャラコロを同時に振り、【進化マーク】が出たら進化！さらにHPを＋30！",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "もう1回自分の番を行う。（進化サイコロが失敗でも行う。）"
+      }
+    ]
   },
   {
     "id": "waza-es01-03-wazacard01",
@@ -843,7 +2524,28 @@
       "フシギバナ"
     ],
     "image": "images/moves/waza-es01-03-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "くさ",
+    "cost": [
+      "くさ",
+      "くさ",
+      "くさ",
+      "くさ",
+      "くさ"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の相手の番、相手の振るエネコロを2個少なくする。"
+      }
+    ]
   },
   {
     "id": "waza-es01-03-wazacard02",
@@ -852,7 +2554,26 @@
       "フシギバナ"
     ],
     "image": "images/moves/waza-es01-03-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "くさ",
+    "cost": [
+      "くさ",
+      "くさ",
+      "くさ",
+      "くさ",
+      "くさ"
+    ],
+    "damage": "なし",
+    "effect": "このポケモンのHPを20回復する。",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "うつぶせ"
+        ],
+        "text": "さらに40回復する。"
+      }
+    ]
   },
   {
     "id": "waza-es01-03-wazacard03",
@@ -861,7 +2582,27 @@
       "フシギバナ"
     ],
     "image": "images/moves/waza-es01-03-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "くさ",
+    "cost": [
+      "くさ",
+      "くさ",
+      "くさ",
+      "くさ",
+      "くさ",
+      "くさ"
+    ],
+    "damage": "50",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "50ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-es01-03-wazacard04",
@@ -870,7 +2611,28 @@
       "フシギバナ"
     ],
     "image": "images/moves/waza-es01-03-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "くさ",
+    "cost": [
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "40",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "エネコロで出た【くさ】エネルギーの数1個につき、このポケモンのHPを10回復する。"
+      }
+    ]
   },
   {
     "id": "waza-es01-03-wazacard05",
@@ -879,7 +2641,29 @@
       "フシギバナ"
     ],
     "image": "images/moves/waza-es01-03-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく",
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "40",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "相手のワザを1つ選ぶ。次の相手の番、そのワザは使えない。"
+      }
+    ]
   },
   {
     "id": "waza-es02-02-wazacard01",
@@ -888,7 +2672,24 @@
       "リザード"
     ],
     "image": "images/moves/waza-es02-02-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "ほのお",
+    "cost": [
+      "ほのお",
+      "ほのお",
+      "ほのお"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "40ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-es02-02-wazacard02",
@@ -897,7 +2698,26 @@
       "リザード"
     ],
     "image": "images/moves/waza-es02-02-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "ほのお",
+    "cost": [
+      "ほのお",
+      "ほのお",
+      "ほのお",
+      "ほのお"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の相手の番、相手が使うワザのキャラコロで【さかだち】【うつぶせ】が出たなら、そのワザは失敗する。"
+      }
+    ]
   },
   {
     "id": "waza-es02-02-wazacard03",
@@ -906,7 +2726,33 @@
       "リザード"
     ],
     "image": "images/moves/waza-es02-02-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "ほのお",
+    "cost": [
+      "ほのお",
+      "ほのお",
+      "ほのお",
+      "ほのお",
+      "ほのお"
+    ],
+    "damage": "50",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "30ダメージ追加。"
+      },
+      {
+        "poses": [
+          "さかさ",
+          "うつぶせ"
+        ],
+        "text": "このワザは失敗する。"
+      }
+    ]
   },
   {
     "id": "waza-es02-02-wazacard04",
@@ -915,7 +2761,19 @@
       "リザード"
     ],
     "image": "images/moves/waza-es02-02-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "",
+    "cost": [],
+    "damage": "",
+    "effect": "このワザは進化サイコロとキャラコロを同時に振り、【進化マーク】が出たら進化！さらにHPを＋30！",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "もう1回自分の番を行う。（進化サイコロが失敗でも行う。）"
+      }
+    ]
   },
   {
     "id": "waza-es02-03-wazacard01",
@@ -924,7 +2782,26 @@
       "リザードン"
     ],
     "image": "images/moves/waza-es02-03-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "ほのお",
+    "cost": [
+      "ほのお",
+      "ほのお",
+      "ほのお",
+      "ほのお"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "次の自分の番、自分のエネコロを2個多くする。"
+      }
+    ]
   },
   {
     "id": "waza-es02-03-wazacard02",
@@ -933,7 +2810,33 @@
       "リザードン"
     ],
     "image": "images/moves/waza-es02-03-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "ほのお",
+    "cost": [
+      "ほのお",
+      "ほのお",
+      "ほのお",
+      "ほのお",
+      "ほのお"
+    ],
+    "damage": "40",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "40ダメージ追加。"
+      },
+      {
+        "poses": [
+          "さかさ"
+        ],
+        "text": "このポケモンにも30ダメージ。"
+      }
+    ]
   },
   {
     "id": "waza-es02-03-wazacard03",
@@ -942,7 +2845,29 @@
       "リザードン"
     ],
     "image": "images/moves/waza-es02-03-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "ほのお",
+    "cost": [
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "エネコロで出た【ほのお】エネルギーの数×10ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-es02-03-wazacard04",
@@ -951,7 +2876,29 @@
       "リザードン"
     ],
     "image": "images/moves/waza-es02-03-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "ほのお",
+    "cost": [
+      "ほのお",
+      "ほのお",
+      "ほのお",
+      "ほのお",
+      "ほのお",
+      "ほのお",
+      "ほのお",
+      "ほのお"
+    ],
+    "damage": "100",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "100ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-es02-03-wazacard05",
@@ -960,7 +2907,29 @@
       "リザードン"
     ],
     "image": "images/moves/waza-es02-03-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "かみなり",
+    "cost": [
+      "かみなり",
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "40",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-es03-02-wazacard01",
@@ -969,7 +2938,25 @@
       "カメール"
     ],
     "image": "images/moves/waza-es03-02-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "みず",
+      "みず"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-es03-02-wazacard02",
@@ -978,7 +2965,26 @@
       "カメール"
     ],
     "image": "images/moves/waza-es03-02-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "みず",
+      "みず",
+      "みず"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "次の相手の番、このポケモンが受けるダメージを-30する。"
+      }
+    ]
   },
   {
     "id": "waza-es03-02-wazacard03",
@@ -987,7 +2993,26 @@
       "カメール"
     ],
     "image": "images/moves/waza-es03-02-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "みず",
+      "みず",
+      "みず",
+      "みず"
+    ],
+    "damage": "40",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "うつぶせ"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-es03-02-wazacard04",
@@ -996,7 +3021,19 @@
       "カメール"
     ],
     "image": "images/moves/waza-es03-02-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "",
+    "cost": [],
+    "damage": "",
+    "effect": "このワザは進化サイコロとキャラコロを同時に振り、【進化マーク】が出たら進化！さらにHPを＋30！",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "もう1回自分の番を行う。（進化サイコロが失敗でも行う。）"
+      }
+    ]
   },
   {
     "id": "waza-es03-03-wazacard01",
@@ -1005,7 +3042,27 @@
       "カメックス"
     ],
     "image": "images/moves/waza-es03-03-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "みず",
+      "みず",
+      "みず"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "うつぶせ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の相手の番、このポケモンが受けるダメージを-30する。"
+      }
+    ]
   },
   {
     "id": "waza-es03-03-wazacard02",
@@ -1014,7 +3071,27 @@
       "カメックス"
     ],
     "image": "images/moves/waza-es03-03-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "みず",
+      "みず",
+      "みず",
+      "みず"
+    ],
+    "damage": "なし",
+    "effect": "このワザはキャラコロを合計2回振る。",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "このワザでキャラコロが成功するたび、50ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-es03-03-wazacard03",
@@ -1023,7 +3100,28 @@
       "カメックス"
     ],
     "image": "images/moves/waza-es03-03-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "みず",
+      "みず",
+      "みず",
+      "みず",
+      "みず"
+    ],
+    "damage": "40",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "このポケモンの残りHPが50以下なら、80ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-es03-03-wazacard04",
@@ -1032,7 +3130,29 @@
       "カメックス"
     ],
     "image": "images/moves/waza-es03-03-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "40",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "次の相手の番、このポケモンが受けるダメージを、このワザのエネコロで出た【みず】エネルギーの数1個につき、-10する。"
+      }
+    ]
   },
   {
     "id": "waza-es03-03-wazacard05",
@@ -1041,7 +3161,36 @@
       "カメックス"
     ],
     "image": "images/moves/waza-es03-03-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "とう",
+    "cost": [
+      "とう",
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "80",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "20ダメージ追加。"
+      },
+      {
+        "poses": [
+          "さかさ",
+          "うつぶせ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "このワザは失敗する。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-04-wazacard01",
@@ -1050,7 +3199,25 @@
       "フリーザー"
     ],
     "image": "images/moves/waza-eb01-04-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "みず"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の相手の番、相手のエネコロを1個少なくする。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-04-wazacard02",
@@ -1059,7 +3226,25 @@
       "フリーザー"
     ],
     "image": "images/moves/waza-eb01-04-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "みず",
+      "みず"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の相手の番、相手はキャラコロを振れない。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-04-wazacard03",
@@ -1068,7 +3253,27 @@
       "フリーザー"
     ],
     "image": "images/moves/waza-eb01-04-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "みず",
+      "みず",
+      "みず"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-04-wazacard04",
@@ -1077,7 +3282,25 @@
       "フリーザー"
     ],
     "image": "images/moves/waza-eb01-04-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "そら",
+    "cost": [
+      "そら",
+      "むしょく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "40",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-04-wazacard05",
@@ -1086,7 +3309,24 @@
       "フリーザー"
     ],
     "image": "images/moves/waza-eb01-04-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "そら",
+    "cost": [
+      "そら",
+      "そら"
+    ],
+    "damage": "なし",
+    "effect": "このポケモンのHPを20回復する。",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "さらに20回復する。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-04-wazacard06",
@@ -1095,7 +3335,22 @@
       "フリーザー"
     ],
     "image": "images/moves/waza-eb01-04-wazacard06.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-04-wazacard07",
@@ -1104,7 +3359,24 @@
       "フリーザー"
     ],
     "image": "images/moves/waza-eb01-04-wazacard07.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "みず"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-04-wazacard08",
@@ -1113,7 +3385,25 @@
       "フリーザー"
     ],
     "image": "images/moves/waza-eb01-04-wazacard08.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "みず",
+      "みず"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の相手の番、相手のエネコロを2個少なくする。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-04-wazacard09",
@@ -1122,7 +3412,25 @@
       "フリーザー"
     ],
     "image": "images/moves/waza-eb01-04-wazacard09.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "みず",
+      "みず",
+      "みず"
+    ],
+    "damage": "40",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "次の相手の番、相手のエネコロを2個少なくする。さらにキャラコロを振れない。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-04-wazacard10",
@@ -1131,7 +3439,33 @@
       "フリーザー"
     ],
     "image": "images/moves/waza-eb01-04-wazacard10.webp",
-    "note": ""
+    "note": "",
+    "type": "そら",
+    "cost": [
+      "そら",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の相手の番、このポケモンはワザのダメージを受けない。"
+      },
+      {
+        "poses": [
+          "あおむけ",
+          "うつぶせ",
+          "さかさ"
+        ],
+        "text": "このワザは失敗する。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-05-wazacard01",
@@ -1140,7 +3474,23 @@
       "サンダー"
     ],
     "image": "images/moves/waza-eb01-05-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "かみなり",
+    "cost": [
+      "かみなり",
+      "かみなり"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-05-wazacard02",
@@ -1149,7 +3499,24 @@
       "サンダー"
     ],
     "image": "images/moves/waza-eb01-05-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "かみなり",
+    "cost": [
+      "かみなり"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "10ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-05-wazacard03",
@@ -1158,7 +3525,26 @@
       "サンダー"
     ],
     "image": "images/moves/waza-eb01-05-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "かみなり",
+    "cost": [
+      "かみなり",
+      "かみなり",
+      "かみなり",
+      "かみなり"
+    ],
+    "damage": "10",
+    "effect": "このワザはキャラコロを合計3回振る。",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "このワザでキャラコロが成功するたび、30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-05-wazacard04",
@@ -1167,7 +3553,22 @@
       "サンダー"
     ],
     "image": "images/moves/waza-eb01-05-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "そら",
+    "cost": [
+      "そら"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-05-wazacard05",
@@ -1176,7 +3577,27 @@
       "サンダー"
     ],
     "image": "images/moves/waza-eb01-05-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "そら",
+    "cost": [
+      "そら",
+      "むしょく",
+      "むしょく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "40",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "40ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-05-wazacard06",
@@ -1185,7 +3606,23 @@
       "サンダー"
     ],
     "image": "images/moves/waza-eb01-05-wazacard06.webp",
-    "note": ""
+    "note": "",
+    "type": "かみなり",
+    "cost": [
+      "かみなり"
+    ],
+    "damage": "なし",
+    "effect": "このワザはキャラコロを合計2回振る。",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "このワザでキャラコロが成功するたび、20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-05-wazacard07",
@@ -1194,7 +3631,22 @@
       "サンダー"
     ],
     "image": "images/moves/waza-eb01-05-wazacard07.webp",
-    "note": ""
+    "note": "",
+    "type": "かみなり",
+    "cost": [
+      "かみなり",
+      "かみなり"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "40ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-05-wazacard08",
@@ -1203,7 +3655,25 @@
       "サンダー"
     ],
     "image": "images/moves/waza-eb01-05-wazacard08.webp",
-    "note": ""
+    "note": "",
+    "type": "かみなり",
+    "cost": [
+      "かみなり",
+      "かみなり",
+      "かみなり"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-05-wazacard09",
@@ -1212,7 +3682,26 @@
       "サンダー"
     ],
     "image": "images/moves/waza-eb01-05-wazacard09.webp",
-    "note": ""
+    "note": "",
+    "type": "かみなり",
+    "cost": [
+      "かみなり",
+      "かみなり",
+      "かみなり",
+      "かみなり"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "30ダメージ追加。もう1回キャラコロを振る)。（失敗するまで繰り返せる。）"
+      }
+    ]
   },
   {
     "id": "waza-eb01-05-wazacard10",
@@ -1221,7 +3710,33 @@
       "サンダー"
     ],
     "image": "images/moves/waza-eb01-05-wazacard10.webp",
-    "note": ""
+    "note": "",
+    "type": "そら",
+    "cost": [
+      "そら",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の相手の番、このポケモンはワザのダメージを受けない。"
+      },
+      {
+        "poses": [
+          "あおむけ",
+          "うつぶせ",
+          "さかさ"
+        ],
+        "text": "このワザは失敗する。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-06-wazacard01",
@@ -1230,7 +3745,30 @@
       "ファイヤー"
     ],
     "image": "images/moves/waza-eb01-06-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "ほのお",
+    "cost": [
+      "ほのお",
+      "ほのお"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "30ダメージ追加。"
+      },
+      {
+        "poses": [
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "このポケモンにも20ダメージ。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-06-wazacard02",
@@ -1239,7 +3777,25 @@
       "ファイヤー"
     ],
     "image": "images/moves/waza-eb01-06-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "ほのお",
+    "cost": [
+      "ほのお",
+      "ほのお",
+      "ほのお"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-06-wazacard03",
@@ -1248,7 +3804,34 @@
       "ファイヤー"
     ],
     "image": "images/moves/waza-eb01-06-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "ほのお",
+    "cost": [
+      "ほのお",
+      "ほのお",
+      "ほのお",
+      "ほのお"
+    ],
+    "damage": "40",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "40ダメージ追加。"
+      },
+      {
+        "poses": [
+          "さかさ",
+          "うつぶせ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の自分の番、自分のエネコロを2個少なくする。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-06-wazacard04",
@@ -1257,7 +3840,35 @@
       "ファイヤー"
     ],
     "image": "images/moves/waza-eb01-06-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "ほのお",
+    "cost": [
+      "ほのお",
+      "ほのお",
+      "ほのお",
+      "ほのお",
+      "ほのお"
+    ],
+    "damage": "50",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "40ダメージ追加。"
+      },
+      {
+        "poses": [
+          "よこむき（左）",
+          "よこむき（右）",
+          "さかさ"
+        ],
+        "text": "このポケモンにも40ダメージ。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-06-wazacard05",
@@ -1266,7 +3877,24 @@
       "ファイヤー"
     ],
     "image": "images/moves/waza-eb01-06-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "そら",
+    "cost": [
+      "そら",
+      "むしょく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "60ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-06-wazacard06",
@@ -1275,7 +3903,32 @@
       "ファイヤー"
     ],
     "image": "images/moves/waza-eb01-06-wazacard06.webp",
-    "note": ""
+    "note": "",
+    "type": "ほのお",
+    "cost": [
+      "ほのお",
+      "ほのお"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "40ダメージ追加。"
+      },
+      {
+        "poses": [
+          "うつぶせ",
+          "さかさ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の自分の番、自分のエネコロを2個少なくする。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-06-wazacard07",
@@ -1284,7 +3937,31 @@
       "ファイヤー"
     ],
     "image": "images/moves/waza-eb01-06-wazacard07.webp",
-    "note": ""
+    "note": "",
+    "type": "ほのお",
+    "cost": [
+      "ほのお",
+      "ほのお",
+      "ほのお"
+    ],
+    "damage": "40",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "40ダメージ追加。"
+      },
+      {
+        "poses": [
+          "さかさ",
+          "うつぶせ"
+        ],
+        "text": "このポケモンにも30ダメージ。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-06-wazacard08",
@@ -1293,7 +3970,26 @@
       "ファイヤー"
     ],
     "image": "images/moves/waza-eb01-06-wazacard08.webp",
-    "note": ""
+    "note": "",
+    "type": "ほのお",
+    "cost": [
+      "ほのお",
+      "ほのお",
+      "ほのお",
+      "ほのお"
+    ],
+    "damage": "80",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "あおむけ",
+          "うつぶせ",
+          "さかさ"
+        ],
+        "text": "このワザは失敗する。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-06-wazacard09",
@@ -1302,7 +3998,24 @@
       "ファイヤー"
     ],
     "image": "images/moves/waza-eb01-06-wazacard09.webp",
-    "note": ""
+    "note": "",
+    "type": "そら",
+    "cost": [
+      "そら"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "10ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-06-wazacard10",
@@ -1311,7 +4024,33 @@
       "ファイヤー"
     ],
     "image": "images/moves/waza-eb01-06-wazacard10.webp",
-    "note": ""
+    "note": "",
+    "type": "そら",
+    "cost": [
+      "そら",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の相手の番、このポケモンはワザのダメージを受けない。"
+      },
+      {
+        "poses": [
+          "あおむけ",
+          "うつぶせ",
+          "さかさ"
+        ],
+        "text": "このワザは失敗する。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-01-wazacard01",
@@ -1320,7 +4059,23 @@
       "ベトベター"
     ],
     "image": "images/moves/waza-eb01-01-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の相手の番、相手のエネコロを1個少なくする。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-01-wazacard02",
@@ -1329,7 +4084,24 @@
       "ベトベター"
     ],
     "image": "images/moves/waza-eb01-01-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく",
+      "あく"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-01-wazacard03",
@@ -1338,7 +4110,26 @@
       "ベトベター"
     ],
     "image": "images/moves/waza-eb01-01-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく",
+      "あく",
+      "あく"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "前の自分の番、「どくガス」のエネコロが成功していたなら、このポケモンのHPを30回復する。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-01-wazacard04",
@@ -1347,7 +4138,25 @@
       "ベトベター"
     ],
     "image": "images/moves/waza-eb01-01-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく",
+      "あく",
+      "あく"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "相手のワザを1つ選ぶ。次の相手の番、そのワザは使えない。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-01-wazacard05",
@@ -1356,7 +4165,25 @@
       "ベトベター"
     ],
     "image": "images/moves/waza-eb01-01-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく",
+      "あく",
+      "あく",
+      "あく"
+    ],
+    "damage": "40",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-01-wazacard07",
@@ -1365,7 +4192,25 @@
       "ベトベター"
     ],
     "image": "images/moves/waza-eb01-01-wazacard07.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく",
+      "あく"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "相手もキャラコロを振って、【うつぶせ】【さかさ】【よこむき（左）】【よこむき（右）】が出たなら、20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-01-wazacard08",
@@ -1374,7 +4219,25 @@
       "ベトベター"
     ],
     "image": "images/moves/waza-eb01-01-wazacard08.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく",
+      "あく",
+      "あく"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "前の自分の番、「どくガス」のエネコロが成功していたなら、30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-01-wazacard09",
@@ -1383,7 +4246,33 @@
       "ベトベター"
     ],
     "image": "images/moves/waza-eb01-01-wazacard09.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく",
+      "あく",
+      "あく"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "40ダメージ追加。"
+      },
+      {
+        "poses": [
+          "さかさ",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "このポケモンにも20ダメージ。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-01-wazacard10",
@@ -1392,7 +4281,26 @@
       "ベトベター"
     ],
     "image": "images/moves/waza-eb01-01-wazacard10.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく",
+      "あく",
+      "あく",
+      "あく"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "前の相手の番、相手のワザのエネコロが失敗していたなら、50ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-02-wazacard01",
@@ -1401,7 +4309,24 @@
       "イワーク"
     ],
     "image": "images/moves/waza-eb01-02-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "とう",
+    "cost": [
+      "とう",
+      "とう"
+    ],
+    "damage": "10",
+    "effect": "次の相手の番、このポケモンが受けるダメージを-10する。",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "受けるダメージをさらに-20する。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-02-wazacard02",
@@ -1410,7 +4335,24 @@
       "イワーク"
     ],
     "image": "images/moves/waza-eb01-02-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "とう",
+    "cost": [
+      "とう",
+      "とう",
+      "とう"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-02-wazacard03",
@@ -1419,7 +4361,26 @@
       "イワーク"
     ],
     "image": "images/moves/waza-eb01-02-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "とう",
+    "cost": [
+      "とう",
+      "とう",
+      "とう"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の相手の番、このポケモンが受けるダメージを-30する。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-02-wazacard04",
@@ -1428,7 +4389,32 @@
       "イワーク"
     ],
     "image": "images/moves/waza-eb01-02-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "とう",
+    "cost": [
+      "とう",
+      "とう",
+      "とう",
+      "とう"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "30ダメージ追加。"
+      },
+      {
+        "poses": [
+          "さかさ"
+        ],
+        "text": "次の自分の番、自分のエネコロを1個少なくする。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-02-wazacard05",
@@ -1437,7 +4423,26 @@
       "イワーク"
     ],
     "image": "images/moves/waza-eb01-02-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "はがね",
+    "cost": [
+      "はがね",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "相手もキャラコロを振って、【さかさ】【うつぶせ】が出たなら、60ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-02-wazacard06",
@@ -1446,7 +4451,23 @@
       "イワーク"
     ],
     "image": "images/moves/waza-eb01-02-wazacard06.webp",
-    "note": ""
+    "note": "",
+    "type": "とう",
+    "cost": [
+      "とう"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "10ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-02-wazacard07",
@@ -1455,7 +4476,24 @@
       "イワーク"
     ],
     "image": "images/moves/waza-eb01-02-wazacard07.webp",
-    "note": ""
+    "note": "",
+    "type": "とう",
+    "cost": [
+      "とう",
+      "とう"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-02-wazacard08",
@@ -1464,7 +4502,33 @@
       "イワーク"
     ],
     "image": "images/moves/waza-eb01-02-wazacard08.webp",
-    "note": ""
+    "note": "",
+    "type": "とう",
+    "cost": [
+      "とう",
+      "とう",
+      "とう"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "20ダメージ追加。"
+      },
+      {
+        "poses": [
+          "さかさ",
+          "うつぶせ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "このポケモンにも20ダメージ。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-02-wazacard09",
@@ -1473,7 +4537,25 @@
       "イワーク"
     ],
     "image": "images/moves/waza-eb01-02-wazacard09.webp",
-    "note": ""
+    "note": "",
+    "type": "とう",
+    "cost": [
+      "とう",
+      "とう",
+      "とう",
+      "とう"
+    ],
+    "damage": "40",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "次の相手の番、このポケモンが受けるダメージを-50する。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-02-wazacard10",
@@ -1482,7 +4564,25 @@
       "イワーク"
     ],
     "image": "images/moves/waza-eb01-02-wazacard10.webp",
-    "note": ""
+    "note": "",
+    "type": "はがね",
+    "cost": [
+      "はがね",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の相手の番、このポケモンが受けるダメージを-10する。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-03-wazacard01",
@@ -1491,7 +4591,23 @@
       "カイロス"
     ],
     "image": "images/moves/waza-eb01-03-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "くさ",
+    "cost": [
+      "くさ"
+    ],
+    "damage": "なし",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の自分の番、自分のエネコロを2個多くする。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-03-wazacard02",
@@ -1500,7 +4616,24 @@
       "カイロス"
     ],
     "image": "images/moves/waza-eb01-03-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "くさ",
+    "cost": [
+      "くさ",
+      "くさ"
+    ],
+    "damage": "なし",
+    "effect": "次の相手の番、このポケモンが受けるダメージを-20する。",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "受けるダメージをさらに-20する。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-03-wazacard03",
@@ -1509,7 +4642,25 @@
       "カイロス"
     ],
     "image": "images/moves/waza-eb01-03-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "くさ",
+    "cost": [
+      "くさ",
+      "くさ",
+      "くさ"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-03-wazacard04",
@@ -1518,7 +4669,25 @@
       "カイロス"
     ],
     "image": "images/moves/waza-eb01-03-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "むしょく",
+    "cost": [
+      "くさ",
+      "くさ",
+      "くさ",
+      "くさ",
+      "くさ"
+    ],
+    "damage": "なし",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "150ダメージ与える。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-03-wazacard05",
@@ -1527,7 +4696,22 @@
       "カイロス"
     ],
     "image": "images/moves/waza-eb01-03-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "とう",
+    "cost": [
+      "とう"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-03-wazacard06",
@@ -1536,7 +4720,23 @@
       "カイロス"
     ],
     "image": "images/moves/waza-eb01-03-wazacard06.webp",
-    "note": ""
+    "note": "",
+    "type": "くさ",
+    "cost": [
+      "くさ",
+      "くさ"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "次の自分の番、自分のエネコロを1個多くする。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-03-wazacard07",
@@ -1545,7 +4745,25 @@
       "カイロス"
     ],
     "image": "images/moves/waza-eb01-03-wazacard07.webp",
-    "note": ""
+    "note": "",
+    "type": "くさ",
+    "cost": [
+      "くさ",
+      "くさ",
+      "くさ"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "前の自分の番、自分のワザのエネコロが失敗していたなら、40ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-03-wazacard08",
@@ -1554,7 +4772,31 @@
       "カイロス"
     ],
     "image": "images/moves/waza-eb01-03-wazacard08.webp",
-    "note": ""
+    "note": "",
+    "type": "くさ",
+    "cost": [
+      "くさ",
+      "くさ",
+      "くさ"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "20ダメージ追加。"
+      },
+      {
+        "poses": [
+          "さかさ",
+          "うつぶせ"
+        ],
+        "text": "このポケモンにも20ダメージ。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-03-wazacard09",
@@ -1563,7 +4805,24 @@
       "カイロス"
     ],
     "image": "images/moves/waza-eb01-03-wazacard09.webp",
-    "note": ""
+    "note": "",
+    "type": "くさ",
+    "cost": [
+      "くさ",
+      "くさ",
+      "くさ",
+      "くさ"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "80ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb01-03-wazacard10",
@@ -1572,7 +4831,27 @@
       "カイロス"
     ],
     "image": "images/moves/waza-eb01-03-wazacard10.webp",
-    "note": ""
+    "note": "",
+    "type": "とう",
+    "cost": [
+      "とう",
+      "むしょく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "30",
+    "effect": "このポケモンにも20ダメージ。",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "さかさ",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-05-wazacard01",
@@ -1581,7 +4860,23 @@
       "レックウザ"
     ],
     "image": "images/moves/waza-eb02-05-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "ドラゴン",
+    "cost": [
+      "ほのお"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "10ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-05-wazacard02",
@@ -1590,7 +4885,30 @@
       "レックウザ"
     ],
     "image": "images/moves/waza-eb02-05-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "ドラゴン",
+    "cost": [
+      "ほのお",
+      "ほのお"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "30ダメージ追加。"
+      },
+      {
+        "poses": [
+          "さかさ",
+          "うつぶせ"
+        ],
+        "text": "次の自分の番、自分の振るエネコロを2個少なくする。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-05-wazacard03",
@@ -1599,7 +4917,24 @@
       "レックウザ"
     ],
     "image": "images/moves/waza-eb02-05-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "ドラゴン",
+    "cost": [
+      "ほのお",
+      "ほのお",
+      "かみなり"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の相手の番、相手の振るエネコロを1個少なくする。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-05-wazacard04",
@@ -1608,7 +4943,26 @@
       "レックウザ"
     ],
     "image": "images/moves/waza-eb02-05-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "ドラゴン",
+    "cost": [
+      "ほのお",
+      "ほのお",
+      "ほのお",
+      "かみなり",
+      "かみなり"
+    ],
+    "damage": "60",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "60ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-05-wazacard05",
@@ -1617,7 +4971,34 @@
       "レックウザ"
     ],
     "image": "images/moves/waza-eb02-05-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "ほのお",
+    "cost": [
+      "ほのお",
+      "ほのお",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "40",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "30ダメージ追加。"
+      },
+      {
+        "poses": [
+          "さかさ",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "このポケモンにも30ダメージ。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-05-wazacard06",
@@ -1626,7 +5007,24 @@
       "レックウザ"
     ],
     "image": "images/moves/waza-eb02-05-wazacard06.webp",
-    "note": ""
+    "note": "",
+    "type": "ドラゴン",
+    "cost": [
+      "かみなり"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "10ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-05-wazacard07",
@@ -1635,7 +5033,23 @@
       "レックウザ"
     ],
     "image": "images/moves/waza-eb02-05-wazacard07.webp",
-    "note": ""
+    "note": "",
+    "type": "ドラゴン",
+    "cost": [
+      "ほのお",
+      "かみなり"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-05-wazacard08",
@@ -1644,7 +5058,25 @@
       "レックウザ"
     ],
     "image": "images/moves/waza-eb02-05-wazacard08.webp",
-    "note": ""
+    "note": "",
+    "type": "ドラゴン",
+    "cost": [
+      "ほのお",
+      "かみなり",
+      "かみなり"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-05-wazacard09",
@@ -1653,7 +5085,25 @@
       "レックウザ"
     ],
     "image": "images/moves/waza-eb02-05-wazacard09.webp",
-    "note": ""
+    "note": "",
+    "type": "ドラゴン",
+    "cost": [
+      "ほのお",
+      "むしょく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "エネコロで出た【かみなり】エネルギーの数×20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-05-wazacard10",
@@ -1662,7 +5112,23 @@
       "レックウザ"
     ],
     "image": "images/moves/waza-eb02-05-wazacard10.webp",
-    "note": ""
+    "note": "",
+    "type": "かみなり",
+    "cost": [
+      "かみなり",
+      "かみなり",
+      "かみなり"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "60ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-01-wazacard01",
@@ -1671,7 +5137,24 @@
       "ゲッコウガ"
     ],
     "image": "images/moves/waza-eb02-01-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "みず"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-01-wazacard02",
@@ -1680,7 +5163,25 @@
       "ゲッコウガ"
     ],
     "image": "images/moves/waza-eb02-01-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "みず"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "自分のエネコロを1個選び、カスタムチップを好きなだけつけ替える。（自分の持っているカスタムチップを使う。）"
+      }
+    ]
   },
   {
     "id": "waza-eb02-01-wazacard03",
@@ -1689,7 +5190,25 @@
       "ゲッコウガ"
     ],
     "image": "images/moves/waza-eb02-01-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "みず",
+      "みず"
+    ],
+    "damage": "なし",
+    "effect": "このワザはキャラコロを合計3回振る。",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "このワザでキャラコロが成功するたび、20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-01-wazacard04",
@@ -1698,7 +5217,24 @@
       "ゲッコウガ"
     ],
     "image": "images/moves/waza-eb02-01-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "ちょう",
+    "cost": [
+      "ちょう",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-01-wazacard05",
@@ -1707,7 +5243,26 @@
       "ゲッコウガ"
     ],
     "image": "images/moves/waza-eb02-01-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく",
+      "むしょく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-01-wazacard06",
@@ -1716,7 +5271,22 @@
       "ゲッコウガ"
     ],
     "image": "images/moves/waza-eb02-01-wazacard06.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-01-wazacard07",
@@ -1725,7 +5295,22 @@
       "ゲッコウガ"
     ],
     "image": "images/moves/waza-eb02-01-wazacard07.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "みず"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "40ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-01-wazacard08",
@@ -1734,7 +5319,26 @@
       "ゲッコウガ"
     ],
     "image": "images/moves/waza-eb02-01-wazacard08.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "みず",
+      "みず",
+      "みず"
+    ],
+    "damage": "なし",
+    "effect": "このワザはキャラコロを合計2回振る。",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "このワザでキャラコロが成功するたび、40ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-01-wazacard09",
@@ -1743,7 +5347,24 @@
       "ゲッコウガ"
     ],
     "image": "images/moves/waza-eb02-01-wazacard09.webp",
-    "note": ""
+    "note": "",
+    "type": "くさ",
+    "cost": [
+      "くさ",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-01-wazacard10",
@@ -1752,7 +5373,25 @@
       "ゲッコウガ"
     ],
     "image": "images/moves/waza-eb02-01-wazacard10.webp",
-    "note": ""
+    "note": "",
+    "type": "とう",
+    "cost": [
+      "とう",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-02-wazacard01",
@@ -1761,7 +5400,22 @@
       "カヌチャン"
     ],
     "image": "images/moves/waza-eb02-02-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "ちょう",
+    "cost": [
+      "ちょう"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-02-wazacard02",
@@ -1770,7 +5424,24 @@
       "カヌチャン"
     ],
     "image": "images/moves/waza-eb02-02-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "ちょう",
+    "cost": [
+      "ちょう",
+      "ちょう"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-02-wazacard03",
@@ -1779,7 +5450,33 @@
       "カヌチャン"
     ],
     "image": "images/moves/waza-eb02-02-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "ちょう",
+    "cost": [
+      "ちょう",
+      "ちょう",
+      "ちょう"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "60ダメージ追加。"
+      },
+      {
+        "poses": [
+          "さかさ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の自分の番、自分の振るエネコロを2個少なくする。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-02-wazacard04",
@@ -1788,7 +5485,26 @@
       "カヌチャン"
     ],
     "image": "images/moves/waza-eb02-02-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "ちょう",
+    "cost": [
+      "ちょう",
+      "ちょう",
+      "ちょう",
+      "ちょう"
+    ],
+    "damage": "10",
+    "effect": "次の相手の番、相手の振るエネコロを1個少なくする。",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "40ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-02-wazacard05",
@@ -1797,7 +5513,22 @@
       "カヌチャン"
     ],
     "image": "images/moves/waza-eb02-02-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "はがね",
+    "cost": [
+      "はがね",
+      "むしょく"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "40ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-02-wazacard06",
@@ -1806,7 +5537,23 @@
       "カヌチャン"
     ],
     "image": "images/moves/waza-eb02-02-wazacard06.webp",
-    "note": ""
+    "note": "",
+    "type": "ちょう",
+    "cost": [
+      "ちょう"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "10ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-02-wazacard07",
@@ -1815,7 +5562,23 @@
       "カヌチャン"
     ],
     "image": "images/moves/waza-eb02-02-wazacard07.webp",
-    "note": ""
+    "note": "",
+    "type": "ちょう",
+    "cost": [
+      "ちょう",
+      "ちょう"
+    ],
+    "damage": "10",
+    "effect": "このポケモンのHPを10回復する。",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-02-wazacard08",
@@ -1824,7 +5587,26 @@
       "カヌチャン"
     ],
     "image": "images/moves/waza-eb02-02-wazacard08.webp",
-    "note": ""
+    "note": "",
+    "type": "ちょう",
+    "cost": [
+      "ちょう",
+      "ちょう",
+      "ちょう"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-02-wazacard09",
@@ -1833,7 +5615,33 @@
       "カヌチャン"
     ],
     "image": "images/moves/waza-eb02-02-wazacard09.webp",
-    "note": ""
+    "note": "",
+    "type": "ちょう",
+    "cost": [
+      "ちょう",
+      "ちょう",
+      "ちょう"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "50ダメージ追加。"
+      },
+      {
+        "poses": [
+          "さかさ",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "このポケモンにも30ダメージ。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-02-wazacard10",
@@ -1842,7 +5650,26 @@
       "カヌチャン"
     ],
     "image": "images/moves/waza-eb02-02-wazacard10.webp",
-    "note": ""
+    "note": "",
+    "type": "ちょう",
+    "cost": [
+      "ちょう",
+      "ちょう",
+      "ちょう",
+      "ちょう"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "60ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-06-wazacard01",
@@ -1851,7 +5678,22 @@
       "ラッキー"
     ],
     "image": "images/moves/waza-eb02-06-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "むしょく",
+    "cost": [
+      "そら",
+      "そら"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "40ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-06-wazacard02",
@@ -1860,7 +5702,22 @@
       "ラッキー"
     ],
     "image": "images/moves/waza-eb02-06-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "むしょく",
+    "cost": [
+      "そら",
+      "そら"
+    ],
+    "damage": "20",
+    "effect": "次の自分の番、キャラコロを1回振りなおせる。",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "1回ではなく2回振りなおせる。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-06-wazacard03",
@@ -1869,7 +5726,23 @@
       "ラッキー"
     ],
     "image": "images/moves/waza-eb02-06-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "むしょく",
+    "cost": [
+      "そら",
+      "そら",
+      "そら"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "50ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-06-wazacard04",
@@ -1878,7 +5751,24 @@
       "ラッキー"
     ],
     "image": "images/moves/waza-eb02-06-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "むしょく",
+    "cost": [
+      "そら",
+      "そら",
+      "そら",
+      "そら"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "このポケモンのHPを50回復する。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-06-wazacard05",
@@ -1887,7 +5777,25 @@
       "ラッキー"
     ],
     "image": "images/moves/waza-eb02-06-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "ちょう",
+    "cost": [
+      "ちょう",
+      "むしょく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-06-wazacard06",
@@ -1896,7 +5804,21 @@
       "ラッキー"
     ],
     "image": "images/moves/waza-eb02-06-wazacard06.webp",
-    "note": ""
+    "note": "",
+    "type": "むしょく",
+    "cost": [
+      "そら"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "40ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-06-wazacard07",
@@ -1905,7 +5827,22 @@
       "ラッキー"
     ],
     "image": "images/moves/waza-eb02-06-wazacard07.webp",
-    "note": ""
+    "note": "",
+    "type": "むしょく",
+    "cost": [
+      "そら",
+      "そら"
+    ],
+    "damage": "なし",
+    "effect": "このポケモンのHPを20回復する。",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "このポケモンのHPをすべて回復する。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-06-wazacard08",
@@ -1914,7 +5851,23 @@
       "ラッキー"
     ],
     "image": "images/moves/waza-eb02-06-wazacard08.webp",
-    "note": ""
+    "note": "",
+    "type": "むしょく",
+    "cost": [
+      "そら",
+      "そら",
+      "そら"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "次の自分の番、キャラコロを1回振りなおせる。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-06-wazacard09",
@@ -1923,7 +5876,24 @@
       "ラッキー"
     ],
     "image": "images/moves/waza-eb02-06-wazacard09.webp",
-    "note": ""
+    "note": "",
+    "type": "むしょく",
+    "cost": [
+      "そら",
+      "そら",
+      "そら",
+      "そら"
+    ],
+    "damage": "40",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "60ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-06-wazacard10",
@@ -1932,7 +5902,30 @@
       "ラッキー"
     ],
     "image": "images/moves/waza-eb02-06-wazacard10.webp",
-    "note": ""
+    "note": "",
+    "type": "ほのお",
+    "cost": [
+      "ほのお",
+      "むしょく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "30ダメージ追加。"
+      },
+      {
+        "poses": [
+          "さかさ"
+        ],
+        "text": "次の自分の番、自分の振るエネコロを1個少なくする。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-03-wazacard01",
@@ -1941,7 +5934,23 @@
       "ヤミラミ"
     ],
     "image": "images/moves/waza-eb02-03-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "10ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-03-wazacard02",
@@ -1950,7 +5959,23 @@
       "ヤミラミ"
     ],
     "image": "images/moves/waza-eb02-03-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく",
+      "あく"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "うつぶせ"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-03-wazacard03",
@@ -1959,7 +5984,25 @@
       "ヤミラミ"
     ],
     "image": "images/moves/waza-eb02-03-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく",
+      "あく"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の相手のワザで振ったエネコロを1個選び、振りなおさせる。（振りなおすエネコロは自分が選ぶ。）"
+      }
+    ]
   },
   {
     "id": "waza-eb02-03-wazacard04",
@@ -1968,7 +6011,25 @@
       "ヤミラミ"
     ],
     "image": "images/moves/waza-eb02-03-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく",
+      "あく",
+      "あく"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の相手の番、相手が使うワザは自分が選ぶ。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-03-wazacard05",
@@ -1977,7 +6038,22 @@
       "ヤミラミ"
     ],
     "image": "images/moves/waza-eb02-03-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-03-wazacard06",
@@ -1986,7 +6062,21 @@
       "ヤミラミ"
     ],
     "image": "images/moves/waza-eb02-03-wazacard06.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-03-wazacard07",
@@ -1995,7 +6085,24 @@
       "ヤミラミ"
     ],
     "image": "images/moves/waza-eb02-03-wazacard07.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく",
+      "あく"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "次の相手の番、相手のキャラコロの向きを【うつぶせ】にする。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-03-wazacard08",
@@ -2004,7 +6111,24 @@
       "ヤミラミ"
     ],
     "image": "images/moves/waza-eb02-03-wazacard08.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく",
+      "あく",
+      "あく"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-03-wazacard09",
@@ -2013,7 +6137,27 @@
       "ヤミラミ"
     ],
     "image": "images/moves/waza-eb02-03-wazacard09.webp",
-    "note": ""
+    "note": "",
+    "type": "あく",
+    "cost": [
+      "あく",
+      "あく",
+      "あく",
+      "あく"
+    ],
+    "damage": "50",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の相手のワザで振ったエネコロを2個選び、振りなおさせる。（振りなおすエネコロは自分が選ぶ。）"
+      }
+    ]
   },
   {
     "id": "waza-eb02-03-wazacard10",
@@ -2022,7 +6166,23 @@
       "ヤミラミ"
     ],
     "image": "images/moves/waza-eb02-03-wazacard10.webp",
-    "note": ""
+    "note": "",
+    "type": "ちょう",
+    "cost": [
+      "ちょう",
+      "ちょう"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-04-wazacard01",
@@ -2031,7 +6191,21 @@
       "ボスゴドラ"
     ],
     "image": "images/moves/waza-eb02-04-wazacard01.webp",
-    "note": ""
+    "note": "",
+    "type": "はがね",
+    "cost": [
+      "はがね"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-04-wazacard02",
@@ -2040,7 +6214,24 @@
       "ボスゴドラ"
     ],
     "image": "images/moves/waza-eb02-04-wazacard02.webp",
-    "note": ""
+    "note": "",
+    "type": "はがね",
+    "cost": [
+      "はがね",
+      "はがね"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-04-wazacard03",
@@ -2049,7 +6240,25 @@
       "ボスゴドラ"
     ],
     "image": "images/moves/waza-eb02-04-wazacard03.webp",
-    "note": ""
+    "note": "",
+    "type": "はがね",
+    "cost": [
+      "はがね",
+      "はがね",
+      "はがね"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "次の相手の番、このポケモンが受けるダメージが40以下なら、そのダメージを受けない。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-04-wazacard04",
@@ -2058,7 +6267,32 @@
       "ボスゴドラ"
     ],
     "image": "images/moves/waza-eb02-04-wazacard04.webp",
-    "note": ""
+    "note": "",
+    "type": "はがね",
+    "cost": [
+      "はがね",
+      "はがね",
+      "はがね",
+      "はがね"
+    ],
+    "damage": "40",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ"
+        ],
+        "text": "40ダメージ追加。"
+      },
+      {
+        "poses": [
+          "さかさ",
+          "うつぶせ"
+        ],
+        "text": "このポケモンにも40ダメージ。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-04-wazacard05",
@@ -2067,7 +6301,26 @@
       "ボスゴドラ"
     ],
     "image": "images/moves/waza-eb02-04-wazacard05.webp",
-    "note": ""
+    "note": "",
+    "type": "とう",
+    "cost": [
+      "とう",
+      "むしょく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "次の相手の番、相手の振るエネコロを1個少なくする。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-04-wazacard06",
@@ -2076,7 +6329,24 @@
       "ボスゴドラ"
     ],
     "image": "images/moves/waza-eb02-04-wazacard06.webp",
-    "note": ""
+    "note": "",
+    "type": "はがね",
+    "cost": [
+      "はがね"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "10ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-04-wazacard07",
@@ -2085,7 +6355,25 @@
       "ボスゴドラ"
     ],
     "image": "images/moves/waza-eb02-04-wazacard07.webp",
-    "note": ""
+    "note": "",
+    "type": "はがね",
+    "cost": [
+      "はがね",
+      "はがね"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "次の相手の番、このポケモンが受けるダメージが30以下なら、そのダメージを受けない。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-04-wazacard08",
@@ -2094,7 +6382,25 @@
       "ボスゴドラ"
     ],
     "image": "images/moves/waza-eb02-04-wazacard08.webp",
-    "note": ""
+    "note": "",
+    "type": "はがね",
+    "cost": [
+      "はがね",
+      "はがね",
+      "はがね"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "前の相手の番、このポケモンがワザのダメージを受けていないなら、40ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-04-wazacard09",
@@ -2103,7 +6409,25 @@
       "ボスゴドラ"
     ],
     "image": "images/moves/waza-eb02-04-wazacard09.webp",
-    "note": ""
+    "note": "",
+    "type": "はがね",
+    "cost": [
+      "はがね",
+      "はがね",
+      "はがね"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "あおむけ",
+          "うつぶせ"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-eb02-04-wazacard10",
@@ -2112,7 +6436,26 @@
       "ボスゴドラ"
     ],
     "image": "images/moves/waza-eb02-04-wazacard10.webp",
-    "note": ""
+    "note": "",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "むしょく",
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち",
+          "よこむき（左）",
+          "よこむき（右）"
+        ],
+        "text": "20ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-promo-aroma-storm",
@@ -2121,7 +6464,24 @@
       "フシギダネ"
     ],
     "image": "images/moves/waza-promo-aroma-storm.svg",
-    "note": "モックカード（30 / 立ち：HPを50回復）"
+    "note": "モックカード（30 / 立ち：HPを50回復）",
+    "type": "くさ",
+    "cost": [
+      "くさ",
+      "くさ",
+      "くさ",
+      "くさ"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "このポケモンのHPを50回復する。"
+      }
+    ]
   },
   {
     "id": "waza-promo-flame-up",
@@ -2130,7 +6490,29 @@
       "ヒトカゲ"
     ],
     "image": "images/moves/waza-promo-flame-up.svg",
-    "note": "モックカード（20 / 立ち：エネコロ+2・さかさ：エネコロ-2）"
+    "note": "モックカード（20 / 立ち：エネコロ+2・さかさ：エネコロ-2）",
+    "type": "ほのお",
+    "cost": [
+      "ほのお",
+      "ほのお",
+      "ほのお"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "次の自分の番、自分のエネコロを2個多くする。"
+      },
+      {
+        "poses": [
+          "さかさ"
+        ],
+        "text": "次の自分の番、自分の振るエネコロを2個少なくする。"
+      }
+    ]
   },
   {
     "id": "waza-promo-kachikachi-koura",
@@ -2139,7 +6521,23 @@
       "ゼニガメ"
     ],
     "image": "images/moves/waza-promo-kachikachi-koura.svg",
-    "note": "モックカード（20 / うつぶせ：次の相手の番ダメージ-50）"
+    "note": "モックカード（20 / うつぶせ：次の相手の番ダメージ-50）",
+    "type": "みず",
+    "cost": [
+      "みず",
+      "みず",
+      "みず"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "うつぶせ"
+        ],
+        "text": "次の相手の番、このポケモンが受けるダメージを-50する。"
+      }
+    ]
   },
   {
     "id": "waza-promo-critical-volt",
@@ -2148,7 +6546,24 @@
       "ピカチュウ"
     ],
     "image": "images/moves/waza-promo-critical-volt.svg",
-    "note": "モックカード（30 / 立ち：60ダメージ追加）"
+    "note": "モックカード（30 / 立ち：60ダメージ追加）",
+    "type": "かみなり",
+    "cost": [
+      "かみなり",
+      "かみなり",
+      "かみなり",
+      "かみなり"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "60ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-promo-nekorobu",
@@ -2157,7 +6572,23 @@
       "イーブイ"
     ],
     "image": "images/moves/waza-promo-nekorobu.svg",
-    "note": "モックカード（HPを10回復 / あおむき・ねころぶ：さらに20回復）"
+    "note": "モックカード（HPを10回復 / あおむき・ねころぶ：さらに20回復）",
+    "type": "むしょく",
+    "cost": [
+      "むしょく",
+      "むしょく"
+    ],
+    "damage": "なし",
+    "effect": "このポケモンのHPを10回復する。",
+    "poseEffects": [
+      {
+        "poses": [
+          "あおむき",
+          "ねころぶ"
+        ],
+        "text": "さらに20回復する。"
+      }
+    ]
   },
   {
     "id": "waza-promo-shinkuha",
@@ -2166,7 +6597,23 @@
       "ルカリオ"
     ],
     "image": "images/moves/waza-promo-shinkuha.svg",
-    "note": "モックカード（20 / 立ち：50ダメージ追加）"
+    "note": "モックカード（20 / 立ち：50ダメージ追加）",
+    "type": "とう",
+    "cost": [
+      "とう",
+      "とう",
+      "とう"
+    ],
+    "damage": "20",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "50ダメージ追加。"
+      }
+    ]
   },
   {
     "id": "waza-promo-night-lock",
@@ -2175,7 +6622,24 @@
       "ゲンガー"
     ],
     "image": "images/moves/waza-promo-night-lock.svg",
-    "note": "モックカード（30 / 立ち：次の相手の番、相手の振るエネコロ-2）"
+    "note": "モックカード（30 / 立ち：次の相手の番、相手の振るエネコロ-2）",
+    "type": "あく",
+    "cost": [
+      "あく",
+      "あく",
+      "あく",
+      "あく"
+    ],
+    "damage": "30",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "次の相手の番、相手の振るエネコロを2個少なくする。"
+      }
+    ]
   },
   {
     "id": "waza-promo-koutetsu-tsume",
@@ -2184,6 +6648,20 @@
       "メタグロス"
     ],
     "image": "images/moves/waza-promo-koutetsu-tsume.svg",
-    "note": "モックカード（10 / 立ち：30ダメージ追加）"
+    "note": "モックカード（10 / 立ち：30ダメージ追加）",
+    "type": "はがね",
+    "cost": [
+      "はがね"
+    ],
+    "damage": "10",
+    "effect": "",
+    "poseEffects": [
+      {
+        "poses": [
+          "立ち"
+        ],
+        "text": "30ダメージ追加。"
+      }
+    ]
   }
 ]

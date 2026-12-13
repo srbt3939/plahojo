@@ -104,7 +104,17 @@
         name: String(m.name || `わざ ${idx + 1}`),
         pokemon: rawTargets.map((x) => String(x).trim()).filter(Boolean),
         image: String(m.image || ""),
-        note: String(m.note || "")
+        note: String(m.note || ""),
+        type: String(m.type || ""),
+        cost: Array.isArray(m.cost) ? m.cost.map(String) : [],
+        damage: String(m.damage || ""),
+        effect: String(m.effect || ""),
+        poseEffects: Array.isArray(m.poseEffects)
+          ? m.poseEffects.map((pe) => ({
+              poses: Array.isArray(pe?.poses) ? pe.poses.map(String) : [],
+              text: String(pe?.text || "")
+            }))
+          : []
       };
     });
   }
@@ -361,7 +371,7 @@
       zoomBtn.textContent = "🔍";
       zoomBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        openZoomModal(move.name, move.image, move.note);
+        openZoomModal(move.name, move.image, move.note, move);
       });
       captionRow.appendChild(zoomBtn);
     }
@@ -880,7 +890,10 @@
       zoomBtn.textContent = "拡大";
       zoomBtn.disabled = !card.image;
       zoomBtn.addEventListener("click", () => {
-        if (card.image) openZoomModal(card.name, card.image, card.note);
+        if (card.image) {
+          const catalogMove = findMoveById(card.catalogMoveId);
+          openZoomModal(card.name, card.image, card.note, catalogMove);
+        }
       });
 
       const sealBtn = document.createElement("button");
@@ -1121,24 +1134,166 @@
   }
 
   // =========================================================================
-  // Zoom Preview Modal
+  // Zoom Preview Modal (with Move Card Details)
   // =========================================================================
   const zoomModal = document.getElementById("zoom-modal");
   const zoomImage = document.getElementById("zoom-image");
   const zoomNote = document.getElementById("zoom-note");
 
-  function openZoomModal(name, imageUrl, note) {
-    document.getElementById("zoom-title").textContent = name;
-    zoomImage.src = imageUrl;
-    zoomImage.alt = name;
-    zoomNote.textContent = note || "";
-    zoomNote.hidden = !note;
+  function getZoomDetailsEl() {
+    let el = document.getElementById("zoom-details");
+    if (!el && zoomModal) {
+      const body = zoomModal.querySelector(".zoom-body");
+      if (body) {
+        el = document.createElement("div");
+        el.id = "zoom-details";
+        el.className = "zoom-details";
+        el.hidden = true;
+        if (zoomNote && zoomNote.parentNode === body) {
+          body.insertBefore(el, zoomNote);
+        } else {
+          body.appendChild(el);
+        }
+      }
+    }
+    return el;
+  }
+
+  function formatEnergyCost(costArr) {
+    if (!Array.isArray(costArr) || costArr.length === 0) return "";
+    const counts = new Map();
+    costArr.forEach((c) => counts.set(c, (counts.get(c) || 0) + 1));
+    return [...counts.entries()].map(([k, v]) => `${k}×${v}`).join(" / ");
+  }
+
+  function renderZoomMoveDetails(move) {
+    const zoomDetails = getZoomDetailsEl();
+    if (!zoomDetails) return false;
+
+    zoomDetails.innerHTML = "";
+    if (!move) {
+      zoomDetails.hidden = true;
+      return false;
+    }
+
+    const hasMeta = Boolean(move.type || (move.cost && move.cost.length) || move.damage);
+    const hasEffect = Boolean(move.effect);
+    const hasPoseEffects = Array.isArray(move.poseEffects) && move.poseEffects.length > 0;
+    if (!hasMeta && !hasEffect && !hasPoseEffects) {
+      zoomDetails.hidden = true;
+      return false;
+    }
+
+    if (hasMeta) {
+      const chips = document.createElement("div");
+      chips.className = "zoom-meta-chips";
+
+      if (move.type) {
+        const chip = document.createElement("span");
+        chip.className = "zoom-chip";
+        chip.textContent = `タイプ: ${move.type}`;
+        chips.appendChild(chip);
+      }
+      const costText = formatEnergyCost(move.cost);
+      if (costText) {
+        const chip = document.createElement("span");
+        chip.className = "zoom-chip";
+        chip.textContent = `コスト: ${costText}`;
+        chips.appendChild(chip);
+      }
+      if (move.damage) {
+        const chip = document.createElement("span");
+        chip.className = "zoom-chip damage";
+        chip.textContent = `ダメージ: ${move.damage}`;
+        chips.appendChild(chip);
+      }
+      zoomDetails.appendChild(chips);
+    }
+
+    if (hasEffect) {
+      const block = document.createElement("div");
+      block.className = "zoom-effect-block";
+      const label = document.createElement("span");
+      label.className = "zoom-effect-label";
+      label.textContent = "ワザ効果";
+      const p = document.createElement("p");
+      p.className = "zoom-effect-text";
+      p.textContent = move.effect;
+      block.appendChild(label);
+      block.appendChild(p);
+      zoomDetails.appendChild(block);
+    }
+
+    if (hasPoseEffects) {
+      const block = document.createElement("div");
+      block.className = "zoom-effect-block";
+      const label = document.createElement("span");
+      label.className = "zoom-effect-label";
+      label.textContent = "キャラコロ向き・効果";
+      block.appendChild(label);
+
+      move.poseEffects.forEach((pe) => {
+        const item = document.createElement("div");
+        item.className = "zoom-pose-item";
+
+        if (pe.poses && pe.poses.length > 0) {
+          const tags = document.createElement("div");
+          tags.className = "zoom-pose-tags";
+          pe.poses.forEach((pose) => {
+            const tag = document.createElement("span");
+            tag.className = "zoom-pose-tag";
+            tag.textContent = pose;
+            tags.appendChild(tag);
+          });
+          item.appendChild(tags);
+        }
+
+        const p = document.createElement("p");
+        p.className = "zoom-effect-text";
+        p.textContent = pe.text;
+        item.appendChild(p);
+        block.appendChild(item);
+      });
+
+      zoomDetails.appendChild(block);
+    }
+
+    zoomDetails.hidden = false;
+    return true;
+  }
+
+  function openZoomModal(name, imageUrl, note, moveObj = null) {
+    if (!zoomModal) return;
+    const titleEl = document.getElementById("zoom-title");
+    if (titleEl) titleEl.textContent = name;
+    if (zoomImage) {
+      zoomImage.src = imageUrl;
+      zoomImage.alt = name;
+    }
+    const showedDetails = renderZoomMoveDetails(moveObj);
+    if (zoomNote) {
+      const resolvedNote = String(note || moveObj?.note || "").trim();
+      zoomNote.textContent = resolvedNote;
+      zoomNote.classList.toggle("is-with-details", showedDetails && Boolean(resolvedNote));
+      zoomNote.hidden = !resolvedNote;
+    }
     zoomModal.hidden = false;
   }
 
   function closeZoomModal() {
+    if (!zoomModal) return;
     zoomModal.hidden = true;
-    zoomImage.src = "";
+    if (zoomImage) zoomImage.src = "";
+    const zoomDetails = document.getElementById("zoom-details");
+    if (zoomDetails) {
+      zoomDetails.innerHTML = "";
+      zoomDetails.hidden = true;
+    }
+    if (zoomNote) {
+      zoomNote.textContent = "";
+      zoomNote.classList.remove("is-with-details");
+      zoomNote.hidden = true;
+    }
   }
 
   // =========================================================================
