@@ -1427,6 +1427,7 @@
     switchView("setup");
   }
 
+  /* PWA（一時停止中：再開時はコメントアウトを解除し、下の解除処理を削除・コメントアウト）
   function registerServiceWorker() {
     if (!("serviceWorker" in navigator)) return;
     if (window.location.protocol !== "https:" && window.location.protocol !== "http:") return;
@@ -1436,7 +1437,22 @@
       });
     });
   }
+  */
+
+  // 登録済みの Service Worker とキャッシュが残っている場合に自動解除
+  function unregisterServiceWorkers() {
+    if (!("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.getRegistrations().then((regs) => {
+      regs.forEach((reg) => reg.unregister());
+    }).catch(() => {});
+    if ("caches" in window) {
+      caches.keys().then((keys) => {
+        keys.filter((k) => k.startsWith("plahojo-")).forEach((k) => caches.delete(k));
+      }).catch(() => {});
+    }
+  }
 
   init();
-  registerServiceWorker();
+  // registerServiceWorker();
+  unregisterServiceWorkers();
 })();
