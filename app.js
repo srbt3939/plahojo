@@ -1272,9 +1272,8 @@
     }
     const showedDetails = renderZoomMoveDetails(moveObj);
     if (zoomNote) {
-      const resolvedNote = String(note || moveObj?.note || "").trim();
+      const resolvedNote = showedDetails ? "" : String(note || "").trim();
       zoomNote.textContent = resolvedNote;
-      zoomNote.classList.toggle("is-with-details", showedDetails && Boolean(resolvedNote));
       zoomNote.hidden = !resolvedNote;
     }
     zoomModal.hidden = false;
@@ -1291,7 +1290,6 @@
     }
     if (zoomNote) {
       zoomNote.textContent = "";
-      zoomNote.classList.remove("is-with-details");
       zoomNote.hidden = true;
     }
   }
@@ -1429,5 +1427,16 @@
     switchView("setup");
   }
 
+  function registerServiceWorker() {
+    if (!("serviceWorker" in navigator)) return;
+    if (window.location.protocol !== "https:" && window.location.protocol !== "http:") return;
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {
+        // Ignore registration errors in unsupported environments
+      });
+    });
+  }
+
   init();
+  registerServiceWorker();
 })();

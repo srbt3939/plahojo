@@ -1411,16 +1411,6 @@ button:disabled {
   line-height: 1.45;
 }
 
-.zoom-note.is-with-details {
-  width: 100%;
-  padding: 9px 12px;
-  border-radius: 10px;
-  background: rgba(11, 17, 32, 0.55);
-  border: 1px solid var(--line);
-  color: var(--text);
-  text-align: left;
-}
-
 .modal-footer {
   display: flex;
   justify-content: flex-end;
