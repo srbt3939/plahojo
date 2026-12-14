@@ -218,6 +218,103 @@ button:disabled {
   gap: 10px;
 }
 
+.battle-active {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Battle Standby Cover Screen */
+.battle-standby {
+  min-height: calc(100dvh - 76px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 4px;
+}
+
+.battle-standby-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px 20px 24px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(27, 39, 66, 0.94) 0%, rgba(15, 23, 42, 0.98) 100%);
+  border: 1.5px solid var(--line-strong);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(59, 130, 246, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.standby-badge {
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.2);
+  border: 1px solid rgba(96, 165, 250, 0.55);
+  color: #93c5fd;
+}
+
+.standby-emblem {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(124, 58, 237, 0.28));
+  border: 1.5px solid rgba(147, 197, 253, 0.35);
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.standby-title {
+  margin: 2px 0 0;
+  font-size: 1.38rem;
+  font-weight: 950;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.standby-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.standby-meta-pill {
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  color: var(--gold);
+}
+
+.btn-reveal-battle {
+  width: 100%;
+  margin-top: 6px;
+  padding: 15px 18px;
+  font-size: 1.02rem;
+  background: linear-gradient(135deg, #2563eb, #0284c7);
+  border-color: rgba(125, 211, 252, 0.55);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.42);
+}
+
+.standby-back-btn {
+  margin-top: 2px;
+  background: transparent;
+  border-color: var(--line);
+  color: var(--muted);
+}
+
 .top-scoreboard {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
@@ -1602,6 +1699,167 @@ button:disabled {
 }
 
 /* ========================================================================= */
+/* TURN ORDER ROULETTE OVERLAY                                               */
+/* ========================================================================= */
+.turn-roulette-backdrop {
+  z-index: 58;
+  background: rgba(2, 6, 23, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+.turn-roulette-card {
+  width: 100%;
+  max-width: 390px;
+  padding: 20px 18px 18px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(27, 39, 66, 0.97) 0%, rgba(15, 23, 42, 0.99) 100%);
+  border: 1.5px solid var(--line-strong);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: roulette-card-in 0.18s cubic-bezier(0.2, 0.85, 0.3, 1);
+}
+
+@keyframes roulette-card-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.turn-roulette-status {
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.turn-roulette-card.is-decided .turn-roulette-status {
+  color: var(--gold);
+}
+
+.turn-roulette-stage {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.turn-roulette-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 16px 8px;
+  border-radius: 14px;
+  background: rgba(11, 17, 32, 0.65);
+  border: 2px solid var(--line);
+  opacity: 0.48;
+  transform: scale(0.96);
+  transition: transform 0.08s ease, opacity 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, background 0.08s ease;
+}
+
+.turn-roulette-slot.is-p1 {
+  border-top: 3px solid var(--blue);
+}
+
+.turn-roulette-slot.is-p2 {
+  border-top: 3px solid var(--rose);
+}
+
+.turn-roulette-tag {
+  font-size: 0.58rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.turn-roulette-name {
+  font-size: 1.24rem;
+  font-weight: 950;
+  letter-spacing: 0.04em;
+}
+
+.turn-roulette-slot.is-active {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+.turn-roulette-slot.is-p1.is-active {
+  background: rgba(59, 130, 246, 0.24);
+  border-color: #60a5fa;
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.5);
+}
+
+.turn-roulette-slot.is-p2.is-active {
+  background: rgba(244, 63, 94, 0.24);
+  border-color: #fb7185;
+  box-shadow: 0 0 18px rgba(244, 63, 94, 0.5);
+}
+
+.turn-roulette-slot.is-winner {
+  opacity: 1;
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.26), rgba(245, 158, 11, 0.16));
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35), 0 0 28px rgba(250, 204, 21, 0.65);
+  animation: roulette-win-pop 0.45s cubic-bezier(0.18, 0.9, 0.3, 1.2) forwards;
+}
+
+.turn-roulette-slot.is-winner .turn-roulette-name {
+  color: #fef08a;
+}
+
+@keyframes roulette-win-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.1); }
+  100% { transform: scale(1.05); }
+}
+
+.turn-roulette-center {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1.5px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--gold);
+}
+
+.turn-roulette-center.is-spinning {
+  animation: roulette-dice-spin 0.35s linear infinite;
+}
+
+@keyframes roulette-dice-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.turn-roulette-result {
+  font-size: 1.32rem;
+  font-weight: 950;
+  letter-spacing: 0.04em;
+  color: #fef08a;
+  text-shadow: 0 0 16px rgba(250, 204, 21, 0.6);
+  animation: roulette-result-in 0.26s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes roulette-result-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.turn-roulette-hint {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* ========================================================================= */
 /* TOAST (Validation / Error Only)                                           */
 /* ========================================================================= */
 .toast-container {
@@ -1659,6 +1917,36 @@ button:disabled {
     max-width: 100%;
     padding: 6px max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
     gap: 6px;
+  }
+
+  .battle-active {
+    gap: 6px;
+  }
+
+  .battle-standby {
+    min-height: calc(100dvh - 56px);
+    padding: 4px;
+  }
+
+  .battle-standby-card {
+    padding: 16px 20px;
+    gap: 8px;
+  }
+
+  .standby-emblem {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    font-size: 1.4rem;
+  }
+
+  .standby-title {
+    font-size: 1.15rem;
+  }
+
+  .btn-reveal-battle {
+    padding: 11px 16px;
+    font-size: 0.94rem;
   }
 
   .top-scoreboard {

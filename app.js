@@ -27,6 +27,10 @@
   // Active HP count-up animation frames
   const hpAnimFrames = { p1: null, p2: null };
 
+  // Turn-order roulette animation state
+  let turnRouletteTimer = null;
+  let turnRoulettePhase = "idle"; // "idle" | "rolling" | "decided"
+
   // =========================================================================
   // Utilities & Lookup Helpers
   // =========================================================================
@@ -189,6 +193,7 @@
       setup,
       battle: {
         firstPlayer: "p1",
+        standby: false,
         p1: buildMyBattleStateFromSetup(catalog, setup),
         p2: buildDefaultOpponentState(DEFAULT_HP)
       }
@@ -256,7 +261,8 @@
         : buildDefaultOpponentState(DEFAULT_HP);
 
       const firstPlayer = parsed?.battle?.firstPlayer === "p2" ? "p2" : "p1";
-      return { catalog, setup, battle: { firstPlayer, p1, p2 } };
+      const standby = Boolean(parsed?.battle?.standby);
+      return { catalog, setup, battle: { firstPlayer, standby, p1, p2 } };
     } catch {
       return buildDefaultState(jsonCatalog);
     }
@@ -429,15 +435,103 @@
   function startBattleFromSetup() {
     state.battle.p1 = buildMyBattleStateFromSetup(state.catalog, state.setup);
     state.battle.p2 = buildDefaultOpponentState(DEFAULT_HP);
+    state.battle.standby = false;
     saveState();
     switchView("battle");
   }
 
-  function rollTurnOrder() {
-    restartAnimation(document.getElementById("btn-roll-turn"), "is-rolling");
-    state.battle.firstPlayer = Math.random() < 0.5 ? "p1" : "p2";
+  function setBattleStandby(isStandby) {
+    state.battle.standby = Boolean(isStandby);
     saveState();
-    renderTurnBadges({ animate: true });
+    renderBattleView();
+  }
+
+  function closeTurnRoulette() {
+    if (turnRouletteTimer) {
+      clearTimeout(turnRouletteTimer);
+      turnRouletteTimer = null;
+    }
+    turnRoulettePhase = "idle";
+    const overlay = document.getElementById("turn-roulette-overlay");
+    if (overlay) overlay.hidden = true;
+  }
+
+  function rollTurnOrder() {
+    if (turnRoulettePhase === "rolling") return;
+    closeTurnRoulette();
+    restartAnimation(document.getElementById("btn-roll-turn"), "is-rolling");
+
+    const winner = Math.random() < 0.5 ? "p1" : "p2";
+    const overlay = document.getElementById("turn-roulette-overlay");
+    const card = overlay?.querySelector(".turn-roulette-card");
+    const statusEl = document.getElementById("turn-roulette-status");
+    const centerEl = document.getElementById("turn-roulette-center");
+    const resultEl = document.getElementById("turn-roulette-result");
+    const hintEl = document.getElementById("turn-roulette-hint");
+    const slotP1 = overlay?.querySelector('[data-slot="p1"]');
+    const slotP2 = overlay?.querySelector('[data-slot="p2"]');
+
+    if (!overlay || !slotP1 || !slotP2) {
+      state.battle.firstPlayer = winner;
+      saveState();
+      renderTurnBadges({ animate: true });
+      return;
+    }
+
+    turnRoulettePhase = "rolling";
+    card.classList.remove("is-decided");
+    statusEl.textContent = "先攻・後攻 抽選中...";
+    centerEl.textContent = "🎲";
+    centerEl.classList.add("is-spinning");
+    resultEl.hidden = true;
+    resultEl.textContent = "";
+    hintEl.hidden = true;
+    slotP1.classList.remove("is-active", "is-winner");
+    slotP2.classList.remove("is-active", "is-winner");
+    overlay.hidden = false;
+
+    // Decelerating intervals ending on the chosen winner (randomize parity so start side is unpredictable)
+    const delays =
+      Math.random() < 0.5
+        ? [65, 70, 80, 90, 105, 125, 150, 185, 230]
+        : [60, 65, 70, 80, 90, 105, 125, 150, 185, 230];
+    // Ensure total ticks land cleanly on `winner`
+    const startWithWinner = (delays.length - 1) % 2 === 0;
+    let current = startWithWinner ? winner : winner === "p1" ? "p2" : "p1";
+    let stepIdx = 0;
+
+    const tick = () => {
+      slotP1.classList.toggle("is-active", current === "p1");
+      slotP2.classList.toggle("is-active", current === "p2");
+
+      if (stepIdx >= delays.length - 1) {
+        // Finalize on winner
+        turnRoulettePhase = "decided";
+        state.battle.firstPlayer = winner;
+        saveState();
+
+        card.classList.add("is-decided");
+        statusEl.textContent = "✨ 先攻決定！";
+        centerEl.classList.remove("is-spinning");
+        centerEl.textContent = winner === "p1" ? "◀" : "▶";
+        slotP1.classList.remove("is-active");
+        slotP2.classList.remove("is-active");
+        (winner === "p1" ? slotP1 : slotP2).classList.add("is-winner");
+        resultEl.textContent = winner === "p1" ? "自分 が先攻！" : "相手 が先攻！";
+        resultEl.hidden = false;
+        hintEl.hidden = false;
+
+        renderTurnBadges({ animate: true });
+        return;
+      }
+
+      const waitMs = delays[stepIdx];
+      stepIdx += 1;
+      current = current === "p1" ? "p2" : "p1";
+      turnRouletteTimer = setTimeout(tick, waitMs);
+    };
+
+    tick();
   }
 
   function swapTurnOrder() {
@@ -739,6 +833,18 @@
   // Battle Screen Rendering
   // =========================================================================
   function renderBattleView() {
+    const isStandby = Boolean(state.battle.standby);
+    const standbyEl = document.getElementById("battle-standby");
+    const activeEl = document.getElementById("battle-active");
+    if (standbyEl) standbyEl.hidden = !isStandby;
+    if (activeEl) activeEl.hidden = isStandby;
+
+    const metaPill = document.getElementById("standby-meta-pill");
+    if (metaPill) {
+      metaPill.textContent = `技カード ${state.battle.p1.cards.length}枚セット済み`;
+    }
+    if (isStandby) return;
+
     renderTurnBadges();
     renderMyBattleHeader();
     renderBattleHp("p1");
@@ -1309,6 +1415,7 @@
       }
       state.battle.p1 = buildMyBattleStateFromSetup(state.catalog, state.setup);
       state.battle.p2 = buildDefaultOpponentState(DEFAULT_HP);
+      state.battle.standby = false;
       saveState();
       if (activeView === "battle") renderBattleView();
     });
@@ -1358,6 +1465,9 @@
 
     document.getElementById("btn-swap-turn").addEventListener("click", swapTurnOrder);
     document.getElementById("btn-roll-turn").addEventListener("click", rollTurnOrder);
+    document.getElementById("turn-roulette-overlay").addEventListener("click", () => {
+      if (turnRoulettePhase === "decided") closeTurnRoulette();
+    });
 
     // Opponent evolve button (120 -> 150 -> 180)
     getBattlePanel("p2")
@@ -1368,8 +1478,16 @@
         else if (current < 180) evolveOpponentHp(180);
       });
 
+    // Battle standby cover actions
+    document.getElementById("btn-reveal-battle").addEventListener("click", () => setBattleStandby(false));
+    document.getElementById("btn-standby-back-setup").addEventListener("click", () => {
+      goToSetupStep("moves");
+      switchView("setup");
+    });
+
     // Move cards footer actions
     const wazaSection = document.querySelector(".waza-stack-section");
+    wazaSection.querySelector('[data-action="hide-battle"]').addEventListener("click", () => setBattleStandby(true));
     wazaSection.querySelector('[data-action="unseal-all-cards"]').addEventListener("click", unsealAllBattleCards);
     wazaSection.querySelector('[data-action="restore-all-cards"]').addEventListener("click", restoreAllBattleCards);
 
@@ -1406,7 +1524,8 @@
     });
     document.addEventListener("keydown", (e) => {
       if (e.key !== "Escape") return;
-      if (!zoomModal.hidden) closeZoomModal();
+      if (turnRoulettePhase === "decided") closeTurnRoulette();
+      else if (!zoomModal.hidden) closeZoomModal();
       else if (!swapMoveModal.hidden) closeSwapMoveModal();
       else if (!evolveModal.hidden) closeEvolveModal();
     });

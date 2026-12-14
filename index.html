@@ -110,6 +110,27 @@
   <!-- VIEW 2: Sketch-based Compact Battle Screen (Portrait Mobile-first)    -->
   <!-- ===================================================================== -->
   <main class="arena" id="view-battle" hidden>
+    <!-- Standby Cover Screen (Hides Pokemon & Move Cards until Battle Starts) -->
+    <section class="battle-standby" id="battle-standby" aria-label="戦闘準備完了" hidden>
+      <div class="battle-standby-card">
+        <span class="standby-badge">READY</span>
+        <div class="standby-emblem" aria-hidden="true">🛡️</div>
+        <h2 class="standby-title">戦闘準備完了</h2>
+        <p class="standby-desc">
+          ポケモンと技カードは非表示になっています。<br>
+          お互いの準備ができたら公開してください。
+        </p>
+        <span class="standby-meta-pill" id="standby-meta-pill">技カード 4枚セット済み</span>
+        <button type="button" class="btn-tactile btn-reveal-battle" id="btn-reveal-battle">
+          ⚔️ バトル開始（公開する）
+        </button>
+        <button type="button" class="btn-mini standby-back-btn" id="btn-standby-back-setup">
+          ← ポケモン・技を選び直す
+        </button>
+      </div>
+    </section>
+
+    <div class="battle-active" id="battle-active">
     <!-- Top Compact Scoreboard Strip: [My HP & Evo] [Dice] [Opponent HP & Evo] -->
     <section class="top-scoreboard" aria-label="HP・先攻後攻スコアボード">
       <!-- Left: Player (My Pokemon) -->
@@ -178,11 +199,13 @@
       <div class="battle-footer-bar">
         <span class="moves-counter" data-role="moves-counter">残り技: 4 / 4</span>
         <div class="battle-footer-actions">
+          <button type="button" class="btn-mini" data-action="hide-battle" title="戦闘準備完了画面で隠す">🙈 隠す</button>
           <button type="button" class="btn-mini btn-unseal-all" data-action="unseal-all-cards" hidden>🔓 伏せ解除</button>
           <button type="button" class="btn-mini" data-action="restore-all-cards">↺ 技復活</button>
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <!-- Evolve & Change Moves Modal -->
@@ -280,6 +303,26 @@
         <div id="zoom-details" class="zoom-details" hidden></div>
         <p id="zoom-note" class="zoom-note"></p>
       </div>
+    </div>
+  </div>
+
+  <!-- Turn Order Roulette Overlay -->
+  <div class="modal-backdrop turn-roulette-backdrop" id="turn-roulette-overlay" hidden>
+    <div class="turn-roulette-card" role="dialog" aria-modal="true" aria-live="polite" aria-label="先攻・後攻抽選">
+      <div class="turn-roulette-status" id="turn-roulette-status">先攻・後攻 抽選中...</div>
+      <div class="turn-roulette-stage">
+        <div class="turn-roulette-slot is-p1" data-slot="p1">
+          <span class="turn-roulette-tag">PLAYER</span>
+          <strong class="turn-roulette-name">自分</strong>
+        </div>
+        <div class="turn-roulette-center" id="turn-roulette-center" aria-hidden="true">🎲</div>
+        <div class="turn-roulette-slot is-p2" data-slot="p2">
+          <span class="turn-roulette-tag">OPPONENT</span>
+          <strong class="turn-roulette-name">相手</strong>
+        </div>
+      </div>
+      <div class="turn-roulette-result" id="turn-roulette-result" hidden></div>
+      <div class="turn-roulette-hint" id="turn-roulette-hint" hidden>タップで閉じる</div>
     </div>
   </div>
 
