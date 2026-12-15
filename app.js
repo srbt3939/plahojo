@@ -15,9 +15,6 @@
   let setupStep = "pokemon"; // "pokemon" | "moves"
   let activePokemonCategory = "all";
   let pokemonSearchQuery = "";
-  let setupMoveFilterMode = "matched"; // "matched" | "all"
-  let evolveMoveFilterMode = "matched"; // "matched" | "all"
-  let swapMoveFilterMode = "matched"; // "matched" | "all"
 
   // Modal transient state
   let evolveTargetPokemonId = null;
@@ -659,23 +656,17 @@
 
   function renderSetupMovesGrid() {
     const gridEl = document.getElementById("setup-moves-grid");
-    const matchedBtn = document.getElementById("btn-move-filter-matched");
     const selectedPoke = findPokemonById(state.setup.pokemonId);
 
-    if (matchedBtn) {
-      matchedBtn.textContent = selectedPoke ? `${selectedPoke.name} 用` : "選択ポケモン用";
-    }
-
-    const list =
-      setupMoveFilterMode === "matched" && selectedPoke
-        ? state.catalog.moves.filter((m) => isMoveUsableByPokemon(m, selectedPoke))
-        : state.catalog.moves;
+    const list = selectedPoke
+      ? state.catalog.moves.filter((m) => isMoveUsableByPokemon(m, selectedPoke))
+      : state.catalog.moves;
 
     gridEl.innerHTML = "";
     if (list.length === 0) {
       const empty = document.createElement("div");
       empty.className = "cards-empty";
-      empty.textContent = `${selectedPoke ? selectedPoke.name : "選択ポケモン"} 用の技カードがありません（「すべて表示」で確認できます）。`;
+      empty.textContent = `${selectedPoke ? selectedPoke.name : "選択ポケモン"} 用の技カードがありません。`;
       gridEl.appendChild(empty);
       return;
     }
@@ -1036,9 +1027,6 @@
     if (!nextEvo) return;
 
     evolveTargetPokemonId = nextEvo.id;
-    evolveMoveFilterMode = "matched";
-    setActiveFilterPill("evolve-moves-filter-pills", "evolveMoveFilter", "matched");
-    document.getElementById("btn-evolve-filter-matched").textContent = `${nextEvo.name} 用`;
 
     evolveSelectedMoveIds = player.cards
       .map((c) => c.catalogMoveId)
@@ -1074,10 +1062,9 @@
 
   function renderEvolveMovesGrid() {
     const nextEvo = findPokemonById(evolveTargetPokemonId);
-    const list =
-      evolveMoveFilterMode === "matched" && nextEvo
-        ? state.catalog.moves.filter((m) => isMoveUsableByPokemon(m, nextEvo))
-        : state.catalog.moves;
+    const list = nextEvo
+      ? state.catalog.moves.filter((m) => isMoveUsableByPokemon(m, nextEvo))
+      : state.catalog.moves;
 
     const count = evolveSelectedMoveIds.length;
     document.getElementById("evolve-moves-count").textContent = `選択中: ${count} / ${MAX_MOVES}枚`;
@@ -1087,7 +1074,7 @@
     if (list.length === 0) {
       const empty = document.createElement("div");
       empty.className = "cards-empty";
-      empty.textContent = `${nextEvo ? nextEvo.name : "進化先"} 用の技カードがありません（「すべて表示」で確認できます）。`;
+      empty.textContent = `${nextEvo ? nextEvo.name : "進化先"} 用の技カードがありません。`;
       evolveMovesGrid.appendChild(empty);
       return;
     }
@@ -1168,13 +1155,6 @@
     if (!targetCard) return;
 
     swapCardIndex = cardIndex;
-    swapMoveFilterMode = "matched";
-    const currentPoke = findPokemonById(state.battle.p1.pokemonId);
-
-    document.getElementById("btn-swap-filter-matched").textContent = currentPoke
-      ? `${currentPoke.name} 用`
-      : "現在のポケモン用";
-    setActiveFilterPill("swap-moves-filter-pills", "swapMoveFilter", "matched");
     document.getElementById("swap-move-current").textContent =
       `変更元：「${targetCard.name}」 → 入れ替える技をタップ`;
 
@@ -1193,10 +1173,9 @@
     if (!targetCard) return;
 
     const currentPoke = findPokemonById(player.pokemonId);
-    const list =
-      swapMoveFilterMode === "matched" && currentPoke
-        ? state.catalog.moves.filter((m) => isMoveUsableByPokemon(m, currentPoke))
-        : state.catalog.moves;
+    const list = currentPoke
+      ? state.catalog.moves.filter((m) => isMoveUsableByPokemon(m, currentPoke))
+      : state.catalog.moves;
 
     const otherEquippedIds = new Set(
       player.cards
@@ -1209,7 +1188,7 @@
     if (list.length === 0) {
       const empty = document.createElement("div");
       empty.className = "cards-empty";
-      empty.textContent = `${currentPoke ? currentPoke.name : "現在のポケモン"} 用の技カードがありません（「すべて表示」で確認できます）。`;
+      empty.textContent = `${currentPoke ? currentPoke.name : "現在のポケモン"} 用の技カードがありません。`;
       swapMovesGrid.appendChild(empty);
       return;
     }
@@ -1439,10 +1418,6 @@
       activePokemonCategory = val;
       renderSetupPokemonGrid();
     });
-    bindFilterPills("moves-filter-pills", "moveFilter", (val) => {
-      setupMoveFilterMode = val;
-      renderSetupMovesGrid();
-    });
 
     // Battle HP buttons (Player & Opponent)
     for (const key of ["p1", "p2"]) {
@@ -1499,20 +1474,12 @@
       evolveSelectedMoveIds = [];
       renderEvolveMovesGrid();
     });
-    bindFilterPills("evolve-moves-filter-pills", "evolveMoveFilter", (val) => {
-      evolveMoveFilterMode = val;
-      renderEvolveMovesGrid();
-    });
     evolveModal.addEventListener("click", (e) => {
       if (e.target === evolveModal) closeEvolveModal();
     });
 
     // Swap move modal events
     document.getElementById("swap-move-modal-close").addEventListener("click", closeSwapMoveModal);
-    bindFilterPills("swap-moves-filter-pills", "swapMoveFilter", (val) => {
-      swapMoveFilterMode = val;
-      renderSwapMovesGrid();
-    });
     swapMoveModal.addEventListener("click", (e) => {
       if (e.target === swapMoveModal) closeSwapMoveModal();
     });
