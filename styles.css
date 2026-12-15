@@ -739,7 +739,10 @@ button:disabled {
 
 .waza-row {
   display: grid;
-  grid-template-columns: 40px minmax(0, 186px) 48px;
+  grid-template-columns:
+    44px
+    minmax(0, clamp(150px, calc((100dvh - 320px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 0.5), 400px))
+    54px;
   justify-content: center;
   gap: 6px;
   align-items: stretch;
@@ -750,7 +753,7 @@ button:disabled {
   background: rgba(30, 41, 59, 0.82);
   color: #cbd5e1;
   border-radius: 10px;
-  font-size: 0.7rem;
+  font-size: 0.76rem;
   font-weight: 800;
   line-height: 1.2;
   cursor: pointer;
@@ -861,7 +864,7 @@ button:disabled {
   background: var(--surface-2);
   color: var(--text);
   border-radius: 10px;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 900;
   cursor: pointer;
   touch-action: manipulation;
@@ -2018,17 +2021,20 @@ button:disabled {
   }
 
   .waza-row {
-    grid-template-columns: 34px minmax(0, 196px) 44px;
+    grid-template-columns:
+      40px
+      minmax(0, clamp(150px, calc(100dvh - 205px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 320px))
+      52px;
     gap: 5px;
   }
 
   .btn-waza-change {
-    font-size: 0.66rem;
+    font-size: 0.72rem;
     letter-spacing: 0.08em;
   }
 
   .btn-waza-side {
-    font-size: 0.68rem;
+    font-size: 0.74rem;
   }
 
   .battle-footer-bar {
