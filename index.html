@@ -17,7 +17,8 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="app-header">
+  <header class="app-header" id="app-header" hidden>
+    <button type="button" id="btn-back-home" class="btn-util btn-home" title="モード選択へ戻る" aria-label="モード選択へ戻る">🏠</button>
     <nav class="view-tabs" role="tablist" aria-label="画面切り替え">
       <button type="button" class="view-tab is-active" id="tab-setup" role="tab" aria-selected="true" data-view="setup">
         ポケモン・技選択
@@ -30,9 +31,90 @@
   </header>
 
   <!-- ===================================================================== -->
+  <!-- VIEW 0: Top Mode Selection Screen                                     -->
+  <!-- ===================================================================== -->
+  <main class="home-view" id="view-home" aria-label="モード選択">
+    <header class="home-hero">
+      <span class="home-eyebrow">PLAKORO BATTLE HELPER</span>
+      <h1 class="home-title">プラ補助くん</h1>
+      <p class="home-subtitle">使用するモードを選択してください</p>
+    </header>
+
+    <section class="mode-list" id="mode-list" aria-label="モード一覧">
+      <button type="button" class="mode-card is-primary" data-mode="normal">
+        <div class="mode-card-icon" aria-hidden="true">⚔️</div>
+        <div class="mode-card-body">
+          <div class="mode-card-head">
+            <strong class="mode-card-title">通常モード</strong>
+            <span class="mode-badge">STANDARD</span>
+          </div>
+          <p class="mode-card-desc">自分のポケモン・技カード4枚を選び、HP・先攻後攻・技の使用状態を管理します。</p>
+        </div>
+        <span class="mode-card-arrow" aria-hidden="true">▶</span>
+      </button>
+
+      <button type="button" class="mode-card is-vs" data-mode="both">
+        <div class="mode-card-icon" aria-hidden="true">👥</div>
+        <div class="mode-card-body">
+          <div class="mode-card-head">
+            <strong class="mode-card-title">対戦記録モード</strong>
+            <span class="mode-badge is-vs">VS RECORD</span>
+          </div>
+          <p class="mode-card-desc">自分と相手の両方のポケモン・技カード（任意）を管理し、戦績をDiscord絵文字で記録できます。</p>
+        </div>
+        <span class="mode-card-arrow" aria-hidden="true">▶</span>
+      </button>
+
+      <button type="button" class="mode-card is-2on2" data-mode="2on2">
+        <div class="mode-card-icon" aria-hidden="true">⚡</div>
+        <div class="mode-card-body">
+          <div class="mode-card-head">
+            <strong class="mode-card-title">2on2モード</strong>
+            <span class="mode-badge is-2on2">2 ON 2</span>
+          </div>
+          <p class="mode-card-desc">自分のポケモン2体（各4枚）と、自分・相手2体ずつのHPを管理します。</p>
+        </div>
+        <span class="mode-card-arrow" aria-hidden="true">▶</span>
+      </button>
+
+      <button type="button" class="mode-card is-coming-soon" data-mode="upcoming" disabled>
+        <div class="mode-card-icon" aria-hidden="true">✨</div>
+        <div class="mode-card-body">
+          <div class="mode-card-head">
+            <strong class="mode-card-title">追加モード</strong>
+            <span class="mode-badge is-soon">COMING SOON</span>
+          </div>
+          <p class="mode-card-desc">今後追加予定の拡張モードをここから選べるようになります。</p>
+        </div>
+      </button>
+    </section>
+
+    <div class="home-footer-actions">
+      <button type="button" class="btn-home-history" id="btn-open-history">
+        <span>📜 対戦履歴</span>
+        <span class="home-history-count" id="home-history-count">0件</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
   <!-- VIEW 1: 2-Step Selection Wizard (Pokemon -> Move Cards)               -->
   <!-- ===================================================================== -->
-  <main class="setup-view" id="view-setup">
+  <main class="setup-view" id="view-setup" hidden>
+    <!-- Dual-Player Target Switcher (Shown in VS Mode only) -->
+    <div class="setup-player-bar" id="setup-player-bar" hidden>
+      <div class="player-switch-tabs" id="setup-player-tabs" role="tablist" aria-label="設定する対象">
+        <button type="button" class="player-switch-tab is-p1 is-active" data-setup-player="p1" role="tab" aria-selected="true">
+          <span class="pst-label" id="setup-tab-p1-label">自分</span>
+          <span class="pst-sub" id="setup-tab-p1-sub">未選択</span>
+        </button>
+        <button type="button" class="player-switch-tab is-p2" data-setup-player="p2" role="tab" aria-selected="false">
+          <span class="pst-label" id="setup-tab-p2-label">相手（任意）</span>
+          <span class="pst-sub" id="setup-tab-p2-sub">未設定</span>
+        </button>
+      </div>
+      <button type="button" class="btn-mini btn-accent" id="btn-setup-quick-battle">対戦へ ▶</button>
+    </div>
     <!-- STEP 1 Screen: Pokemon Selection -->
     <section class="catalog-section" id="setup-step-pokemon" aria-label="ポケモン選択">
       <div class="setup-step1-bar">
@@ -49,7 +131,10 @@
             </div>
           </div>
         </div>
-        <button type="button" class="btn-mini btn-accent" id="btn-goto-moves">技選択へ ▶</button>
+        <div class="setup-step1-actions">
+          <button type="button" class="btn-mini" id="btn-clear-opponent-poke" hidden>未設定</button>
+          <button type="button" class="btn-mini btn-accent" id="btn-goto-moves">技選択へ ▶</button>
+        </div>
       </div>
 
       <div class="filter-bar" id="pokemon-filter-bar">
@@ -128,7 +213,7 @@
 
     <div class="battle-active" id="battle-active">
     <!-- Top Compact Scoreboard Strip: [My HP & Evo] [Dice] [Opponent HP & Evo] -->
-    <section class="top-scoreboard" aria-label="HP・先攻後攻スコアボード">
+    <section class="top-scoreboard" id="top-scoreboard" aria-label="HP・先攻後攻スコアボード">
       <!-- Left: Player (My Pokemon) -->
       <div class="score-side side-player" data-player="p1">
         <div class="score-top-row">
@@ -165,6 +250,7 @@
       <!-- Right: Opponent (Upside-down HP display for tabletop face-to-face) -->
       <div class="score-side side-opponent" data-player="p2">
         <div class="score-top-row is-flipped-row">
+          <button type="button" class="score-poke-thumb opp-thumb" data-role="poke-avatar" title="相手ポケモン画像／設定" hidden></button>
           <span class="opponent-stage-tag" data-role="opp-stage-tag">120</span>
           <span class="turn-badge is-flipped" data-role="turn-badge">後攻</span>
         </div>
@@ -181,6 +267,104 @@
 
         <div class="score-bottom-row">
           <button type="button" class="btn-evo-pill opp-evo" data-action="opponent-evolve">進化</button>
+          <span class="score-poke-label" data-role="player-name-label" hidden>相手</span>
+          <button type="button" class="btn-opp-flip is-active" data-action="toggle-opponent-flip" title="相手HPの上下反転を切り替え" aria-label="相手HPの上下反転を切り替え" aria-pressed="true">⇅</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2on2 Scoreboard Strip: [My 2 Pokemon] [Dice] [Opponent 2 Pokemon] -->
+    <section class="top-scoreboard top-scoreboard-2on2" id="top-scoreboard-2on2" aria-label="2on2 HP・先攻後攻スコアボード" hidden>
+      <!-- Left: My 2 Pokemon -->
+      <div class="score-side side-player side-2on2" data-player="p1">
+        <div class="score-top-row score-2on2-head">
+          <span class="turn-badge" data-role="turn-badge">先行</span>
+        </div>
+        <div class="unit-2on2-list">
+          <div class="unit-2on2-card is-active" data-unit-side="p1" data-unit-index="0">
+            <div class="unit-2on2-top">
+              <button type="button" class="score-poke-thumb unit-2on2-thumb" data-role="unit-avatar" title="1体目の画像を拡大"></button>
+              <span class="unit-2on2-name" data-role="unit-name">1体目</span>
+              <button type="button" class="btn-evo-pill unit-2on2-evo" data-action="unit-evolve" hidden>進化</button>
+            </div>
+            <div class="score-hp-row unit-2on2-hp-row">
+              <button type="button" class="btn-hp-round minus" data-unit-hp-delta="-10" aria-label="1体目のHPを10減らす">−</button>
+              <div class="score-hp-center">
+                <strong class="score-hp-num unit-2on2-hp-num" data-role="hp-current">120</strong>
+                <span class="hp-delta-float" data-role="hp-delta-float" aria-hidden="true"></span>
+                <span class="score-hp-badge" data-role="hp-status" hidden></span>
+              </div>
+              <button type="button" class="btn-hp-round plus" data-unit-hp-delta="10" aria-label="1体目のHPを10増やす">＋</button>
+            </div>
+          </div>
+
+          <div class="unit-2on2-card" data-unit-side="p1" data-unit-index="1">
+            <div class="unit-2on2-top">
+              <button type="button" class="score-poke-thumb unit-2on2-thumb" data-role="unit-avatar" title="2体目の画像を拡大"></button>
+              <span class="unit-2on2-name" data-role="unit-name">2体目</span>
+              <button type="button" class="btn-evo-pill unit-2on2-evo" data-action="unit-evolve" hidden>進化</button>
+            </div>
+            <div class="score-hp-row unit-2on2-hp-row">
+              <button type="button" class="btn-hp-round minus" data-unit-hp-delta="-10" aria-label="2体目のHPを10減らす">−</button>
+              <div class="score-hp-center">
+                <strong class="score-hp-num unit-2on2-hp-num" data-role="hp-current">120</strong>
+                <span class="hp-delta-float" data-role="hp-delta-float" aria-hidden="true"></span>
+                <span class="score-hp-badge" data-role="hp-status" hidden></span>
+              </div>
+              <button type="button" class="btn-hp-round plus" data-unit-hp-delta="10" aria-label="2体目のHPを10増やす">＋</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: Swap Turn + Dice -->
+      <div class="score-center">
+        <button type="button" class="btn-swap-turn" id="btn-swap-turn-2on2" title="先攻・後攻を入れ替える" aria-label="先攻・後攻を入れ替える">
+          ⇄
+        </button>
+        <button type="button" class="btn-dice" id="btn-roll-turn-2on2" title="先攻・後攻をランダム決定" aria-label="先攻・後攻をランダム決定">
+          <span class="dice-turn-label">先行<br>後攻</span>
+        </button>
+      </div>
+
+      <!-- Right: Opponent 2 Pokemon (HP only + individual evolve + flip) -->
+      <div class="score-side side-opponent side-2on2" data-player="p2">
+        <div class="score-top-row score-2on2-head">
+          <button type="button" class="btn-opp-flip is-active" data-action="toggle-opponent-flip" title="相手HPの上下反転を切り替え" aria-label="相手HPの上下反転を切り替え" aria-pressed="true">⇅</button>
+          <span class="turn-badge is-flipped" data-role="turn-badge">後攻</span>
+        </div>
+        <div class="unit-2on2-list">
+          <div class="unit-2on2-card is-opp" data-unit-side="p2" data-unit-index="0">
+            <div class="unit-2on2-top">
+              <span class="opponent-stage-tag" data-role="opp-stage-tag">相手1</span>
+              <button type="button" class="btn-evo-pill opp-evo unit-2on2-evo" data-action="unit-opp-evolve">進化</button>
+            </div>
+            <div class="score-hp-row unit-2on2-hp-row">
+              <button type="button" class="btn-hp-round minus" data-unit-hp-delta="-10" aria-label="相手1体目のHPを10減らす">−</button>
+              <div class="score-hp-center is-flipped">
+                <strong class="score-hp-num unit-2on2-hp-num" data-role="hp-current">120</strong>
+                <span class="hp-delta-float" data-role="hp-delta-float" aria-hidden="true"></span>
+                <span class="score-hp-badge" data-role="hp-status" hidden></span>
+              </div>
+              <button type="button" class="btn-hp-round plus" data-unit-hp-delta="10" aria-label="相手1体目のHPを10増やす">＋</button>
+            </div>
+          </div>
+
+          <div class="unit-2on2-card is-opp" data-unit-side="p2" data-unit-index="1">
+            <div class="unit-2on2-top">
+              <span class="opponent-stage-tag" data-role="opp-stage-tag">相手2</span>
+              <button type="button" class="btn-evo-pill opp-evo unit-2on2-evo" data-action="unit-opp-evolve">進化</button>
+            </div>
+            <div class="score-hp-row unit-2on2-hp-row">
+              <button type="button" class="btn-hp-round minus" data-unit-hp-delta="-10" aria-label="相手2体目のHPを10減らす">−</button>
+              <div class="score-hp-center is-flipped">
+                <strong class="score-hp-num unit-2on2-hp-num" data-role="hp-current">120</strong>
+                <span class="hp-delta-float" data-role="hp-delta-float" aria-hidden="true"></span>
+                <span class="score-hp-badge" data-role="hp-status" hidden></span>
+              </div>
+              <button type="button" class="btn-hp-round plus" data-unit-hp-delta="10" aria-label="相手2体目のHPを10増やす">＋</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -188,9 +372,30 @@
     <!-- Dotted Divider -->
     <div class="battle-divider" aria-hidden="true"></div>
 
+    <!-- KO Record Banner (Shown in VS Mode when either HP reaches 0) -->
+    <div class="ko-record-bar" id="ko-record-bar" hidden>
+      <span class="ko-record-label" id="ko-record-label">🏆 勝利！</span>
+      <div class="ko-record-actions" id="ko-record-actions"></div>
+    </div>
+
     <!-- Main Area: 4 Vertical Move Card Rows (Card + [拡大 / 伏せ]) -->
     <section class="waza-stack-section" data-player="p1" aria-label="技カード一覧">
+      <!-- Dual-Player Move Card Tabs (Shown in VS Mode only) -->
+      <div class="battle-cards-tabs" id="battle-cards-tabs" role="tablist" aria-label="表示する技カード" hidden>
+        <button type="button" class="battle-cards-tab is-p1 is-active" data-battle-cards-player="p1" role="tab" aria-selected="true">
+          <span class="bct-label" id="bct-label-p1">自分の技</span> <span class="bct-count" id="bct-count-p1">4/4</span>
+        </button>
+        <button type="button" class="battle-cards-tab is-p2" data-battle-cards-player="p2" role="tab" aria-selected="false">
+          <span class="bct-label" id="bct-label-p2">相手の技</span> <span class="bct-count" id="bct-count-p2">0/4</span>
+        </button>
+      </div>
+
       <div class="waza-stack" data-role="cards-grid"></div>
+
+      <div class="waza-inline-actions" id="waza-inline-actions" hidden>
+        <button type="button" class="btn-mini btn-add-waza" id="btn-add-battle-card">＋ 技カードを追加</button>
+        <button type="button" class="btn-mini" id="btn-edit-opponent-setup" hidden>相手のポケモン設定</button>
+      </div>
 
       <div class="battle-footer-bar">
         <span class="moves-counter" data-role="moves-counter">残り技: 4 / 4</span>
@@ -311,6 +516,25 @@
       </div>
       <div class="turn-roulette-result" id="turn-roulette-result" hidden></div>
       <div class="turn-roulette-hint" id="turn-roulette-hint" hidden>タップで閉じる</div>
+    </div>
+  </div>
+
+  <!-- Battle History Modal (VS Mode + Discord Emoji Export) -->
+  <div class="modal-backdrop" id="history-modal" hidden>
+    <div class="modal-dialog modal-dialog-wide" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+      <div class="modal-header">
+        <h3 id="history-modal-title">📜 対戦履歴（対戦記録モード）</h3>
+        <button type="button" class="btn-icon" id="history-modal-close" aria-label="閉じる">✕</button>
+      </div>
+      <div class="modal-body history-modal-body">
+        <div class="history-toolbar" id="history-toolbar" hidden>
+          <button type="button" class="btn-tactile btn-copy-all-emoji" id="btn-copy-all-history">
+            📋 全件をDiscord絵文字でコピー
+          </button>
+          <button type="button" class="btn-mini btn-danger-mini" id="btn-clear-history">🗑 全削除</button>
+        </div>
+        <div class="history-list" id="history-list"></div>
+      </div>
     </div>
   </div>
 

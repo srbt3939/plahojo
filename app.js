@@ -4,25 +4,36 @@
   const STORAGE_KEY = "plakoro_helper_state_v8";
   const POKEMON_JSON_PATH = "data/pokemon.json";
   const MOVES_JSON_PATH = "data/moves.json";
+  const EMOJI_JSON_PATH = "data/emoji.json";
   const MAX_MOVES = 4;
   const DEFAULT_HP = 120;
+  const EMOJI_NAME_ALIASES = { ボスゴドラ: "ボスコドラ" };
 
   // Application state
   let state = null;
+  let emojiCatalog = { pokemon: [], symbols: {} };
 
   // UI transient state
-  let activeView = "setup"; // "setup" | "battle"
+  let activeMode = "normal"; // "normal" | "both" | "2on2"
+  let activeView = "home"; // "home" | "setup" | "battle"
   let setupStep = "pokemon"; // "pokemon" | "moves"
+  let setupPlayer = "p1"; // "p1" | "p2" (in 2on2: "p1"=1体目, "p2"=2体目)
+  let battleCardsPlayer = "p1"; // "p1" | "p2" (in 2on2: "p1"=1体目, "p2"=2体目)
+  let midBattleOpponentEdit = false;
   let activePokemonCategory = "all";
   let pokemonSearchQuery = "";
 
   // Modal transient state
+  let evolvePlayerKey = "p1"; // "p1" | "p2"
+  let evolveUnitIndex = null; // null (1v1) | 0 | 1 (2on2)
   let evolveTargetPokemonId = null;
   let evolveSelectedMoveIds = [];
-  let swapCardIndex = -1;
+  let swapPlayerKey = "p1"; // "p1" | "p2"
+  let swapUnitIndex = null; // null (1v1) | 0 | 1 (2on2)
+  let swapCardIndex = -1; // -1 = add mode, >= 0 = replace mode
 
   // Active HP count-up animation frames
-  const hpAnimFrames = { p1: null, p2: null };
+  const hpAnimFrames = { p1: null, p2: null, "p1-0": null, "p1-1": null, "p2-0": null, "p2-1": null };
 
   // Turn-order roulette animation state
   let turnRouletteTimer = null;
@@ -121,14 +132,26 @@
   }
 
   async function fetchCatalogFromJson() {
-    const [pokeRes, moveRes] = await Promise.all([
+    const [pokeRes, moveRes, emojiRes] = await Promise.all([
       fetch(POKEMON_JSON_PATH, { cache: "no-cache" }),
-      fetch(MOVES_JSON_PATH, { cache: "no-cache" })
+      fetch(MOVES_JSON_PATH, { cache: "no-cache" }),
+      fetch(EMOJI_JSON_PATH, { cache: "no-cache" }).catch(() => null)
     ]);
     if (!pokeRes.ok) throw new Error(`pokemon.json load failed (${pokeRes.status})`);
     if (!moveRes.ok) throw new Error(`moves.json load failed (${moveRes.status})`);
 
     const [pokeData, moveData] = await Promise.all([pokeRes.json(), moveRes.json()]);
+    if (emojiRes && emojiRes.ok) {
+      try {
+        const parsedEmoji = await emojiRes.json();
+        emojiCatalog = {
+          pokemon: Array.isArray(parsedEmoji?.pokemon) ? parsedEmoji.pokemon : [],
+          symbols: parsedEmoji?.symbols || {}
+        };
+      } catch {
+        // keep empty fallback
+      }
+    }
     const pokeArr = Array.isArray(pokeData) ? pokeData : pokeData?.pokemon;
     const moveArr = Array.isArray(moveData) ? moveData : moveData?.moves;
 
@@ -150,16 +173,42 @@
     };
   }
 
-  function buildMyBattleStateFromSetup(catalog, setup) {
-    const poke = catalog.pokemon.find((p) => p.id === setup.pokemonId) || null;
+  function isBothMode() {
+    return activeMode === "both";
+  }
+
+  function is2on2Mode() {
+    return activeMode === "2on2";
+  }
+
+  function hasDualSetupTabs() {
+    return isBothMode() || is2on2Mode();
+  }
+
+  function getSetupFor(playerKey) {
+    if (is2on2Mode()) {
+      return playerKey === "p2" ? state.setup2on2[1] : state.setup2on2[0];
+    }
+    return playerKey === "p2" ? state.setupP2 : state.setup;
+  }
+
+  function getActive2on2UnitIndex() {
+    return battleCardsPlayer === "p2" ? 1 : 0;
+  }
+
+  function buildBattlePlayerFromSetup(catalog, setup, playerKey) {
+    const poke = setup?.pokemonId ? catalog.pokemon.find((p) => p.id === setup.pokemonId) || null : null;
     const initialHp = poke ? normalizePositiveInt(poke.hp, DEFAULT_HP) : DEFAULT_HP;
-    const cards = setup.moveIds
+    const moveIds = Array.isArray(setup?.moveIds) ? setup.moveIds : [];
+    const cards = moveIds
       .map((moveId) => catalog.moves.find((m) => m.id === moveId))
       .filter(Boolean)
-      .map((m, idx) => makeBattleCard(m, `p1-init-${idx}`));
+      .map((m, idx) => makeBattleCard(m, `${playerKey}-init-${idx}`));
 
+    const resolvedName = poke ? poke.name : playerKey === "p2" ? "相手" : "自分";
     return {
-      name: poke ? poke.name : "自分",
+      name: resolvedName,
+      startName: resolvedName,
       pokemonId: poke ? poke.id : null,
       pokemonImage: poke ? poke.image : "",
       initialHp,
@@ -168,9 +217,13 @@
     };
   }
 
+  function buildMyBattleStateFromSetup(catalog, setup) {
+    return buildBattlePlayerFromSetup(catalog, setup, "p1");
+  }
+
   function buildDefaultOpponentState(initialHp = DEFAULT_HP) {
     const hp = normalizePositiveInt(initialHp, DEFAULT_HP);
-    return { name: "相手", initialHp: hp, hp };
+    return { name: "相手", startName: "相手", pokemonId: null, pokemonImage: "", initialHp: hp, hp, cards: [] };
   }
 
   function buildDefaultState(catalogInput) {
@@ -184,17 +237,93 @@
         .slice(0, MAX_MOVES)
         .map((m) => m.id)
     };
+    const setupP2 = {
+      pokemonId: null,
+      moveIds: []
+    };
+    const setup2on2 = [
+      {
+        pokemonId: firstPoke ? firstPoke.id : null,
+        moveIds: catalog.moves
+          .filter((m) => isMoveUsableByPokemon(m, firstPoke))
+          .slice(0, MAX_MOVES)
+          .map((m) => m.id)
+      },
+      {
+        pokemonId: null,
+        moveIds: []
+      }
+    ];
 
     return {
       catalog,
       setup,
+      setupP2,
+      setup2on2,
+      history: [],
       battle: {
         firstPlayer: "p1",
         standby: false,
+        opponentFlipped: true,
+        historyRecorded: false,
         p1: buildMyBattleStateFromSetup(catalog, setup),
         p2: buildDefaultOpponentState(DEFAULT_HP)
+      },
+      battle2on2: {
+        p1: [
+          buildBattlePlayerFromSetup(catalog, setup2on2[0], "p1-0"),
+          buildBattlePlayerFromSetup(catalog, setup2on2[1], "p1-1")
+        ],
+        p2: [
+          buildDefaultOpponentState(DEFAULT_HP),
+          buildDefaultOpponentState(DEFAULT_HP)
+        ]
       }
     };
+  }
+
+  function hydrateBattlePlayer(raw, catalog, fallbackPlayer, idPrefix, defaultName) {
+    if (!raw || typeof raw !== "object") return fallbackPlayer;
+    const initialHp = normalizePositiveInt(raw.initialHp, DEFAULT_HP);
+    const hp = Number.isFinite(Number(raw.hp)) ? Math.max(0, Math.floor(Number(raw.hp))) : initialHp;
+    const matchedPoke = raw.pokemonId ? catalog.pokemon.find((pk) => pk.id === raw.pokemonId) : null;
+    const rawCards = Array.isArray(raw.cards) ? raw.cards : [];
+    const name = typeof raw.name === "string" ? raw.name : defaultName;
+    return {
+      name,
+      startName: typeof raw.startName === "string" && raw.startName ? raw.startName : name,
+      pokemonId: raw.pokemonId || null,
+      pokemonImage: matchedPoke ? matchedPoke.image : String(raw.pokemonImage || ""),
+      initialHp,
+      hp,
+      cards: rawCards.map((c, idx) => {
+        const matchedMove = c.catalogMoveId ? catalog.moves.find((m) => m.id === c.catalogMoveId) : null;
+        return {
+          id: String(c.id || `${idPrefix}-card-${idx}`),
+          catalogMoveId: c.catalogMoveId || null,
+          name: matchedMove ? matchedMove.name : String(c.name || `わざ ${idx + 1}`),
+          image: matchedMove ? matchedMove.image : String(c.image || ""),
+          note: matchedMove ? matchedMove.note : String(c.note || ""),
+          used: Boolean(c.used),
+          sealed: Boolean(c.sealed)
+        };
+      })
+    };
+  }
+
+  function normalizeHistoryList(rawList) {
+    if (!Array.isArray(rawList)) return [];
+    return rawList
+      .filter((item) => item && typeof item === "object")
+      .map((item, idx) => ({
+        id: String(item.id || `hist-${idx}`),
+        firstPlayer: item.firstPlayer === "p2" ? "p2" : "p1",
+        result: item.result === "lose" ? "lose" : "win",
+        p1StartName: String(item.p1StartName || item.p1EndName || "自分"),
+        p1EndName: String(item.p1EndName || item.p1StartName || "自分"),
+        p2StartName: String(item.p2StartName || item.p2EndName || "相手"),
+        p2EndName: String(item.p2EndName || item.p2StartName || "相手")
+      }));
   }
 
   function loadState(jsonCatalog) {
@@ -215,51 +344,84 @@
         : fallback.setup.moveIds;
       const setup = { pokemonId: validPokeId, moveIds: validMoveIds };
 
-      const b1 = parsed?.battle?.p1;
-      const p1 =
-        b1 && Array.isArray(b1.cards)
-          ? (() => {
-              const initialHp = normalizePositiveInt(b1.initialHp, DEFAULT_HP);
-              const hp = Number.isFinite(Number(b1.hp)) ? Math.max(0, Math.floor(Number(b1.hp))) : initialHp;
-              const matchedPoke = b1.pokemonId
-                ? catalog.pokemon.find((pk) => pk.id === b1.pokemonId)
-                : null;
-              return {
-                name: typeof b1.name === "string" ? b1.name : "自分",
-                pokemonId: b1.pokemonId || null,
-                pokemonImage: matchedPoke ? matchedPoke.image : String(b1.pokemonImage || ""),
-                initialHp,
-                hp,
-                cards: b1.cards.map((c, idx) => {
-                  const matchedMove = c.catalogMoveId
-                    ? catalog.moves.find((m) => m.id === c.catalogMoveId)
-                    : null;
-                  return {
-                    id: String(c.id || `p1-card-${idx}`),
-                    catalogMoveId: c.catalogMoveId || null,
-                    name: matchedMove ? matchedMove.name : String(c.name || `わざ ${idx + 1}`),
-                    image: matchedMove ? matchedMove.image : String(c.image || ""),
-                    note: matchedMove ? matchedMove.note : String(c.note || ""),
-                    used: Boolean(c.used),
-                    sealed: Boolean(c.sealed)
-                  };
-                })
-              };
-            })()
-          : buildMyBattleStateFromSetup(catalog, setup);
+      const s2Src = parsed?.setupP2;
+      const validP2PokeId =
+        s2Src?.pokemonId && catalog.pokemon.some((pk) => pk.id === s2Src.pokemonId && pk.selectableAtStart !== false)
+          ? s2Src.pokemonId
+          : null;
+      const validP2MoveIds = Array.isArray(s2Src?.moveIds)
+        ? s2Src.moveIds.filter((id) => catalog.moves.some((m) => m.id === id)).slice(0, MAX_MOVES)
+        : [];
+      const setupP2 = { pokemonId: validP2PokeId, moveIds: validP2MoveIds };
 
-      const b2 = parsed?.battle?.p2;
-      const p2 = b2
-        ? (() => {
-            const initialHp = normalizePositiveInt(b2.initialHp, DEFAULT_HP);
-            const hp = Number.isFinite(Number(b2.hp)) ? Math.max(0, Math.floor(Number(b2.hp))) : initialHp;
-            return { name: "相手", initialHp, hp };
-          })()
-        : buildDefaultOpponentState(DEFAULT_HP);
+      const raw2on2 = Array.isArray(parsed?.setup2on2) ? parsed.setup2on2 : [];
+      const setup2on2 = [0, 1].map((idx) => {
+        const src = raw2on2[idx];
+        const pid =
+          src?.pokemonId && catalog.pokemon.some((pk) => pk.id === src.pokemonId && pk.selectableAtStart !== false)
+            ? src.pokemonId
+            : idx === 0
+              ? fallback.setup2on2[0].pokemonId
+              : null;
+        const mids = Array.isArray(src?.moveIds)
+          ? src.moveIds.filter((id) => catalog.moves.some((m) => m.id === id)).slice(0, MAX_MOVES)
+          : idx === 0
+            ? fallback.setup2on2[0].moveIds
+            : [];
+        return { pokemonId: pid, moveIds: mids };
+      });
+
+      const p1 = hydrateBattlePlayer(
+        parsed?.battle?.p1,
+        catalog,
+        buildMyBattleStateFromSetup(catalog, setup),
+        "p1",
+        "自分"
+      );
+      const p2 = hydrateBattlePlayer(
+        parsed?.battle?.p2,
+        catalog,
+        buildDefaultOpponentState(DEFAULT_HP),
+        "p2",
+        "相手"
+      );
+
+      const b2on2 = parsed?.battle2on2;
+      const battle2on2 = {
+        p1: [0, 1].map((idx) =>
+          hydrateBattlePlayer(
+            b2on2?.p1?.[idx],
+            catalog,
+            buildBattlePlayerFromSetup(catalog, setup2on2[idx], `p1-${idx}`),
+            `p1-${idx}`,
+            `${idx + 1}体目`
+          )
+        ),
+        p2: [0, 1].map((idx) =>
+          hydrateBattlePlayer(
+            b2on2?.p2?.[idx],
+            catalog,
+            buildDefaultOpponentState(DEFAULT_HP),
+            `p2-${idx}`,
+            `相手${idx + 1}`
+          )
+        )
+      };
 
       const firstPlayer = parsed?.battle?.firstPlayer === "p2" ? "p2" : "p1";
       const standby = Boolean(parsed?.battle?.standby);
-      return { catalog, setup, battle: { firstPlayer, standby, p1, p2 } };
+      const opponentFlipped = parsed?.battle?.opponentFlipped !== false;
+      const historyRecorded = Boolean(parsed?.battle?.historyRecorded);
+      const history = normalizeHistoryList(parsed?.history);
+      return {
+        catalog,
+        setup,
+        setupP2,
+        setup2on2,
+        history,
+        battle: { firstPlayer, standby, opponentFlipped, historyRecorded, p1, p2 },
+        battle2on2
+      };
     } catch {
       return buildDefaultState(jsonCatalog);
     }
@@ -271,7 +433,11 @@
         STORAGE_KEY,
         JSON.stringify({
           setup: state.setup,
-          battle: state.battle
+          setupP2: state.setupP2,
+          setup2on2: state.setup2on2,
+          history: state.history,
+          battle: state.battle,
+          battle2on2: state.battle2on2
         })
       );
     } catch {
@@ -409,30 +575,136 @@
   }
 
   // =========================================================================
-  // View Switching & Turn Order
+  // View Switching & Mode Selection
   // =========================================================================
-  function switchView(viewName) {
-    activeView = viewName === "battle" ? "battle" : "setup";
-    const isSetup = activeView === "setup";
+  function selectMode(modeName) {
+    if (modeName !== "normal" && modeName !== "both" && modeName !== "2on2") return;
+    activeMode = modeName;
+    setupPlayer = "p1";
+    battleCardsPlayer = "p1";
+    midBattleOpponentEdit = false;
+    setupStep = "pokemon";
+    switchView("setup");
+  }
 
+  function selectSetupPlayer(playerKey) {
+    setupPlayer = playerKey === "p2" && hasDualSetupTabs() ? "p2" : "p1";
+    setupStep = "pokemon";
+    renderSetupView();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function openOpponentSetupMidBattle() {
+    if (!isBothMode()) return;
+    midBattleOpponentEdit = true;
+    setupPlayer = "p2";
+    setupStep = "pokemon";
+    switchView("setup");
+  }
+
+  function applyOpponentSetupMidBattle() {
+    const prevP2 = state.battle.p2;
+    const nextP2 = buildBattlePlayerFromSetup(state.catalog, state.setupP2, "p2");
+    // Preserve current damage taken if opponent already took damage
+    const damageTaken = Math.max(0, prevP2.initialHp - prevP2.hp);
+    nextP2.hp = Math.max(0, nextP2.initialHp - damageTaken);
+    state.battle.p2 = nextP2;
+    midBattleOpponentEdit = false;
+    battleCardsPlayer = "p2";
+    saveState();
+    switchView("battle");
+  }
+
+  function switchView(viewName) {
+    if (viewName === "home") activeView = "home";
+    else if (viewName === "battle") activeView = "battle";
+    else activeView = "setup";
+
+    if (activeView !== "setup") midBattleOpponentEdit = false;
+    if (!hasDualSetupTabs()) {
+      setupPlayer = "p1";
+      battleCardsPlayer = "p1";
+    }
+
+    const isHome = activeView === "home";
+    const isSetup = activeView === "setup";
+    const isBattle = activeView === "battle";
+
+    const headerEl = document.getElementById("app-header");
+    if (headerEl) headerEl.hidden = isHome;
+
+    const homeEl = document.getElementById("view-home");
+    if (homeEl) homeEl.hidden = !isHome;
     document.getElementById("view-setup").hidden = !isSetup;
-    document.getElementById("view-battle").hidden = isSetup;
+    document.getElementById("view-battle").hidden = !isBattle;
 
     const tabSetup = document.getElementById("tab-setup");
     const tabBattle = document.getElementById("tab-battle");
     tabSetup.classList.toggle("is-active", isSetup);
     tabSetup.setAttribute("aria-selected", String(isSetup));
-    tabBattle.classList.toggle("is-active", !isSetup);
-    tabBattle.setAttribute("aria-selected", String(!isSetup));
+    tabBattle.classList.toggle("is-active", isBattle);
+    tabBattle.setAttribute("aria-selected", String(isBattle));
 
+    if (isHome) {
+      closeTurnRoulette();
+      renderHomeHistoryCount();
+      return;
+    }
     if (isSetup) renderSetupView();
     else renderBattleView();
   }
 
+  function handleSetupReadyClick() {
+    if (midBattleOpponentEdit && isBothMode()) {
+      applyOpponentSetupMidBattle();
+      return;
+    }
+    if (isBothMode()) {
+      if (setupPlayer === "p1" && !state.setupP2.pokemonId) {
+        selectSetupPlayer("p2");
+        return;
+      }
+      if (setupPlayer === "p2" && !state.setup.pokemonId) {
+        selectSetupPlayer("p1");
+        return;
+      }
+    }
+    if (is2on2Mode()) {
+      if (setupPlayer === "p1" && !state.setup2on2[1].pokemonId) {
+        selectSetupPlayer("p2");
+        return;
+      }
+      if (setupPlayer === "p2" && !state.setup2on2[0].pokemonId) {
+        selectSetupPlayer("p1");
+        return;
+      }
+    }
+    startBattleFromSetup();
+  }
+
   function startBattleFromSetup() {
-    state.battle.p1 = buildMyBattleStateFromSetup(state.catalog, state.setup);
-    state.battle.p2 = buildDefaultOpponentState(DEFAULT_HP);
+    if (midBattleOpponentEdit && isBothMode()) {
+      applyOpponentSetupMidBattle();
+      return;
+    }
+    if (is2on2Mode()) {
+      state.battle2on2.p1 = [
+        buildBattlePlayerFromSetup(state.catalog, state.setup2on2[0], "p1-0"),
+        buildBattlePlayerFromSetup(state.catalog, state.setup2on2[1], "p1-1")
+      ];
+      state.battle2on2.p2 = [
+        buildDefaultOpponentState(DEFAULT_HP),
+        buildDefaultOpponentState(DEFAULT_HP)
+      ];
+    } else {
+      state.battle.p1 = buildBattlePlayerFromSetup(state.catalog, state.setup, "p1");
+      state.battle.p2 = isBothMode()
+        ? buildBattlePlayerFromSetup(state.catalog, state.setupP2, "p2")
+        : buildDefaultOpponentState(DEFAULT_HP);
+    }
     state.battle.standby = false;
+    state.battle.historyRecorded = false;
+    battleCardsPlayer = "p1";
     saveState();
     switchView("battle");
   }
@@ -540,25 +812,68 @@
   function renderTurnBadges({ animate = false } = {}) {
     const first = state.battle.firstPlayer || "p1";
     for (const key of ["p1", "p2"]) {
-      const sideEl = getBattlePanel(key);
-      if (!sideEl) continue;
-      const badge = sideEl.querySelector('[data-role="turn-badge"]');
-      const isFirst = first === key;
-      if (badge) {
-        badge.textContent = isFirst ? "先行" : "後攻";
-        badge.classList.toggle("is-first", isFirst);
-        badge.classList.remove("is-first-flash");
-        if (animate && isFirst) restartAnimation(badge, "is-first-flash");
-      }
-      sideEl.classList.remove("is-turn-flash");
-      if (animate && isFirst) restartAnimation(sideEl, "is-turn-flash");
+      document.querySelectorAll(`.score-side[data-player="${key}"]`).forEach((sideEl) => {
+        const badge = sideEl.querySelector('[data-role="turn-badge"]');
+        const isFirst = first === key;
+        if (badge) {
+          badge.textContent = isFirst ? "先行" : "後攻";
+          badge.classList.toggle("is-first", isFirst);
+          badge.classList.remove("is-first-flash");
+          if (animate && isFirst) restartAnimation(badge, "is-first-flash");
+        }
+        sideEl.classList.remove("is-turn-flash");
+        if (animate && isFirst) restartAnimation(sideEl, "is-turn-flash");
+      });
     }
   }
 
   // =========================================================================
-  // Setup Screen (2-Step Wizard: Pokemon -> Move Cards)
+  // Setup Screen (2-Step Wizard: Pokemon -> Move Cards, Supports P1 & P2)
   // =========================================================================
+  function renderSetupPlayerTabs() {
+    const bar = document.getElementById("setup-player-bar");
+    if (!bar) return;
+    const showTabs = hasDualSetupTabs();
+    bar.hidden = !showTabs;
+    if (!showTabs) return;
+
+    const twoMode = is2on2Mode();
+    const label1 = document.getElementById("setup-tab-p1-label");
+    const label2 = document.getElementById("setup-tab-p2-label");
+    if (label1) label1.textContent = twoMode ? "1体目" : "自分";
+    if (label2) label2.textContent = twoMode ? "2体目" : "相手（任意）";
+
+    document.querySelectorAll("#setup-player-tabs .player-switch-tab").forEach((tab) => {
+      const isActive = tab.dataset.setupPlayer === setupPlayer;
+      tab.classList.toggle("is-active", isActive);
+      tab.setAttribute("aria-selected", String(isActive));
+    });
+
+    const s1 = getSetupFor("p1");
+    const s2 = getSetupFor("p2");
+    const p1Poke = findPokemonById(s1.pokemonId);
+    const p2Poke = findPokemonById(s2.pokemonId);
+    const p1Sub = document.getElementById("setup-tab-p1-sub");
+    const p2Sub = document.getElementById("setup-tab-p2-sub");
+    if (p1Sub) p1Sub.textContent = p1Poke ? `${p1Poke.name} (${s1.moveIds.length}枚)` : "未選択";
+    if (p2Sub) {
+      p2Sub.textContent = p2Poke
+        ? `${p2Poke.name} (${s2.moveIds.length}枚)`
+        : s2.moveIds.length > 0
+          ? `技 ${s2.moveIds.length}枚`
+          : twoMode
+            ? "未選択"
+            : "未設定";
+    }
+
+    const quickBtn = document.getElementById("btn-setup-quick-battle");
+    if (quickBtn) {
+      quickBtn.textContent = midBattleOpponentEdit ? "対戦へ反映" : "対戦へ ▶";
+    }
+  }
+
   function renderSetupView() {
+    renderSetupPlayerTabs();
     renderSetupSummary();
     renderSetupStep();
     renderSetupPokemonGrid();
@@ -573,6 +888,7 @@
   function goToSetupStep(step) {
     setupStep = step === "moves" ? "moves" : "pokemon";
     renderSetupStep();
+    renderSetupPlayerTabs();
     renderSetupSummary();
     if (setupStep === "moves") renderSetupMovesGrid();
     else renderSetupPokemonGrid();
@@ -580,9 +896,18 @@
   }
 
   function renderSetupSummary() {
-    const poke = findPokemonById(state.setup.pokemonId);
-    const pokeName = poke ? poke.name : "ポケモン未選択";
-    const moveCount = state.setup.moveIds.length;
+    const currentSetup = getSetupFor(setupPlayer);
+    const isP2 = setupPlayer === "p2";
+    const twoMode = is2on2Mode();
+    const poke = findPokemonById(currentSetup.pokemonId);
+    const pokeName = poke
+      ? poke.name
+      : twoMode
+        ? `${isP2 ? "2体目" : "1体目"} 未選択`
+        : isP2
+          ? "相手ポケモン未設定"
+          : "ポケモン未選択";
+    const moveCount = currentSetup.moveIds.length;
 
     document.getElementById("setup-poke-name").textContent = pokeName;
     document.getElementById("setup-hp").textContent = `HP ${poke ? poke.hp : DEFAULT_HP}`;
@@ -590,12 +915,24 @@
     document.getElementById("setup-moves-poke-name").textContent = pokeName;
     document.getElementById("setup-moves-selected-pill").textContent = `選択中: ${moveCount} / ${MAX_MOVES}枚`;
 
-    renderAvatarInto(document.getElementById("setup-avatar"), poke?.image || "", poke?.name || "自分");
-    renderAvatarInto(document.getElementById("setup-moves-avatar"), poke?.image || "", poke?.name || "自分");
+    const clearOppBtn = document.getElementById("btn-clear-opponent-poke");
+    if (clearOppBtn) {
+      clearOppBtn.hidden = !(isBothMode() && isP2 && Boolean(currentSetup.pokemonId));
+    }
+
+    const startBtn = document.getElementById("btn-start-battle");
+    if (startBtn) {
+      startBtn.textContent = midBattleOpponentEdit ? "対戦へ反映" : "準備完了";
+    }
+
+    const fallbackLabel = twoMode ? (isP2 ? "2体目" : "1体目") : isP2 ? "相手" : "自分";
+    renderAvatarInto(document.getElementById("setup-avatar"), poke?.image || "", poke?.name || fallbackLabel);
+    renderAvatarInto(document.getElementById("setup-moves-avatar"), poke?.image || "", poke?.name || fallbackLabel);
   }
 
   function renderSetupPokemonGrid() {
     const gridEl = document.getElementById("setup-pokemon-grid");
+    const currentSetup = getSetupFor(setupPlayer);
     const query = pokemonSearchQuery.trim().toLowerCase();
     const list = state.catalog.pokemon.filter((poke) => {
       if (poke.selectableAtStart === false) return false;
@@ -620,13 +957,13 @@
     list.forEach((poke) => {
       const cardEl = document.createElement("article");
       cardEl.className = "pokemon-card is-image-only";
-      if (poke.id === state.setup.pokemonId) cardEl.classList.add("is-selected");
+      if (poke.id === currentSetup.pokemonId) cardEl.classList.add("is-selected");
       cardEl.title = `${poke.name}（HP ${poke.hp}）`;
       cardEl.setAttribute("aria-label", poke.name);
 
       cardEl.addEventListener("click", () => {
-        state.setup.pokemonId = poke.id;
-        state.setup.moveIds = state.setup.moveIds.filter((moveId) => {
+        currentSetup.pokemonId = poke.id;
+        currentSetup.moveIds = currentSetup.moveIds.filter((moveId) => {
           const move = findMoveById(moveId);
           return move ? isMoveUsableByPokemon(move, poke) : false;
         });
@@ -656,7 +993,8 @@
 
   function renderSetupMovesGrid() {
     const gridEl = document.getElementById("setup-moves-grid");
-    const selectedPoke = findPokemonById(state.setup.pokemonId);
+    const currentSetup = getSetupFor(setupPlayer);
+    const selectedPoke = findPokemonById(currentSetup.pokemonId);
 
     const list = selectedPoke
       ? state.catalog.moves.filter((m) => isMoveUsableByPokemon(m, selectedPoke))
@@ -672,7 +1010,7 @@
     }
 
     list.forEach((move) => {
-      const selectedIdx = state.setup.moveIds.indexOf(move.id);
+      const selectedIdx = currentSetup.moveIds.indexOf(move.id);
       const isSelected = selectedIdx !== -1;
 
       gridEl.appendChild(
@@ -681,7 +1019,7 @@
           badgeText: isSelected ? `✓ #${selectedIdx + 1}` : "",
           showNote: true,
           onClick: () => {
-            const arr = state.setup.moveIds;
+            const arr = currentSetup.moveIds;
             const pos = arr.indexOf(move.id);
             if (pos === -1) {
               if (arr.length >= MAX_MOVES) {
@@ -693,6 +1031,7 @@
               arr.splice(pos, 1);
             }
             saveState();
+            renderSetupPlayerTabs();
             renderSetupSummary();
             renderSetupMovesGrid();
           }
@@ -705,24 +1044,29 @@
   // Battle Screen: HP Logic & Animations (No Upper Cap on Healing)
   // =========================================================================
   function getBattlePanel(playerKey) {
-    return document.querySelector(`.score-side[data-player="${playerKey}"]`);
+    return document.querySelector(`#top-scoreboard .score-side[data-player="${playerKey}"]`);
   }
 
-  function playHpEffect(playerKey, fromHp, toHp, { isEvolution = false } = {}) {
-    const panel = getBattlePanel(playerKey);
-    if (!panel) return;
+  function get2on2UnitCard(side, index) {
+    return document.querySelector(
+      `#top-scoreboard-2on2 .unit-2on2-card[data-unit-side="${side}"][data-unit-index="${index}"]`
+    );
+  }
 
-    const hpEl = panel.querySelector('[data-role="hp-current"]');
-    const floatEl = panel.querySelector('[data-role="hp-delta-float"]');
+  function playHpEffectOnContainer(containerEl, frameKey, fromHp, toHp, { isEvolution = false } = {}) {
+    if (!containerEl) return;
+
+    const hpEl = containerEl.querySelector('[data-role="hp-current"]');
+    const floatEl = containerEl.querySelector('[data-role="hp-delta-float"]');
     const diff = toHp - fromHp;
 
-    if (hpAnimFrames[playerKey]) {
-      cancelAnimationFrame(hpAnimFrames[playerKey]);
-      hpAnimFrames[playerKey] = null;
+    if (hpAnimFrames[frameKey]) {
+      cancelAnimationFrame(hpAnimFrames[frameKey]);
+      hpAnimFrames[frameKey] = null;
     }
 
     if (isEvolution) {
-      restartAnimation(panel, "is-evolving");
+      restartAnimation(containerEl, "is-evolving");
     }
 
     if (floatEl && diff !== 0) {
@@ -751,14 +1095,52 @@
         const eased = 1 - Math.pow(1 - t, 3);
         hpEl.textContent = String(Math.round(fromHp + diff * eased));
         if (t < 1) {
-          hpAnimFrames[playerKey] = requestAnimationFrame(step);
+          hpAnimFrames[frameKey] = requestAnimationFrame(step);
         } else {
           hpEl.textContent = String(toHp);
-          hpAnimFrames[playerKey] = null;
+          hpAnimFrames[frameKey] = null;
         }
       };
-      hpAnimFrames[playerKey] = requestAnimationFrame(step);
+      hpAnimFrames[frameKey] = requestAnimationFrame(step);
     }
+  }
+
+  function playHpEffect(playerKey, fromHp, toHp, opts = {}) {
+    playHpEffectOnContainer(getBattlePanel(playerKey), playerKey, fromHp, toHp, opts);
+  }
+
+  function change2on2Hp(side, index, delta) {
+    const unit = state.battle2on2?.[side]?.[index];
+    if (!unit) return;
+    const amount = Math.trunc(Number(delta));
+    if (!Number.isFinite(amount) || amount === 0) return;
+
+    const prevHp = unit.hp;
+    const nextHp = Math.max(0, prevHp + amount);
+    if (nextHp === prevHp) return;
+
+    unit.hp = nextHp;
+    saveState();
+    render2on2Scoreboard();
+    playHpEffectOnContainer(get2on2UnitCard(side, index), `${side}-${index}`, prevHp, nextHp);
+  }
+
+  function evolve2on2OpponentHp(index, nextInitial) {
+    const opp = state.battle2on2?.p2?.[index];
+    if (!opp) return;
+    const normalized = normalizePositiveInt(nextInitial, opp.initialHp);
+    const diff = normalized - opp.initialHp;
+    if (diff === 0) return;
+
+    const prevHp = opp.hp;
+    const nextHp = Math.max(0, prevHp + diff);
+    opp.initialHp = normalized;
+    opp.hp = nextHp;
+    saveState();
+    render2on2Scoreboard();
+    playHpEffectOnContainer(get2on2UnitCard("p2", index), `p2-${index}`, prevHp, nextHp, {
+      isEvolution: diff > 0
+    });
   }
 
   function changeHp(playerKey, delta) {
@@ -792,37 +1174,162 @@
   }
 
   // =========================================================================
-  // Battle Screen: Move Card 1-Tap Use / Restore / Seal
+  // Battle Screen: Move Card 1-Tap Use / Restore / Seal (P1, P2, & 2on2)
   // =========================================================================
-  function updateMyBattleCard(cardId, mutator) {
-    const card = state.battle.p1.cards.find((c) => c.id === cardId);
+  function getActiveBattleCardsPlayerKey() {
+    return hasDualSetupTabs() && battleCardsPlayer === "p2" ? "p2" : "p1";
+  }
+
+  function getActiveBattleCardsOwner() {
+    if (is2on2Mode()) {
+      return state.battle2on2.p1[getActive2on2UnitIndex()];
+    }
+    return state.battle[getActiveBattleCardsPlayerKey()];
+  }
+
+  function updateActiveBattleCard(cardId, mutator) {
+    const owner = getActiveBattleCardsOwner();
+    if (!owner || !Array.isArray(owner.cards)) return;
+    const card = owner.cards.find((c) => c.id === cardId);
     if (!card) return;
     if (mutator(card) === false) return;
     saveState();
-    renderMyBattleCards();
+    renderBattleCards();
   }
 
   function unsealAllBattleCards() {
-    if (!state.battle.p1.cards.some((c) => c.sealed)) return;
-    state.battle.p1.cards.forEach((c) => {
+    const owner = getActiveBattleCardsOwner();
+    const cards = owner?.cards || [];
+    if (!cards.some((c) => c.sealed)) return;
+    cards.forEach((c) => {
       c.sealed = false;
     });
     saveState();
-    renderMyBattleCards();
+    renderBattleCards();
   }
 
   function restoreAllBattleCards() {
-    if (!state.battle.p1.cards.some((c) => c.used)) return;
-    state.battle.p1.cards.forEach((c) => {
+    const owner = getActiveBattleCardsOwner();
+    const cards = owner?.cards || [];
+    if (!cards.some((c) => c.used)) return;
+    cards.forEach((c) => {
       c.used = false;
     });
     saveState();
-    renderMyBattleCards();
+    renderBattleCards();
   }
 
   // =========================================================================
   // Battle Screen Rendering
   // =========================================================================
+  function toggleOpponentFlip() {
+    state.battle.opponentFlipped = !state.battle.opponentFlipped;
+    saveState();
+    renderOpponentOrientation();
+  }
+
+  function renderOpponentOrientation() {
+    const isFlipped = state.battle.opponentFlipped !== false;
+    document.querySelectorAll('.score-side[data-player="p2"]').forEach((p2Panel) => {
+      p2Panel.querySelectorAll(".score-hp-center").forEach((el) => {
+        el.classList.toggle("is-flipped", isFlipped);
+      });
+      const turnBadge = p2Panel.querySelector('[data-role="turn-badge"]');
+      if (turnBadge) turnBadge.classList.toggle("is-flipped", isFlipped);
+
+      const flipBtn = p2Panel.querySelector('[data-action="toggle-opponent-flip"]');
+      if (flipBtn) {
+        flipBtn.classList.toggle("is-active", isFlipped);
+        flipBtn.setAttribute("aria-pressed", String(isFlipped));
+        flipBtn.title = isFlipped
+          ? "相手HP：反転中（タップで正方向へ）"
+          : "相手HP：正方向（タップで反転へ）";
+      }
+    });
+  }
+
+  function render2on2Scoreboard() {
+    const activeIdx = getActive2on2UnitIndex();
+
+    [0, 1].forEach((idx) => {
+      const unit = state.battle2on2.p1[idx];
+      const cardEl = get2on2UnitCard("p1", idx);
+      if (!unit || !cardEl) return;
+
+      cardEl.classList.toggle("is-active", idx === activeIdx);
+      cardEl.classList.toggle("is-zero", unit.hp === 0);
+
+      const avatarBtn = cardEl.querySelector('[data-role="unit-avatar"]');
+      if (avatarBtn) {
+        avatarBtn.dataset.zoomUrl = unit.pokemonImage || "";
+        renderAvatarInto(avatarBtn, unit.pokemonImage, unit.name || `${idx + 1}体目`, 2);
+      }
+      const nameEl = cardEl.querySelector('[data-role="unit-name"]');
+      if (nameEl) nameEl.textContent = unit.pokemonId ? unit.name : `${idx + 1}体目`;
+
+      const evoBtn = cardEl.querySelector('[data-action="unit-evolve"]');
+      const nextEvo = getNextEvolutionPokemon(unit.pokemonId);
+      if (evoBtn) {
+        evoBtn.hidden = !nextEvo;
+        if (nextEvo) evoBtn.title = `${nextEvo.name} に進化する`;
+      }
+
+      const hpEl = cardEl.querySelector('[data-role="hp-current"]');
+      if (hpEl) {
+        hpEl.textContent = String(unit.hp);
+        hpEl.classList.toggle("is-zero", unit.hp === 0);
+        hpEl.classList.toggle("is-overhealed", unit.hp > unit.initialHp);
+      }
+      const statusEl = cardEl.querySelector('[data-role="hp-status"]');
+      if (statusEl) {
+        statusEl.className = "score-hp-badge";
+        if (unit.hp === 0) {
+          statusEl.textContent = "ひんし";
+          statusEl.classList.add("ko");
+          statusEl.hidden = false;
+        } else {
+          statusEl.hidden = true;
+        }
+      }
+    });
+
+    [0, 1].forEach((idx) => {
+      const opp = state.battle2on2.p2[idx];
+      const cardEl = get2on2UnitCard("p2", idx);
+      if (!opp || !cardEl) return;
+
+      cardEl.classList.toggle("is-zero", opp.hp === 0);
+
+      const stageTag = cardEl.querySelector('[data-role="opp-stage-tag"]');
+      if (stageTag) stageTag.textContent = `相手${idx + 1} (${opp.initialHp})`;
+
+      const evoBtn = cardEl.querySelector('[data-action="unit-opp-evolve"]');
+      if (evoBtn) {
+        const canEvolve = opp.initialHp < 180;
+        evoBtn.disabled = !canEvolve;
+        evoBtn.textContent = canEvolve ? "進化" : "進化済";
+      }
+
+      const hpEl = cardEl.querySelector('[data-role="hp-current"]');
+      if (hpEl) {
+        hpEl.textContent = String(opp.hp);
+        hpEl.classList.toggle("is-zero", opp.hp === 0);
+        hpEl.classList.toggle("is-overhealed", opp.hp > opp.initialHp);
+      }
+      const statusEl = cardEl.querySelector('[data-role="hp-status"]');
+      if (statusEl) {
+        statusEl.className = "score-hp-badge";
+        if (opp.hp === 0) {
+          statusEl.textContent = "ひんし";
+          statusEl.classList.add("ko");
+          statusEl.hidden = false;
+        } else {
+          statusEl.hidden = true;
+        }
+      }
+    });
+  }
+
   function renderBattleView() {
     const isStandby = Boolean(state.battle.standby);
     const standbyEl = document.getElementById("battle-standby");
@@ -832,37 +1339,88 @@
 
     const metaPill = document.getElementById("standby-meta-pill");
     if (metaPill) {
-      metaPill.textContent = `技カード ${state.battle.p1.cards.length}枚セット済み`;
+      if (is2on2Mode()) {
+        const total2on2 =
+          (state.battle2on2.p1[0]?.cards?.length || 0) + (state.battle2on2.p1[1]?.cards?.length || 0);
+        metaPill.textContent = `2体合計 ${total2on2}枚セット済み`;
+      } else {
+        metaPill.textContent = `技カード ${state.battle.p1.cards.length}枚セット済み`;
+      }
     }
     if (isStandby) return;
 
+    const twoMode = is2on2Mode();
+    const sb1v1 = document.getElementById("top-scoreboard");
+    const sb2on2 = document.getElementById("top-scoreboard-2on2");
+    if (sb1v1) sb1v1.hidden = twoMode;
+    if (sb2on2) sb2on2.hidden = !twoMode;
+
+    renderOpponentOrientation();
     renderTurnBadges();
-    renderMyBattleHeader();
-    renderBattleHp("p1");
-    renderBattleHp("p2");
-    renderMyBattleCards();
+    if (twoMode) {
+      render2on2Scoreboard();
+    } else {
+      renderBattleHeader("p1");
+      renderBattleHeader("p2");
+      renderBattleHp("p1");
+      renderBattleHp("p2");
+    }
+    renderKoRecordBar();
+    renderBattleCards();
   }
 
-  function renderMyBattleHeader() {
-    const panel = getBattlePanel("p1");
-    const player = state.battle.p1;
+  function renderBattleHeader(playerKey) {
+    const panel = getBattlePanel(playerKey);
+    const player = state.battle[playerKey];
+    if (!panel || !player) return;
 
-    const nameLabel = panel.querySelector('[data-role="player-name-label"]');
-    if (nameLabel) nameLabel.textContent = player.name;
+    if (playerKey === "p1") {
+      const nameLabel = panel.querySelector('[data-role="player-name-label"]');
+      if (nameLabel) nameLabel.textContent = player.name;
 
-    const evolveBtn = panel.querySelector('[data-action="open-evolve"]');
-    const nextEvo = getNextEvolutionPokemon(player.pokemonId);
-    if (evolveBtn) {
-      evolveBtn.hidden = !nextEvo;
-      if (nextEvo) {
-        evolveBtn.textContent = "進化";
-        evolveBtn.title = `${nextEvo.name} に進化する`;
+      const evolveBtn = panel.querySelector('[data-action="open-evolve"]');
+      const nextEvo = getNextEvolutionPokemon(player.pokemonId);
+      if (evolveBtn) {
+        evolveBtn.hidden = !nextEvo;
+        if (nextEvo) {
+          evolveBtn.textContent = "進化";
+          evolveBtn.title = `${nextEvo.name} に進化する`;
+        }
       }
+
+      const avatarBtn = panel.querySelector('[data-role="poke-avatar"]');
+      avatarBtn.dataset.zoomUrl = player.pokemonImage || "";
+      renderAvatarInto(avatarBtn, player.pokemonImage, player.name, 2);
+      return;
     }
 
+    // p2 (Opponent)
+    const both = isBothMode();
+    const hasPoke = both && Boolean(player.pokemonId);
     const avatarBtn = panel.querySelector('[data-role="poke-avatar"]');
-    avatarBtn.dataset.zoomUrl = player.pokemonImage || "";
-    renderAvatarInto(avatarBtn, player.pokemonImage, player.name, 2);
+    const stageTag = panel.querySelector('[data-role="opp-stage-tag"]');
+    const nameLabel = panel.querySelector('[data-role="player-name-label"]');
+
+    if (avatarBtn) {
+      avatarBtn.hidden = !both;
+      avatarBtn.dataset.zoomUrl = hasPoke ? player.pokemonImage || "" : "";
+      if (both) {
+        if (hasPoke) {
+          avatarBtn.title = `${player.name} の画像を拡大表示`;
+          renderAvatarInto(avatarBtn, player.pokemonImage, player.name, 2);
+        } else {
+          avatarBtn.title = "相手のポケモンを設定する";
+          avatarBtn.textContent = "＋";
+        }
+      }
+    }
+    if (stageTag) {
+      stageTag.hidden = hasPoke;
+    }
+    if (nameLabel) {
+      nameLabel.hidden = !hasPoke;
+      if (hasPoke) nameLabel.textContent = player.name;
+    }
   }
 
   function renderBattleHp(playerKey) {
@@ -890,39 +1448,328 @@
       if (stageTag) stageTag.textContent = `基準${player.initialHp}`;
       const oppEvoBtn = panel.querySelector('[data-action="opponent-evolve"]');
       if (oppEvoBtn) {
-        const canEvolve = player.initialHp < 180;
-        oppEvoBtn.disabled = !canEvolve;
-        oppEvoBtn.textContent = canEvolve ? "進化" : "進化済";
+        if (isBothMode() && player.pokemonId) {
+          const nextEvo = getNextEvolutionPokemon(player.pokemonId);
+          oppEvoBtn.hidden = !nextEvo;
+          oppEvoBtn.disabled = false;
+          if (nextEvo) {
+            oppEvoBtn.textContent = "進化";
+            oppEvoBtn.title = `${nextEvo.name} に進化する`;
+          }
+        } else {
+          oppEvoBtn.hidden = false;
+          const canEvolve = player.initialHp < 180;
+          oppEvoBtn.disabled = !canEvolve;
+          oppEvoBtn.textContent = canEvolve ? "進化" : "進化済";
+          oppEvoBtn.title = "相手の基準HPを進化（+30）";
+        }
       }
+    }
+
+    renderKoRecordBar();
+  }
+
+  // =========================================================================
+  // VS Mode Battle History & Discord Emoji Export
+  // =========================================================================
+  function getPokemonEmojiByName(name) {
+    const normalized = EMOJI_NAME_ALIASES[name] || name;
+    const found = emojiCatalog.pokemon.find((p) => p.name === normalized);
+    return found ? found.emoji : `[${name}]`;
+  }
+
+  function formatHistoryDiscordLine(entry) {
+    const sym = emojiCatalog.symbols || {};
+    const firstSym = entry.firstPlayer === "p1" ? sym.first || "" : sym.second || "";
+    const secondSym = entry.firstPlayer === "p1" ? sym.second || "" : sym.first || "";
+    const resultSym =
+      entry.result === "win" ? sym["vs-win-lose"] || "◯vs✕" : sym["vs-lose-win"] || "✕vs◯";
+    const p1Emoji = getPokemonEmojiByName(entry.p1EndName);
+    const p2Emoji = getPokemonEmojiByName(entry.p2EndName);
+    return `${firstSym}${p1Emoji}${resultSym}${p2Emoji}${secondSym}`;
+  }
+
+  function formatPokemonEvolutionLabel(startName, endName) {
+    return startName && endName && startName !== endName ? `${startName} → ${endName}` : endName || startName;
+  }
+
+  async function copyTextToClipboard(text, successMsg) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(successMsg);
+    } catch {
+      showToast("コピーに失敗しました（テキストを選択してコピーしてください）");
     }
   }
 
-  function renderMyBattleCards() {
+  function renderHomeHistoryCount() {
+    const countEl = document.getElementById("home-history-count");
+    if (countEl) {
+      countEl.textContent = `${state?.history?.length || 0}件`;
+    }
+  }
+
+  function recordCurrentBattleToHistory(result) {
+    const p1 = state.battle.p1;
+    const p2 = state.battle.p2;
+    const entry = {
+      id: `hist-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`,
+      firstPlayer: state.battle.firstPlayer === "p2" ? "p2" : "p1",
+      result: result === "lose" ? "lose" : "win",
+      p1StartName: p1.startName || p1.name || "自分",
+      p1EndName: p1.name || "自分",
+      p2StartName: p2.startName || p2.name || "相手",
+      p2EndName: p2.name || "相手"
+    };
+    state.history.unshift(entry);
+    state.battle.historyRecorded = true;
+    saveState();
+    renderKoRecordBar();
+    renderHomeHistoryCount();
+    showToast("対戦履歴に記録しました");
+  }
+
+  function renderKoRecordBar() {
+    const bar = document.getElementById("ko-record-bar");
+    const labelEl = document.getElementById("ko-record-label");
+    const actionsEl = document.getElementById("ko-record-actions");
+    if (!bar || !labelEl || !actionsEl) return;
+
+    const p1Zero = state.battle.p1.hp === 0;
+    const p2Zero = state.battle.p2.hp === 0;
+    const shouldShow = isBothMode() && !state.battle.historyRecorded && (p1Zero || p2Zero);
+    bar.hidden = !shouldShow;
+    if (!shouldShow) return;
+
+    actionsEl.innerHTML = "";
+    if (p2Zero && !p1Zero) {
+      labelEl.textContent = "🏆 勝利！";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-ko-record";
+      btn.textContent = "📝 履歴に記録";
+      btn.addEventListener("click", () => recordCurrentBattleToHistory("win"));
+      actionsEl.appendChild(btn);
+    } else if (p1Zero && !p2Zero) {
+      labelEl.textContent = "💦 敗北";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-ko-record is-lose";
+      btn.textContent = "📝 履歴に記録";
+      btn.addEventListener("click", () => recordCurrentBattleToHistory("lose"));
+      actionsEl.appendChild(btn);
+    } else {
+      labelEl.textContent = "⚔️ 決着";
+      const winBtn = document.createElement("button");
+      winBtn.type = "button";
+      winBtn.className = "btn-ko-record";
+      winBtn.textContent = "🏆 勝ちで記録";
+      winBtn.addEventListener("click", () => recordCurrentBattleToHistory("win"));
+
+      const loseBtn = document.createElement("button");
+      loseBtn.type = "button";
+      loseBtn.className = "btn-ko-record is-lose";
+      loseBtn.textContent = "💦 負けで記録";
+      loseBtn.addEventListener("click", () => recordCurrentBattleToHistory("lose"));
+
+      actionsEl.appendChild(winBtn);
+      actionsEl.appendChild(loseBtn);
+    }
+  }
+
+  const historyModal = document.getElementById("history-modal");
+
+  function openHistoryModal() {
+    renderHistoryModal();
+    if (historyModal) historyModal.hidden = false;
+  }
+
+  function closeHistoryModal() {
+    if (historyModal) historyModal.hidden = true;
+  }
+
+  function renderHistoryModal() {
+    const listEl = document.getElementById("history-list");
+    const toolbarEl = document.getElementById("history-toolbar");
+    if (!listEl) return;
+
+    const history = Array.isArray(state?.history) ? state.history : [];
+    if (toolbarEl) toolbarEl.hidden = history.length === 0;
+
+    listEl.innerHTML = "";
+    if (history.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "cards-empty";
+      empty.textContent = "まだ対戦履歴がありません。対戦記録モードでどちらかのHPが0になると記録できます。";
+      listEl.appendChild(empty);
+      return;
+    }
+
+    history.forEach((entry) => {
+      const item = document.createElement("article");
+      item.className = "history-item";
+
+      const top = document.createElement("div");
+      top.className = "history-item-top";
+
+      const badges = document.createElement("div");
+      badges.className = "history-badges";
+
+      const resBadge = document.createElement("span");
+      resBadge.className = `history-result-badge ${entry.result === "win" ? "is-win" : "is-lose"}`;
+      resBadge.textContent = entry.result === "win" ? "勝ち" : "負け";
+      badges.appendChild(resBadge);
+
+      const orderBadge = document.createElement("span");
+      orderBadge.className = `history-order-badge ${entry.firstPlayer === "p1" ? "is-first" : ""}`;
+      orderBadge.textContent = entry.firstPlayer === "p1" ? "自分：先攻" : "自分：後攻";
+      badges.appendChild(orderBadge);
+
+      const actions = document.createElement("div");
+      actions.className = "history-item-actions";
+
+      const discordLine = formatHistoryDiscordLine(entry);
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "btn-mini";
+      copyBtn.textContent = "📋 コピー";
+      copyBtn.addEventListener("click", () => {
+        copyTextToClipboard(`${discordLine}\n`, "Discord絵文字をコピーしました");
+      });
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "btn-mini btn-danger-mini";
+      delBtn.textContent = "✕";
+      delBtn.title = "この履歴を削除";
+      delBtn.addEventListener("click", () => {
+        state.history = state.history.filter((h) => h.id !== entry.id);
+        saveState();
+        renderHomeHistoryCount();
+        renderHistoryModal();
+      });
+
+      actions.appendChild(copyBtn);
+      actions.appendChild(delBtn);
+      top.appendChild(badges);
+      top.appendChild(actions);
+      item.appendChild(top);
+
+      const matchup = document.createElement("div");
+      matchup.className = "history-matchup";
+
+      const p1Side = document.createElement("span");
+      p1Side.className = "history-side is-p1";
+      p1Side.textContent = formatPokemonEvolutionLabel(entry.p1StartName, entry.p1EndName);
+
+      const vsEl = document.createElement("span");
+      vsEl.className = "history-vs";
+      vsEl.textContent = "VS";
+
+      const p2Side = document.createElement("span");
+      p2Side.className = "history-side is-p2";
+      p2Side.textContent = formatPokemonEvolutionLabel(entry.p2StartName, entry.p2EndName);
+
+      matchup.appendChild(p1Side);
+      matchup.appendChild(vsEl);
+      matchup.appendChild(p2Side);
+      item.appendChild(matchup);
+
+      const codeEl = document.createElement("div");
+      codeEl.className = "history-emoji-code";
+      codeEl.textContent = discordLine;
+      item.appendChild(codeEl);
+
+      listEl.appendChild(item);
+    });
+  }
+
+  function renderBattleCards() {
     const section = document.querySelector(".waza-stack-section");
-    const player = state.battle.p1;
+    const both = isBothMode();
+    const twoMode = is2on2Mode();
+    const showTabs = both || twoMode;
+    const activeKey = getActiveBattleCardsPlayerKey();
+    const unitIndex = twoMode ? getActive2on2UnitIndex() : null;
+    const player = getActiveBattleCardsOwner();
+    const cards = Array.isArray(player?.cards) ? player.cards : [];
+
+    section.classList.toggle("is-vs-mode", both);
+    section.classList.toggle("is-2on2-mode", twoMode);
+    section.dataset.player = activeKey;
+
+    // Dual-player / 2on2 battle cards switcher
+    const tabsEl = document.getElementById("battle-cards-tabs");
+    if (tabsEl) {
+      tabsEl.hidden = !showTabs;
+      if (showTabs) {
+        const label1 = document.getElementById("bct-label-p1");
+        const label2 = document.getElementById("bct-label-p2");
+        if (twoMode) {
+          const u0 = state.battle2on2.p1[0];
+          const u1 = state.battle2on2.p1[1];
+          if (label1) label1.textContent = u0?.pokemonId ? `1: ${u0.name}` : "1体目";
+          if (label2) label2.textContent = u1?.pokemonId ? `2: ${u1.name}` : "2体目";
+        } else {
+          if (label1) label1.textContent = "自分の技";
+          if (label2) label2.textContent = "相手の技";
+        }
+
+        tabsEl.querySelectorAll(".battle-cards-tab").forEach((tab) => {
+          const isActive = tab.dataset.battleCardsPlayer === activeKey;
+          tab.classList.toggle("is-active", isActive);
+          tab.classList.toggle("is-2on2", twoMode);
+          tab.setAttribute("aria-selected", String(isActive));
+        });
+
+        const listP1 = twoMode ? state.battle2on2.p1[0]?.cards || [] : state.battle.p1.cards || [];
+        const listP2 = twoMode ? state.battle2on2.p1[1]?.cards || [] : state.battle.p2.cards || [];
+        const b1 = document.getElementById("bct-count-p1");
+        const b2 = document.getElementById("bct-count-p2");
+        if (b1) b1.textContent = `${listP1.filter((c) => !c.used && !c.sealed).length}/${listP1.length}`;
+        if (b2) b2.textContent = `${listP2.filter((c) => !c.used && !c.sealed).length}/${listP2.length}`;
+      }
+    }
+
     const counterEl = section.querySelector('[data-role="moves-counter"]');
     const gridEl = section.querySelector('[data-role="cards-grid"]');
     const unsealAllBtn = section.querySelector('[data-action="unseal-all-cards"]');
 
-    const total = player.cards.length;
-    const sealedCount = player.cards.filter((c) => c.sealed && !c.used).length;
-    const remaining = player.cards.filter((c) => !c.used && !c.sealed).length;
+    const total = cards.length;
+    const sealedCount = cards.filter((c) => c.sealed && !c.used).length;
+    const remaining = cards.filter((c) => !c.used && !c.sealed).length;
     counterEl.textContent =
       sealedCount > 0
         ? `使用可能: ${remaining} / ${total}（🔒伏せ: ${sealedCount}）`
         : `残り技: ${remaining} / ${total}`;
     if (unsealAllBtn) unsealAllBtn.hidden = sealedCount === 0;
 
+    // Inline add / opponent setup actions (VS mode)
+    const inlineActions = document.getElementById("waza-inline-actions");
+    const addBtn = document.getElementById("btn-add-battle-card");
+    const editOppBtn = document.getElementById("btn-edit-opponent-setup");
+    if (inlineActions && addBtn && editOppBtn) {
+      const canAdd = both && total < MAX_MOVES;
+      const showOppEdit = both && activeKey === "p2";
+      addBtn.hidden = !canAdd;
+      editOppBtn.hidden = !showOppEdit;
+      editOppBtn.textContent = player?.pokemonId ? "相手ポケモン変更" : "相手ポケモン設定";
+      inlineActions.hidden = !canAdd && !showOppEdit;
+    }
+
     gridEl.innerHTML = "";
     if (total === 0) {
       const emptyEl = document.createElement("div");
       emptyEl.className = "cards-empty";
-      emptyEl.textContent = "技カードが選択されていません。「ポケモン・技選択」タブから技を選んでください。";
+      emptyEl.textContent =
+        both && activeKey === "p2"
+          ? "相手の技カードは未登録です。下の「＋ 技カードを追加」からいつでも追加できます。"
+          : "技カードが選択されていません。「ポケモン・技選択」タブから技を選んでください。";
       gridEl.appendChild(emptyEl);
       return;
     }
 
-    player.cards.forEach((card, cardIndex) => {
+    cards.forEach((card, cardIndex) => {
       const rowEl = document.createElement("div");
       rowEl.className = "waza-row";
 
@@ -933,7 +1780,7 @@
       changeBtn.textContent = "変更";
       changeBtn.title = `「${card.name}」を別の技カードに変更`;
       changeBtn.setAttribute("aria-label", `${card.name}を変更`);
-      changeBtn.addEventListener("click", () => openSwapMoveModal(cardIndex));
+      changeBtn.addEventListener("click", () => openSwapMoveModal(activeKey, cardIndex, unitIndex));
       rowEl.appendChild(changeBtn);
 
       // Center: 2:1 Move Card (1-tap anywhere to use / restore / unseal)
@@ -944,7 +1791,7 @@
       cardEl.setAttribute("aria-disabled", String(card.used || card.sealed));
 
       cardEl.addEventListener("click", () => {
-        updateMyBattleCard(card.id, (c) => {
+        updateActiveBattleCard(card.id, (c) => {
           if (c.used) c.used = false;
           else if (c.sealed) c.sealed = false;
           else c.used = true;
@@ -1000,7 +1847,7 @@
       sealBtn.textContent = card.sealed ? "解除" : "伏せ";
       sealBtn.disabled = card.used;
       sealBtn.addEventListener("click", () => {
-        updateMyBattleCard(card.id, (c) => {
+        updateActiveBattleCard(card.id, (c) => {
           if (c.used) return false;
           c.sealed = !c.sealed;
         });
@@ -1015,20 +1862,29 @@
   }
 
   // =========================================================================
-  // Evolution Modal (Fixed +Diff HP Bonus, 4-Move Requirement)
+  // Evolution Modal (Fixed +Diff HP Bonus, Supports P1 & P2)
   // =========================================================================
   const evolveModal = document.getElementById("evolve-modal");
   const evolveResetUsedCheckbox = document.getElementById("evolve-reset-used");
   const evolveMovesGrid = document.getElementById("evolve-moves-grid");
 
-  function openEvolveModal() {
-    const player = state.battle.p1;
-    const nextEvo = getNextEvolutionPokemon(player.pokemonId);
+  function getEvolveTargetPlayer() {
+    if (evolveUnitIndex !== null) {
+      return state.battle2on2.p1[evolveUnitIndex];
+    }
+    return state.battle[evolvePlayerKey];
+  }
+
+  function openEvolveModal(playerKey = "p1", unitIndex = null) {
+    evolvePlayerKey = playerKey === "p2" ? "p2" : "p1";
+    evolveUnitIndex = Number.isInteger(unitIndex) ? unitIndex : null;
+    const player = getEvolveTargetPlayer();
+    const nextEvo = getNextEvolutionPokemon(player?.pokemonId);
     if (!nextEvo) return;
 
     evolveTargetPokemonId = nextEvo.id;
 
-    evolveSelectedMoveIds = player.cards
+    evolveSelectedMoveIds = (player.cards || [])
       .map((c) => c.catalogMoveId)
       .filter((id) => {
         const move = findMoveById(id);
@@ -1036,6 +1892,12 @@
       })
       .slice(0, MAX_MOVES);
 
+    document.getElementById("evolve-modal-title").textContent =
+      evolveUnitIndex !== null
+        ? `${evolveUnitIndex + 1}体目のポケモンを進化させる`
+        : evolvePlayerKey === "p2"
+          ? "相手のポケモンを進化させる"
+          : "ポケモンを進化させる";
     document.getElementById("evolve-from-name").textContent = player.name;
     document.getElementById("evolve-from-hp").textContent = `現在HP ${player.hp} / 初期HP ${player.initialHp}`;
     document.getElementById("evolve-to-name").textContent = nextEvo.name;
@@ -1056,6 +1918,7 @@
 
   function closeEvolveModal() {
     evolveModal.hidden = true;
+    evolveUnitIndex = null;
     evolveTargetPokemonId = null;
     evolveSelectedMoveIds = [];
   }
@@ -1067,8 +1930,11 @@
       : state.catalog.moves;
 
     const count = evolveSelectedMoveIds.length;
-    document.getElementById("evolve-moves-count").textContent = `選択中: ${count} / ${MAX_MOVES}枚`;
-    document.getElementById("evolve-modal-confirm").disabled = count !== MAX_MOVES;
+    const isOptionalMoves = evolvePlayerKey === "p2";
+    document.getElementById("evolve-moves-count").textContent = isOptionalMoves
+      ? `選択中: ${count} / ${MAX_MOVES}枚（任意）`
+      : `選択中: ${count} / ${MAX_MOVES}枚`;
+    document.getElementById("evolve-modal-confirm").disabled = !isOptionalMoves && count !== MAX_MOVES;
 
     evolveMovesGrid.innerHTML = "";
     if (list.length === 0) {
@@ -1107,20 +1973,26 @@
 
   function confirmEvolution() {
     if (!evolveTargetPokemonId) return;
-    if (evolveSelectedMoveIds.length !== MAX_MOVES) {
+    if (evolveUnitIndex === null && evolvePlayerKey !== "p2" && evolveSelectedMoveIds.length !== MAX_MOVES) {
+      showToast(`進化するには技カードを${MAX_MOVES}枚選択してください`);
+      return;
+    }
+    if (evolveUnitIndex !== null && evolveSelectedMoveIds.length !== MAX_MOVES) {
       showToast(`進化するには技カードを${MAX_MOVES}枚選択してください`);
       return;
     }
 
-    const player = state.battle.p1;
+    const key = evolvePlayerKey;
+    const unitIdx = evolveUnitIndex;
+    const player = getEvolveTargetPlayer();
     const nextEvo = findPokemonById(evolveTargetPokemonId);
-    if (!nextEvo) return;
+    if (!player || !nextEvo) return;
 
     const prevHp = player.hp;
     const nextHp = Math.max(0, prevHp + (nextEvo.hp - player.initialHp));
     const resetUsed = evolveResetUsedCheckbox.checked;
     const prevUsedMap = new Map(
-      player.cards.filter((c) => c.catalogMoveId).map((c) => [c.catalogMoveId, Boolean(c.used)])
+      (player.cards || []).filter((c) => c.catalogMoveId).map((c) => [c.catalogMoveId, Boolean(c.used)])
     );
 
     player.pokemonId = nextEvo.id;
@@ -1128,35 +2000,76 @@
     player.pokemonImage = nextEvo.image;
     player.initialHp = nextEvo.hp;
     player.hp = nextHp;
+    const prefix = unitIdx !== null ? `p1-${unitIdx}-evo` : `${key}-evo`;
     player.cards = evolveSelectedMoveIds
       .map(findMoveById)
       .filter(Boolean)
       .map((m, idx) =>
-        makeBattleCard(m, `p1-evo-${idx}`, { used: resetUsed ? false : prevUsedMap.get(m.id) })
+        makeBattleCard(m, `${prefix}-${idx}`, { used: resetUsed ? false : prevUsedMap.get(m.id) })
       );
 
     saveState();
     closeEvolveModal();
-    renderMyBattleHeader();
-    renderBattleHp("p1");
-    renderMyBattleCards();
-
-    setTimeout(() => playHpEffect("p1", prevHp, nextHp, { isEvolution: true }), 90);
+    if (unitIdx !== null) {
+      render2on2Scoreboard();
+      renderBattleCards();
+      setTimeout(
+        () =>
+          playHpEffectOnContainer(get2on2UnitCard("p1", unitIdx), `p1-${unitIdx}`, prevHp, nextHp, {
+            isEvolution: true
+          }),
+        90
+      );
+    } else {
+      renderBattleHeader(key);
+      renderBattleHp(key);
+      renderBattleCards();
+      setTimeout(() => playHpEffect(key, prevHp, nextHp, { isEvolution: true }), 90);
+    }
   }
 
   // =========================================================================
-  // Swap Single Move Modal (Mid-Battle Correction)
+  // Swap / Add Single Move Modal (Mid-Battle Correction & Optional Add)
   // =========================================================================
   const swapMoveModal = document.getElementById("swap-move-modal");
   const swapMovesGrid = document.getElementById("swap-moves-grid");
 
-  function openSwapMoveModal(cardIndex) {
-    const targetCard = state.battle.p1.cards[cardIndex];
-    if (!targetCard) return;
+  function getSwapTargetPlayer() {
+    if (swapUnitIndex !== null) {
+      return state.battle2on2.p1[swapUnitIndex];
+    }
+    return state.battle[swapPlayerKey];
+  }
 
-    swapCardIndex = cardIndex;
-    document.getElementById("swap-move-current").textContent =
-      `変更元：「${targetCard.name}」 → 入れ替える技をタップ`;
+  function openSwapMoveModal(playerKey = "p1", cardIndex = -1, unitIndex = null) {
+    swapPlayerKey = playerKey === "p2" ? "p2" : "p1";
+    swapUnitIndex = Number.isInteger(unitIndex) ? unitIndex : null;
+    const player = getSwapTargetPlayer();
+    const cards = Array.isArray(player?.cards) ? player.cards : [];
+    const isAddMode = cardIndex < 0;
+
+    if (!isAddMode && !cards[cardIndex]) return;
+    if (isAddMode && cards.length >= MAX_MOVES) {
+      showToast(`技カードは最大${MAX_MOVES}枚まで登録できます`);
+      return;
+    }
+
+    swapCardIndex = isAddMode ? -1 : cardIndex;
+    const titleEl = document.getElementById("swap-move-modal-title");
+    if (titleEl) {
+      titleEl.textContent = isAddMode
+        ? swapPlayerKey === "p2"
+          ? "相手の技カードを追加"
+          : "技カードを追加"
+        : swapUnitIndex !== null
+          ? `${swapUnitIndex + 1}体目の技カードを変更`
+          : swapPlayerKey === "p2"
+            ? "相手の技カードを変更"
+            : "技カードを変更";
+    }
+    document.getElementById("swap-move-current").textContent = isAddMode
+      ? `追加する技カードをタップ（現在 ${cards.length} / ${MAX_MOVES}枚）`
+      : `変更元：「${cards[cardIndex].name}」 → 入れ替える技をタップ`;
 
     renderSwapMovesGrid();
     swapMoveModal.hidden = false;
@@ -1164,13 +2077,16 @@
 
   function closeSwapMoveModal() {
     swapMoveModal.hidden = true;
+    swapUnitIndex = null;
     swapCardIndex = -1;
   }
 
   function renderSwapMovesGrid() {
-    const player = state.battle.p1;
-    const targetCard = player.cards[swapCardIndex];
-    if (!targetCard) return;
+    const player = getSwapTargetPlayer();
+    const cards = Array.isArray(player?.cards) ? player.cards : [];
+    const isAddMode = swapCardIndex < 0;
+    const targetCard = isAddMode ? null : cards[swapCardIndex];
+    if (!isAddMode && !targetCard) return;
 
     const currentPoke = findPokemonById(player.pokemonId);
     const list = currentPoke
@@ -1178,8 +2094,8 @@
       : state.catalog.moves;
 
     const otherEquippedIds = new Set(
-      player.cards
-        .filter((_, idx) => idx !== swapCardIndex)
+      cards
+        .filter((_, idx) => isAddMode || idx !== swapCardIndex)
         .map((c) => c.catalogMoveId)
         .filter(Boolean)
     );
@@ -1194,7 +2110,7 @@
     }
 
     list.forEach((move) => {
-      const isCurrent = move.id === targetCard.catalogMoveId;
+      const isCurrent = Boolean(targetCard && move.id === targetCard.catalogMoveId);
       const isInOtherSlot = otherEquippedIds.has(move.id);
 
       swapMovesGrid.appendChild(
@@ -1208,10 +2124,16 @@
               showToast(`「${move.name}」はすでに別の枠にセットされています`);
               return;
             }
-            state.battle.p1.cards[swapCardIndex] = makeBattleCard(move, "p1-swap");
+            if (!Array.isArray(player.cards)) player.cards = [];
+            const prefix = swapUnitIndex !== null ? `p1-${swapUnitIndex}` : swapPlayerKey;
+            if (isAddMode) {
+              player.cards.push(makeBattleCard(move, `${prefix}-add`));
+            } else {
+              player.cards[swapCardIndex] = makeBattleCard(move, `${prefix}-swap`);
+            }
             saveState();
             closeSwapMoveModal();
-            renderMyBattleCards();
+            renderBattleCards();
           }
         })
       );
@@ -1383,24 +2305,78 @@
   // Event Binding
   // =========================================================================
   function bindAllEvents() {
+    // Top mode selection, history, & return home
+    document.querySelectorAll("#mode-list .mode-card[data-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+        selectMode(btn.dataset.mode);
+      });
+    });
+    document.getElementById("btn-open-history")?.addEventListener("click", openHistoryModal);
+    document.getElementById("history-modal-close")?.addEventListener("click", closeHistoryModal);
+    historyModal?.addEventListener("click", (e) => {
+      if (e.target === historyModal) closeHistoryModal();
+    });
+    document.getElementById("btn-copy-all-history")?.addEventListener("click", () => {
+      if (!state.history.length) return;
+      // Copy in chronological order (oldest -> newest) matching battle_result multi-battle output
+      const lines = [...state.history].reverse().map(formatHistoryDiscordLine);
+      copyTextToClipboard(`${lines.join("\n")}\n`, `${lines.length}件のDiscord絵文字をコピーしました`);
+    });
+    document.getElementById("btn-clear-history")?.addEventListener("click", () => {
+      if (!state.history.length) return;
+      if (!window.confirm("保存されている対戦履歴をすべて削除しますか？")) return;
+      state.history = [];
+      saveState();
+      renderHomeHistoryCount();
+      renderHistoryModal();
+    });
+    document.getElementById("btn-back-home")?.addEventListener("click", () => switchView("home"));
+
     // Header tabs & global reset
     document.querySelectorAll(".view-tab").forEach((tab) => {
       tab.addEventListener("click", () => switchView(tab.dataset.view));
     });
 
     document.getElementById("btn-reset-match").addEventListener("click", () => {
-      if (!window.confirm("進化前の元のポケモン・技カードと初期HP（120）にリセットしますか？")) {
+      if (!window.confirm("進化前の元のポケモン・技カードと初期HPにリセットしますか？")) {
         return;
       }
-      state.battle.p1 = buildMyBattleStateFromSetup(state.catalog, state.setup);
-      state.battle.p2 = buildDefaultOpponentState(DEFAULT_HP);
+      if (is2on2Mode()) {
+        state.battle2on2.p1 = [
+          buildBattlePlayerFromSetup(state.catalog, state.setup2on2[0], "p1-0"),
+          buildBattlePlayerFromSetup(state.catalog, state.setup2on2[1], "p1-1")
+        ];
+        state.battle2on2.p2 = [
+          buildDefaultOpponentState(DEFAULT_HP),
+          buildDefaultOpponentState(DEFAULT_HP)
+        ];
+      } else {
+        state.battle.p1 = buildBattlePlayerFromSetup(state.catalog, state.setup, "p1");
+        state.battle.p2 = isBothMode()
+          ? buildBattlePlayerFromSetup(state.catalog, state.setupP2, "p2")
+          : buildDefaultOpponentState(DEFAULT_HP);
+      }
       state.battle.standby = false;
+      state.battle.historyRecorded = false;
       saveState();
       if (activeView === "battle") renderBattleView();
     });
 
+    // Dual-player setup switcher (VS mode)
+    document.querySelectorAll("#setup-player-tabs .player-switch-tab").forEach((tab) => {
+      tab.addEventListener("click", () => selectSetupPlayer(tab.dataset.setupPlayer));
+    });
+    document.getElementById("btn-setup-quick-battle")?.addEventListener("click", startBattleFromSetup);
+    document.getElementById("btn-clear-opponent-poke")?.addEventListener("click", () => {
+      state.setupP2.pokemonId = null;
+      state.setupP2.moveIds = [];
+      saveState();
+      renderSetupView();
+    });
+
     // Setup wizard events
-    document.getElementById("btn-start-battle").addEventListener("click", startBattleFromSetup);
+    document.getElementById("btn-start-battle").addEventListener("click", handleSetupReadyClick);
     document.getElementById("btn-goto-moves").addEventListener("click", () => goToSetupStep("moves"));
     document.getElementById("btn-back-to-pokemon").addEventListener("click", () => goToSetupStep("pokemon"));
     document.getElementById("pokemon-search-input").addEventListener("input", (e) => {
@@ -1408,8 +2384,9 @@
       renderSetupPokemonGrid();
     });
     document.getElementById("btn-clear-selected-moves").addEventListener("click", () => {
-      state.setup.moveIds = [];
+      getSetupFor(setupPlayer).moveIds = [];
       saveState();
+      renderSetupPlayerTabs();
       renderSetupSummary();
       renderSetupMovesGrid();
     });
@@ -1436,7 +2413,7 @@
         openZoomModal(state.battle.p1.name, avatarBtn.dataset.zoomUrl, `初期HP: ${state.battle.p1.initialHp}`);
       }
     });
-    p1Panel.querySelector('[data-action="open-evolve"]').addEventListener("click", openEvolveModal);
+    p1Panel.querySelector('[data-action="open-evolve"]').addEventListener("click", () => openEvolveModal("p1"));
 
     document.getElementById("btn-swap-turn").addEventListener("click", swapTurnOrder);
     document.getElementById("btn-roll-turn").addEventListener("click", rollTurnOrder);
@@ -1444,14 +2421,90 @@
       if (turnRoulettePhase === "decided") closeTurnRoulette();
     });
 
-    // Opponent evolve button (120 -> 150 -> 180)
-    getBattlePanel("p2")
+    // Opponent avatar, evolve button, & orientation toggle
+    const p2Panel = getBattlePanel("p2");
+    const p2AvatarBtn = p2Panel.querySelector('[data-role="poke-avatar"]');
+    p2AvatarBtn?.addEventListener("click", () => {
+      if (!isBothMode()) return;
+      if (state.battle.p2.pokemonId && p2AvatarBtn.dataset.zoomUrl) {
+        openZoomModal(state.battle.p2.name, p2AvatarBtn.dataset.zoomUrl, `初期HP: ${state.battle.p2.initialHp}`);
+      } else {
+        openOpponentSetupMidBattle();
+      }
+    });
+    p2Panel
       .querySelector('[data-action="opponent-evolve"]')
       .addEventListener("click", () => {
+        if (isBothMode() && state.battle.p2.pokemonId) {
+          openEvolveModal("p2");
+          return;
+        }
         const current = state.battle.p2.initialHp;
         if (current < 150) evolveOpponentHp(150);
         else if (current < 180) evolveOpponentHp(180);
       });
+    p2Panel
+      .querySelector('[data-action="toggle-opponent-flip"]')
+      ?.addEventListener("click", toggleOpponentFlip);
+
+    // Dual-player / 2on2 battle cards switcher & inline add/setup actions
+    document.querySelectorAll("#battle-cards-tabs .battle-cards-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        battleCardsPlayer = tab.dataset.battleCardsPlayer === "p2" ? "p2" : "p1";
+        if (is2on2Mode()) render2on2Scoreboard();
+        renderBattleCards();
+      });
+    });
+    document.getElementById("btn-add-battle-card")?.addEventListener("click", () => {
+      openSwapMoveModal(getActiveBattleCardsPlayerKey(), -1);
+    });
+    document.getElementById("btn-edit-opponent-setup")?.addEventListener("click", openOpponentSetupMidBattle);
+
+    // 2on2 scoreboard events
+    document.getElementById("btn-swap-turn-2on2")?.addEventListener("click", swapTurnOrder);
+    document.getElementById("btn-roll-turn-2on2")?.addEventListener("click", rollTurnOrder);
+    document
+      .querySelector('#top-scoreboard-2on2 [data-action="toggle-opponent-flip"]')
+      ?.addEventListener("click", toggleOpponentFlip);
+
+    document.querySelectorAll("#top-scoreboard-2on2 .unit-2on2-card").forEach((cardEl) => {
+      const side = cardEl.dataset.unitSide;
+      const idx = Number(cardEl.dataset.unitIndex);
+
+      if (side === "p1") {
+        cardEl.addEventListener("click", (e) => {
+          if (e.target.closest("button")) return;
+          battleCardsPlayer = idx === 1 ? "p2" : "p1";
+          render2on2Scoreboard();
+          renderBattleCards();
+        });
+        cardEl.querySelector('[data-role="unit-avatar"]')?.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const unit = state.battle2on2.p1[idx];
+          if (unit?.pokemonImage) {
+            openZoomModal(unit.name, unit.pokemonImage, `初期HP: ${unit.initialHp}`);
+          }
+        });
+        cardEl.querySelector('[data-action="unit-evolve"]')?.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openEvolveModal("p1", idx);
+        });
+      } else if (side === "p2") {
+        cardEl.querySelector('[data-action="unit-opp-evolve"]')?.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const current = state.battle2on2.p2[idx].initialHp;
+          if (current < 150) evolve2on2OpponentHp(idx, 150);
+          else if (current < 180) evolve2on2OpponentHp(idx, 180);
+        });
+      }
+
+      cardEl.querySelectorAll("[data-unit-hp-delta]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          change2on2Hp(side, idx, Number(btn.dataset.unitHpDelta));
+        });
+      });
+    });
 
     // Battle standby cover actions
     document.getElementById("btn-reveal-battle").addEventListener("click", () => setBattleStandby(false));
@@ -1493,6 +2546,7 @@
       if (e.key !== "Escape") return;
       if (turnRoulettePhase === "decided") closeTurnRoulette();
       else if (!zoomModal.hidden) closeZoomModal();
+      else if (historyModal && !historyModal.hidden) closeHistoryModal();
       else if (!swapMoveModal.hidden) closeSwapMoveModal();
       else if (!evolveModal.hidden) closeEvolveModal();
     });
@@ -1510,7 +2564,7 @@
     }
     state = loadState(jsonCatalog);
     bindAllEvents();
-    switchView("setup");
+    switchView("home");
   }
 
   /* PWA（一時停止中：再開時はコメントアウトを解除し、下の解除処理を削除・コメントアウト）
