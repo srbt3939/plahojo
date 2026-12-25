@@ -1744,6 +1744,47 @@ button:disabled {
   border-radius: 10px;
 }
 
+.pokemon-card.is-random-tile {
+  border-color: rgba(250, 204, 21, 0.55);
+  background: linear-gradient(145deg, rgba(30, 58, 138, 0.9), rgba(15, 23, 42, 0.96));
+  box-shadow: 0 4px 12px rgba(250, 204, 21, 0.14);
+}
+
+.pokemon-card.is-random-tile:hover {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.28);
+}
+
+.pokemon-card.is-random-tile:active {
+  transform: scale(0.95);
+}
+
+.pokemon-random-media {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: radial-gradient(circle at 50% 35%, rgba(250, 204, 21, 0.22), rgba(11, 17, 32, 0.2) 72%);
+}
+
+.pokemon-random-mark {
+  font-size: 1.55rem;
+  font-weight: 950;
+  line-height: 1;
+  color: #fef08a;
+  text-shadow: 0 0 12px rgba(250, 204, 21, 0.65);
+}
+
+.pokemon-random-label {
+  font-size: 0.58rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #fde68a;
+}
+
 .pokemon-card-media {
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -2287,6 +2328,21 @@ button:disabled {
   border: 1px solid var(--line);
 }
 
+.swap-multi-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.btn-swap-confirm {
+  padding: 8px 16px;
+  font-size: 0.84rem;
+  background: linear-gradient(135deg, #2563eb, #0284c7);
+  border-color: rgba(125, 211, 252, 0.5);
+  color: #fff;
+}
+
 /* History Modal */
 .history-toolbar {
   display: flex;
@@ -2584,6 +2640,138 @@ button:disabled {
   font-size: 0.72rem;
   font-weight: 700;
   color: var(--muted);
+}
+
+/* ========================================================================= */
+/* RANDOM POKEMON ROULETTE OVERLAY ("キミに決めた！")                        */
+/* ========================================================================= */
+.poke-roulette-card {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  padding: 24px 20px 20px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(27, 39, 66, 0.97) 0%, rgba(15, 23, 42, 0.99) 100%);
+  border: 1.5px solid var(--line-strong);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  animation: roulette-card-in 0.18s cubic-bezier(0.2, 0.85, 0.3, 1);
+}
+
+.poke-roulette-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  font-size: 0.88rem;
+}
+
+.poke-roulette-status {
+  font-size: 0.92rem;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.poke-roulette-card.is-decided .poke-roulette-status {
+  font-size: 1.18rem;
+  color: #fef08a;
+  text-shadow: 0 0 18px rgba(250, 204, 21, 0.75);
+  animation: roulette-result-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.poke-roulette-stage {
+  margin: 4px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poke-roulette-avatar {
+  width: 148px;
+  height: 148px;
+  border-radius: 22px;
+  background: rgba(11, 17, 32, 0.85);
+  border: 3px solid rgba(96, 165, 250, 0.6);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--muted);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.35);
+  transition: transform 0.08s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.poke-roulette-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.poke-roulette-avatar.is-tick {
+  transform: scale(1.04);
+}
+
+.poke-roulette-card.is-decided .poke-roulette-avatar {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.35), 0 0 34px rgba(250, 204, 21, 0.75);
+  animation: poke-decide-pop 0.48s cubic-bezier(0.18, 0.9, 0.3, 1.25) forwards;
+}
+
+@keyframes poke-decide-pop {
+  0% { transform: scale(0.92); }
+  45% { transform: scale(1.12); }
+  100% { transform: scale(1.03); }
+}
+
+.poke-roulette-name {
+  font-size: 1.32rem;
+  font-weight: 950;
+  color: var(--text);
+  letter-spacing: 0.04em;
+}
+
+.poke-roulette-card.is-decided .poke-roulette-name {
+  color: #fef08a;
+}
+
+.poke-roulette-hp {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #6ee7b7;
+  min-height: 18px;
+}
+
+.poke-roulette-actions {
+  width: 100%;
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-poke-confirm {
+  width: 100%;
+  padding: 13px 16px;
+  font-size: 0.94rem;
+  background: linear-gradient(135deg, #2563eb, #0284c7);
+  border-color: rgba(125, 211, 252, 0.55);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.42);
+}
+
+.btn-poke-retry {
+  width: 100%;
+  padding: 9px 12px;
+  font-size: 0.82rem;
 }
 
 /* ========================================================================= */

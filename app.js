@@ -30,7 +30,9 @@
   let evolveSelectedMoveIds = [];
   let swapPlayerKey = "p1"; // "p1" | "p2"
   let swapUnitIndex = null; // null (1v1) | 0 | 1 (2on2)
-  let swapCardIndex = -1; // -1 = add mode, >= 0 = replace mode
+  let swapCardIndex = -1; // >= 0 = single replace mode
+  let swapMode = "single"; // "single" | "multi"
+  let swapSelectedMoveIds = [];
 
   // Active HP count-up animation frames
   const hpAnimFrames = { p1: null, p2: null, "p1-0": null, "p1-1": null, "p2-0": null, "p2-1": null };
@@ -38,6 +40,11 @@
   // Turn-order roulette animation state
   let turnRouletteTimer = null;
   let turnRoulettePhase = "idle"; // "idle" | "rolling" | "decided"
+
+  // Random Pokemon roulette animation state
+  let pokeRouletteTimer = null;
+  let pokeRoulettePhase = "idle"; // "idle" | "rolling" | "decided"
+  let pokeRouletteWinner = null;
 
   // =========================================================================
   // Utilities & Lookup Helpers
@@ -930,11 +937,9 @@
     renderAvatarInto(document.getElementById("setup-moves-avatar"), poke?.image || "", poke?.name || fallbackLabel);
   }
 
-  function renderSetupPokemonGrid() {
-    const gridEl = document.getElementById("setup-pokemon-grid");
-    const currentSetup = getSetupFor(setupPlayer);
+  function getFilteredSetupPokemonList() {
     const query = pokemonSearchQuery.trim().toLowerCase();
-    const list = state.catalog.pokemon.filter((poke) => {
+    return state.catalog.pokemon.filter((poke) => {
       if (poke.selectableAtStart === false) return false;
       const catMatch =
         activePokemonCategory === "all" || poke.categories.includes(activePokemonCategory);
@@ -944,6 +949,106 @@
         poke.note.toLowerCase().includes(query);
       return catMatch && queryMatch;
     });
+  }
+
+  function closePokeRoulette() {
+    if (pokeRouletteTimer) {
+      clearTimeout(pokeRouletteTimer);
+      pokeRouletteTimer = null;
+    }
+    pokeRoulettePhase = "idle";
+    pokeRouletteWinner = null;
+    const overlay = document.getElementById("poke-roulette-overlay");
+    if (overlay) overlay.hidden = true;
+  }
+
+  function confirmRandomPokemon() {
+    if (!pokeRouletteWinner) return;
+    const poke = pokeRouletteWinner;
+    const currentSetup = getSetupFor(setupPlayer);
+    currentSetup.pokemonId = poke.id;
+    currentSetup.moveIds = currentSetup.moveIds.filter((moveId) => {
+      const move = findMoveById(moveId);
+      return move ? isMoveUsableByPokemon(move, poke) : false;
+    });
+    saveState();
+    closePokeRoulette();
+    goToSetupStep("moves");
+  }
+
+  function rollRandomPokemon() {
+    if (pokeRoulettePhase === "rolling") return;
+    const pool = getFilteredSetupPokemonList();
+    if (pool.length === 0) {
+      showToast("条件に一致するポケモンがありません。絞り込みを解除してください。");
+      return;
+    }
+
+    closePokeRoulette();
+    const winner = pool[Math.floor(Math.random() * pool.length)];
+    pokeRouletteWinner = winner;
+
+    const overlay = document.getElementById("poke-roulette-overlay");
+    const card = overlay?.querySelector(".poke-roulette-card");
+    const statusEl = document.getElementById("poke-roulette-status");
+    const avatarEl = document.getElementById("poke-roulette-avatar");
+    const nameEl = document.getElementById("poke-roulette-name");
+    const hpEl = document.getElementById("poke-roulette-hp");
+    const actionsEl = document.getElementById("poke-roulette-actions");
+    if (!overlay || !card || !avatarEl) {
+      confirmRandomPokemon();
+      return;
+    }
+
+    pokeRoulettePhase = "rolling";
+    card.classList.remove("is-decided");
+    statusEl.textContent = "ポケモン抽選中...";
+    hpEl.textContent = "";
+    actionsEl.hidden = true;
+    overlay.hidden = false;
+
+    const delays = [55, 60, 65, 75, 85, 100, 120, 145, 175, 210, 260];
+    let stepIdx = 0;
+    let lastId = null;
+
+    const showCandidate = (poke) => {
+      renderAvatarInto(avatarEl, poke.image, poke.name, 4);
+      nameEl.textContent = poke.name;
+      avatarEl.classList.remove("is-tick");
+      void avatarEl.offsetWidth;
+      avatarEl.classList.add("is-tick");
+    };
+
+    const tick = () => {
+      if (stepIdx >= delays.length - 1) {
+        pokeRoulettePhase = "decided";
+        showCandidate(winner);
+        card.classList.add("is-decided");
+        statusEl.textContent = "✨ キミに決めた！ ✨";
+        hpEl.textContent = `初期HP ${winner.hp}`;
+        actionsEl.hidden = false;
+        return;
+      }
+
+      let pick = pool[Math.floor(Math.random() * pool.length)];
+      if (pool.length > 1 && pick.id === lastId) {
+        pick = pool[(pool.indexOf(pick) + 1) % pool.length];
+      }
+      lastId = pick.id;
+      showCandidate(pick);
+
+      const waitMs = delays[stepIdx];
+      stepIdx += 1;
+      pokeRouletteTimer = setTimeout(tick, waitMs);
+    };
+
+    tick();
+  }
+
+  function renderSetupPokemonGrid() {
+    const gridEl = document.getElementById("setup-pokemon-grid");
+    const currentSetup = getSetupFor(setupPlayer);
+    const list = getFilteredSetupPokemonList();
 
     gridEl.innerHTML = "";
     if (list.length === 0) {
@@ -989,6 +1094,34 @@
       cardEl.appendChild(mediaEl);
       gridEl.appendChild(cardEl);
     });
+
+    // Random selection tile at the end of the grid
+    const randomCard = document.createElement("article");
+    randomCard.className = "pokemon-card is-image-only is-random-tile";
+    randomCard.title = "ランダムに選ぶ";
+    randomCard.setAttribute("role", "button");
+    randomCard.setAttribute("tabindex", "0");
+    randomCard.setAttribute("aria-label", "ポケモンをランダムに選ぶ");
+    randomCard.addEventListener("click", rollRandomPokemon);
+    randomCard.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        rollRandomPokemon();
+      }
+    });
+
+    const randomMedia = document.createElement("div");
+    randomMedia.className = "pokemon-random-media";
+    const randomMark = document.createElement("span");
+    randomMark.className = "pokemon-random-mark";
+    randomMark.textContent = "？";
+    const randomLabel = document.createElement("span");
+    randomLabel.className = "pokemon-random-label";
+    randomLabel.textContent = "ランダム";
+    randomMedia.appendChild(randomMark);
+    randomMedia.appendChild(randomLabel);
+    randomCard.appendChild(randomMedia);
+    gridEl.appendChild(randomCard);
   }
 
   function renderSetupMovesGrid() {
@@ -1744,17 +1877,17 @@
         : `残り技: ${remaining} / ${total}`;
     if (unsealAllBtn) unsealAllBtn.hidden = sealedCount === 0;
 
-    // Inline add / opponent setup actions (VS mode)
+    // Inline edit moves / opponent setup actions (VS mode)
     const inlineActions = document.getElementById("waza-inline-actions");
-    const addBtn = document.getElementById("btn-add-battle-card");
+    const editMovesBtn = document.getElementById("btn-add-battle-card");
     const editOppBtn = document.getElementById("btn-edit-opponent-setup");
-    if (inlineActions && addBtn && editOppBtn) {
-      const canAdd = both && total < MAX_MOVES;
+    if (inlineActions && editMovesBtn && editOppBtn) {
+      const showEditMoves = both;
       const showOppEdit = both && activeKey === "p2";
-      addBtn.hidden = !canAdd;
+      editMovesBtn.hidden = !showEditMoves;
       editOppBtn.hidden = !showOppEdit;
       editOppBtn.textContent = player?.pokemonId ? "相手ポケモン変更" : "相手ポケモン設定";
-      inlineActions.hidden = !canAdd && !showOppEdit;
+      inlineActions.hidden = !showEditMoves && !showOppEdit;
     }
 
     gridEl.innerHTML = "";
@@ -1763,7 +1896,7 @@
       emptyEl.className = "cards-empty";
       emptyEl.textContent =
         both && activeKey === "p2"
-          ? "相手の技カードは未登録です。下の「＋ 技カードを追加」からいつでも追加できます。"
+          ? "相手の技カードは未登録です。下の「わざカードを変更」からいつでも選択できます。"
           : "技カードが選択されていません。「ポケモン・技選択」タブから技を選んでください。";
       gridEl.appendChild(emptyEl);
       return;
@@ -2046,30 +2179,38 @@
     swapUnitIndex = Number.isInteger(unitIndex) ? unitIndex : null;
     const player = getSwapTargetPlayer();
     const cards = Array.isArray(player?.cards) ? player.cards : [];
-    const isAddMode = cardIndex < 0;
+    const isMultiMode = cardIndex < 0;
 
-    if (!isAddMode && !cards[cardIndex]) return;
-    if (isAddMode && cards.length >= MAX_MOVES) {
-      showToast(`技カードは最大${MAX_MOVES}枚まで登録できます`);
-      return;
-    }
+    if (!isMultiMode && !cards[cardIndex]) return;
 
-    swapCardIndex = isAddMode ? -1 : cardIndex;
+    swapMode = isMultiMode ? "multi" : "single";
+    swapCardIndex = isMultiMode ? -1 : cardIndex;
+    swapSelectedMoveIds = isMultiMode
+      ? cards.map((c) => c.catalogMoveId).filter(Boolean).slice(0, MAX_MOVES)
+      : [];
+
     const titleEl = document.getElementById("swap-move-modal-title");
     if (titleEl) {
-      titleEl.textContent = isAddMode
-        ? swapPlayerKey === "p2"
-          ? "相手の技カードを追加"
-          : "技カードを追加"
-        : swapUnitIndex !== null
-          ? `${swapUnitIndex + 1}体目の技カードを変更`
+      titleEl.textContent =
+        swapUnitIndex !== null
+          ? `${swapUnitIndex + 1}体目のわざカードを変更`
           : swapPlayerKey === "p2"
-            ? "相手の技カードを変更"
-            : "技カードを変更";
+            ? "相手のわざカードを変更"
+            : "わざカードを変更";
     }
-    document.getElementById("swap-move-current").textContent = isAddMode
-      ? `追加する技カードをタップ（現在 ${cards.length} / ${MAX_MOVES}枚）`
-      : `変更元：「${cards[cardIndex].name}」 → 入れ替える技をタップ`;
+
+    const currentBar = document.getElementById("swap-move-current");
+    const multiBar = document.getElementById("swap-multi-bar");
+    const multiFooter = document.getElementById("swap-multi-footer");
+    if (isMultiMode) {
+      currentBar.textContent = "使用するわざカードをタップして選択（最大4枚）";
+      if (multiBar) multiBar.hidden = false;
+      if (multiFooter) multiFooter.hidden = false;
+    } else {
+      currentBar.textContent = `変更元：「${cards[cardIndex].name}」 → 入れ替える技をタップ`;
+      if (multiBar) multiBar.hidden = true;
+      if (multiFooter) multiFooter.hidden = true;
+    }
 
     renderSwapMovesGrid();
     swapMoveModal.hidden = false;
@@ -2079,26 +2220,57 @@
     swapMoveModal.hidden = true;
     swapUnitIndex = null;
     swapCardIndex = -1;
+    swapMode = "single";
+    swapSelectedMoveIds = [];
+  }
+
+  function confirmSwapMultiMoves() {
+    const player = getSwapTargetPlayer();
+    if (!player) return;
+    const prevByMoveId = new Map(
+      (player.cards || []).filter((c) => c.catalogMoveId).map((c) => [c.catalogMoveId, c])
+    );
+    const prefix = swapUnitIndex !== null ? `p1-${swapUnitIndex}` : swapPlayerKey;
+    player.cards = swapSelectedMoveIds
+      .map(findMoveById)
+      .filter(Boolean)
+      .map((move, idx) => {
+        const prev = prevByMoveId.get(move.id);
+        return makeBattleCard(move, `${prefix}-edit-${idx}`, {
+          used: prev ? Boolean(prev.used) : false,
+          sealed: prev ? Boolean(prev.sealed) : false
+        });
+      });
+    saveState();
+    closeSwapMoveModal();
+    renderBattleCards();
   }
 
   function renderSwapMovesGrid() {
     const player = getSwapTargetPlayer();
     const cards = Array.isArray(player?.cards) ? player.cards : [];
-    const isAddMode = swapCardIndex < 0;
-    const targetCard = isAddMode ? null : cards[swapCardIndex];
-    if (!isAddMode && !targetCard) return;
+    const isMultiMode = swapMode === "multi";
+    const targetCard = isMultiMode ? null : cards[swapCardIndex];
+    if (!isMultiMode && !targetCard) return;
 
     const currentPoke = findPokemonById(player.pokemonId);
     const list = currentPoke
       ? state.catalog.moves.filter((m) => isMoveUsableByPokemon(m, currentPoke))
       : state.catalog.moves;
 
-    const otherEquippedIds = new Set(
-      cards
-        .filter((_, idx) => isAddMode || idx !== swapCardIndex)
-        .map((c) => c.catalogMoveId)
-        .filter(Boolean)
-    );
+    if (isMultiMode) {
+      const countEl = document.getElementById("swap-multi-count");
+      if (countEl) countEl.textContent = `選択中: ${swapSelectedMoveIds.length} / ${MAX_MOVES}枚`;
+    }
+
+    const otherEquippedIds = isMultiMode
+      ? new Set()
+      : new Set(
+          cards
+            .filter((_, idx) => idx !== swapCardIndex)
+            .map((c) => c.catalogMoveId)
+            .filter(Boolean)
+        );
 
     swapMovesGrid.innerHTML = "";
     if (list.length === 0) {
@@ -2110,6 +2282,31 @@
     }
 
     list.forEach((move) => {
+      if (isMultiMode) {
+        const selectedIdx = swapSelectedMoveIds.indexOf(move.id);
+        const isSelected = selectedIdx !== -1;
+        swapMovesGrid.appendChild(
+          createSelectableMoveCard(move, {
+            isSelected,
+            badgeText: isSelected ? `✓ #${selectedIdx + 1}` : "",
+            onClick: () => {
+              const pos = swapSelectedMoveIds.indexOf(move.id);
+              if (pos === -1) {
+                if (swapSelectedMoveIds.length >= MAX_MOVES) {
+                  showToast(`技カードは${MAX_MOVES}種類まで選択できます（選択中の技を外してから選んでください）`);
+                  return;
+                }
+                swapSelectedMoveIds.push(move.id);
+              } else {
+                swapSelectedMoveIds.splice(pos, 1);
+              }
+              renderSwapMovesGrid();
+            }
+          })
+        );
+        return;
+      }
+
       const isCurrent = Boolean(targetCard && move.id === targetCard.catalogMoveId);
       const isInOtherSlot = otherEquippedIds.has(move.id);
 
@@ -2126,11 +2323,7 @@
             }
             if (!Array.isArray(player.cards)) player.cards = [];
             const prefix = swapUnitIndex !== null ? `p1-${swapUnitIndex}` : swapPlayerKey;
-            if (isAddMode) {
-              player.cards.push(makeBattleCard(move, `${prefix}-add`));
-            } else {
-              player.cards[swapCardIndex] = makeBattleCard(move, `${prefix}-swap`);
-            }
+            player.cards[swapCardIndex] = makeBattleCard(move, `${prefix}-swap`);
             saveState();
             closeSwapMoveModal();
             renderBattleCards();
@@ -2377,6 +2570,14 @@
 
     // Setup wizard events
     document.getElementById("btn-start-battle").addEventListener("click", handleSetupReadyClick);
+    document.getElementById("poke-roulette-close")?.addEventListener("click", closePokeRoulette);
+    document.getElementById("btn-poke-roulette-confirm")?.addEventListener("click", confirmRandomPokemon);
+    document.getElementById("btn-poke-roulette-retry")?.addEventListener("click", rollRandomPokemon);
+    document.getElementById("poke-roulette-overlay")?.addEventListener("click", (e) => {
+      if (e.target.id === "poke-roulette-overlay" && pokeRoulettePhase === "decided") {
+        closePokeRoulette();
+      }
+    });
     document.getElementById("btn-goto-moves").addEventListener("click", () => goToSetupStep("moves"));
     document.getElementById("btn-back-to-pokemon").addEventListener("click", () => goToSetupStep("pokemon"));
     document.getElementById("pokemon-search-input").addEventListener("input", (e) => {
@@ -2531,8 +2732,14 @@
       if (e.target === evolveModal) closeEvolveModal();
     });
 
-    // Swap move modal events
+    // Swap / Multi-select move modal events
     document.getElementById("swap-move-modal-close").addEventListener("click", closeSwapMoveModal);
+    document.getElementById("swap-multi-cancel")?.addEventListener("click", closeSwapMoveModal);
+    document.getElementById("swap-multi-confirm")?.addEventListener("click", confirmSwapMultiMoves);
+    document.getElementById("btn-swap-multi-clear")?.addEventListener("click", () => {
+      swapSelectedMoveIds = [];
+      renderSwapMovesGrid();
+    });
     swapMoveModal.addEventListener("click", (e) => {
       if (e.target === swapMoveModal) closeSwapMoveModal();
     });
@@ -2544,7 +2751,8 @@
     });
     document.addEventListener("keydown", (e) => {
       if (e.key !== "Escape") return;
-      if (turnRoulettePhase === "decided") closeTurnRoulette();
+      if (pokeRoulettePhase === "decided") closePokeRoulette();
+      else if (turnRoulettePhase === "decided") closeTurnRoulette();
       else if (!zoomModal.hidden) closeZoomModal();
       else if (historyModal && !historyModal.hidden) closeHistoryModal();
       else if (!swapMoveModal.hidden) closeSwapMoveModal();
