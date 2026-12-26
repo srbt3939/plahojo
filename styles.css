@@ -19,6 +19,8 @@
   --purple-soft: rgba(168, 85, 247, 0.2);
 
   --radius: 18px;
+  --card-grad: linear-gradient(180deg, rgba(27, 39, 66, 0.95) 0%, rgba(15, 23, 42, 0.99) 100%);
+  --btn-primary-grad: linear-gradient(135deg, #2563eb, #0284c7);
   --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", sans-serif;
 }
 
@@ -495,18 +497,23 @@ button:disabled {
   padding: 12px 4px;
 }
 
-.battle-standby-card {
+.battle-standby-card,
+.turn-roulette-card,
+.poke-roulette-card {
   width: 100%;
-  max-width: 420px;
-  padding: 28px 20px 24px;
   border-radius: 20px;
-  background: linear-gradient(180deg, rgba(27, 39, 66, 0.94) 0%, rgba(15, 23, 42, 0.98) 100%);
+  background: var(--card-grad);
   border: 1.5px solid var(--line-strong);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(59, 130, 246, 0.18);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+}
+
+.battle-standby-card {
+  max-width: 420px;
+  padding: 28px 20px 24px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(59, 130, 246, 0.18);
   gap: 12px;
 }
 
@@ -564,7 +571,7 @@ button:disabled {
   margin-top: 6px;
   padding: 15px 18px;
   font-size: 1.02rem;
-  background: linear-gradient(135deg, #2563eb, #0284c7);
+  background: var(--btn-primary-grad);
   border-color: rgba(125, 211, 252, 0.55);
   color: #fff;
   box-shadow: 0 8px 20px rgba(37, 99, 235, 0.42);
@@ -608,12 +615,14 @@ button:disabled {
   border-top: 3px solid var(--rose);
 }
 
-.score-side.is-zero {
+.score-side.is-zero,
+.unit-2on2-card.is-zero {
   border-color: rgba(239, 68, 68, 0.8);
   background: rgba(69, 18, 28, 0.75);
 }
 
-.score-side.is-evolving {
+.score-side.is-evolving,
+.unit-2on2-card.is-evolving {
   animation: evo-panel-glow 0.95s ease;
 }
 
@@ -1054,15 +1063,6 @@ button:disabled {
   box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.35);
 }
 
-.unit-2on2-card.is-zero {
-  border-color: rgba(239, 68, 68, 0.8);
-  background: rgba(69, 18, 28, 0.72);
-}
-
-.unit-2on2-card.is-evolving {
-  animation: evo-panel-glow 0.95s ease;
-}
-
 .unit-2on2-top {
   display: flex;
   align-items: center;
@@ -1137,7 +1137,7 @@ button:disabled {
 
 .btn-ko-record {
   border: 1px solid rgba(125, 211, 252, 0.55);
-  background: linear-gradient(135deg, #2563eb, #0284c7);
+  background: var(--btn-primary-grad);
   color: #fff;
   border-radius: 9px;
   padding: 6px 12px;
@@ -1159,9 +1159,24 @@ button:disabled {
 
 /* 4 Stacked Move Cards + [変更] / [拡大・伏せ] */
 .waza-stack-section {
+  --waza-row-offset: 320px;
+  --waza-card-min-w: 150px;
+  --waza-card-max-w: 400px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.waza-stack-section.is-vs-mode {
+  --waza-row-offset: 360px;
+  --waza-card-min-w: 142px;
+  --waza-card-max-w: 390px;
+}
+
+.waza-stack-section.is-2on2-mode {
+  --waza-row-offset: 415px;
+  --waza-card-min-w: 136px;
+  --waza-card-max-w: 370px;
 }
 
 .battle-cards-tabs {
@@ -1226,20 +1241,6 @@ button:disabled {
   color: #bfdbfe;
 }
 
-.waza-stack-section.is-vs-mode .waza-row {
-  grid-template-columns:
-    44px
-    minmax(0, clamp(142px, calc((100dvh - 360px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 0.5), 390px))
-    54px;
-}
-
-.waza-stack-section.is-2on2-mode .waza-row {
-  grid-template-columns:
-    44px
-    minmax(0, clamp(136px, calc((100dvh - 415px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 0.5), 370px))
-    54px;
-}
-
 .battle-cards-tab.is-2on2.is-active {
   background: rgba(16, 185, 129, 0.24);
   border-color: rgba(52, 211, 153, 0.65);
@@ -1256,7 +1257,14 @@ button:disabled {
   display: grid;
   grid-template-columns:
     44px
-    minmax(0, clamp(150px, calc((100dvh - 320px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 0.5), 400px))
+    minmax(
+      0,
+      clamp(
+        var(--waza-card-min-w),
+        calc((100dvh - var(--waza-row-offset) - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 0.5),
+        var(--waza-card-max-w)
+      )
+    )
     54px;
   justify-content: center;
   gap: 6px;
@@ -1648,7 +1656,7 @@ button:disabled {
 .btn-ready {
   padding: 10px 14px;
   font-size: 0.88rem;
-  background: linear-gradient(135deg, #2563eb, #0284c7);
+  background: var(--btn-primary-grad);
   border-color: rgba(125, 211, 252, 0.45);
   color: #fff;
   box-shadow: 0 5px 14px rgba(37, 99, 235, 0.35);
@@ -2338,7 +2346,7 @@ button:disabled {
 .btn-swap-confirm {
   padding: 8px 16px;
   font-size: 0.84rem;
-  background: linear-gradient(135deg, #2563eb, #0284c7);
+  background: var(--btn-primary-grad);
   border-color: rgba(125, 211, 252, 0.5);
   color: #fff;
 }
@@ -2491,16 +2499,9 @@ button:disabled {
 }
 
 .turn-roulette-card {
-  width: 100%;
   max-width: 390px;
   padding: 20px 18px 18px;
-  border-radius: 20px;
-  background: linear-gradient(180deg, rgba(27, 39, 66, 0.97) 0%, rgba(15, 23, 42, 0.99) 100%);
-  border: 1.5px solid var(--line-strong);
   box-shadow: 0 24px 52px rgba(0, 0, 0, 0.6);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   gap: 14px;
   animation: roulette-card-in 0.18s cubic-bezier(0.2, 0.85, 0.3, 1);
 }
@@ -2647,17 +2648,10 @@ button:disabled {
 /* ========================================================================= */
 .poke-roulette-card {
   position: relative;
-  width: 100%;
   max-width: 360px;
   padding: 24px 20px 20px;
   border-radius: 22px;
-  background: linear-gradient(180deg, rgba(27, 39, 66, 0.97) 0%, rgba(15, 23, 42, 0.99) 100%);
-  border: 1.5px solid var(--line-strong);
   box-shadow: 0 24px 52px rgba(0, 0, 0, 0.65);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
   gap: 10px;
   animation: roulette-card-in 0.18s cubic-bezier(0.2, 0.85, 0.3, 1);
 }
@@ -2762,7 +2756,7 @@ button:disabled {
   width: 100%;
   padding: 13px 16px;
   font-size: 0.94rem;
-  background: linear-gradient(135deg, #2563eb, #0284c7);
+  background: var(--btn-primary-grad);
   border-color: rgba(125, 211, 252, 0.55);
   color: #fff;
   box-shadow: 0 6px 18px rgba(37, 99, 235, 0.42);
@@ -2895,6 +2889,26 @@ button:disabled {
     padding: 4px 8px;
   }
 
+  .score-top-row {
+    gap: 5px;
+    min-height: 0;
+  }
+
+  .score-hp-row {
+    grid-template-columns: 30px minmax(52px, auto) 30px;
+    gap: 4px;
+  }
+
+  .btn-hp-round {
+    width: 30px;
+    height: 30px;
+    font-size: 0.96rem;
+  }
+
+  .score-hp-num {
+    font-size: clamp(24px, 6.2dvh, 36px);
+  }
+
   .score-side.side-2on2 {
     flex-direction: column;
     align-items: stretch;
@@ -2926,26 +2940,6 @@ button:disabled {
 
   .unit-2on2-hp-num {
     font-size: clamp(18px, 5.2dvh, 24px);
-  }
-
-  .score-top-row {
-    gap: 5px;
-    min-height: 0;
-  }
-
-  .score-hp-row {
-    grid-template-columns: 30px minmax(52px, auto) 30px;
-    gap: 4px;
-  }
-
-  .btn-hp-round {
-    width: 30px;
-    height: 30px;
-    font-size: 0.96rem;
-  }
-
-  .score-hp-num {
-    font-size: clamp(24px, 6.2dvh, 36px);
   }
 
   .score-bottom-row {
